@@ -1,0 +1,2082 @@
+{
+  "file": "UpTodo - Todo list app UI Kit (Community)",
+  "viewport": {
+    "width": 375,
+    "height": 812
+  },
+  "sections": [
+    {
+      "name": "Intro",
+      "screens": [
+        {
+          "id": "01-intro",
+          "name": "Intro",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/01-intro/",
+          "keyText": [
+            "UpTodo"
+          ]
+        },
+        {
+          "id": "02-onboading",
+          "name": "Onboading",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/02-onboading/",
+          "keyText": [
+            "Manage your tasks",
+            "You can easily manage all of your daily tasks in DoMe for free",
+            "Back",
+            "Skip",
+            "Next"
+          ]
+        },
+        {
+          "id": "03-onboading-2",
+          "name": "Onboading",
+          "variant": 2,
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/03-onboading-2/",
+          "keyText": [
+            "Create daily routine",
+            "In Uptodo  you can create your personalized routine to stay productive",
+            "Back",
+            "Skip",
+            "Next"
+          ]
+        },
+        {
+          "id": "04-onboading-3",
+          "name": "Onboading",
+          "variant": 3,
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/04-onboading-3/",
+          "keyText": [
+            "Orgonaize your tasks",
+            "You can organize your daily tasks by adding your tasks into separate categories",
+            "Back",
+            "Skip",
+            "Get Started"
+          ]
+        },
+        {
+          "id": "05-start-screen",
+          "name": "Start Screen",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/05-start-screen/",
+          "keyText": [
+            "Welcome to UpTodo",
+            "Please login to your account or create new account to continue",
+            "LOGIN",
+            "Create account"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Login and Register",
+      "screens": [
+        {
+          "id": "06-login-screen",
+          "name": "Login Screen",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/06-login-screen/",
+          "keyText": [
+            "Login",
+            "Enter your Username",
+            "Username",
+            "Password",
+            "or",
+            "Login with Google",
+            "Login with Appe",
+            "Don\u2019t have an account? Register"
+          ]
+        },
+        {
+          "id": "07-login-screen-2",
+          "name": "Login Screen",
+          "variant": 2,
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/07-login-screen-2/",
+          "keyText": [
+            "Login",
+            "Mahsa Esfehany",
+            "Username",
+            "Password",
+            "or",
+            "Don\u2019t have an account? Register",
+            "Login with Google",
+            "Login with Appe"
+          ]
+        },
+        {
+          "id": "08-login-screen-3",
+          "name": "Login Screen",
+          "variant": 3,
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/08-login-screen-3/",
+          "keyText": [
+            "Login",
+            "Mahsa Esfehany",
+            "Username",
+            "Password",
+            "or",
+            "Don\u2019t have an account? Register",
+            "Login with Google",
+            "Login with Appe"
+          ]
+        },
+        {
+          "id": "09-finger-print-scanner",
+          "name": "Finger Print Scanner",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/09-finger-print-scanner/",
+          "keyText": [
+            "Cancel",
+            "Use Password",
+            "Please hold your finger at the fingerprint scanner to verify your identity"
+          ]
+        },
+        {
+          "id": "10-finger-print-scanner-error",
+          "name": "Finger Print Scanner Error",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/10-finger-print-scanner-error/",
+          "keyText": [
+            "Cancel",
+            "Use Password",
+            "Your fingerprint is not matched.Please try again later!!!"
+          ]
+        },
+        {
+          "id": "11-register-screen",
+          "name": "Register Screen",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/11-register-screen/",
+          "keyText": [
+            "Register",
+            "Enter your Username",
+            "Username",
+            "Password",
+            "Confirm Password",
+            "or",
+            "Register with Google",
+            "Register with Appe",
+            "Already have an account? Login"
+          ]
+        },
+        {
+          "id": "12-register-screen-2",
+          "name": "Register Screen",
+          "variant": 2,
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/12-register-screen-2/",
+          "keyText": [
+            "Register",
+            "Mahsa Esfehany",
+            "Username",
+            "Password",
+            "Confirm Password",
+            "or",
+            "Register with Google",
+            "Register with Appe",
+            "Already have an account? Login"
+          ]
+        },
+        {
+          "id": "13-register-screen-3",
+          "name": "Register Screen",
+          "variant": 3,
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/13-register-screen-3/",
+          "keyText": [
+            "Register",
+            "Mahsa Esfehany",
+            "Username",
+            "Password",
+            "Confirm Password",
+            "or",
+            "Register with Google",
+            "Register with Appe",
+            "Already have an account? Login"
+          ]
+        },
+        {
+          "id": "14-register-screen-4",
+          "name": "Register Screen",
+          "variant": 4,
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/14-register-screen-4/",
+          "keyText": [
+            "Register",
+            "Mahsa Esfehany",
+            "Username",
+            "Password",
+            "Confirm Password",
+            "or",
+            "Register with Google",
+            "Register with Appe",
+            "Already have an account? Login"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Index",
+      "screens": [
+        {
+          "id": "15-home-screen-empty-screen",
+          "name": "Home Screen / Empty Screen",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/15-home-screen-empty-screen/",
+          "keyText": [
+            "Index",
+            "Focuse",
+            "Profile",
+            "Calendar",
+            "What do you want to do today?",
+            "Tap + to add your tasks"
+          ]
+        },
+        {
+          "id": "16-home-screen-add-task-task-title",
+          "name": "Home Screen / Add Task / Task Title",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/16-home-screen-add-task-task-title/",
+          "keyText": [
+            "Index",
+            "Focuse",
+            "Profile",
+            "Calendar",
+            "\u201cIos\u201d",
+            "iOS",
+            "Ions",
+            "Do math homework",
+            "Description",
+            "Add Task"
+          ]
+        },
+        {
+          "id": "17-home-screen-add-task-task-description",
+          "name": "Home Screen / Add Task / Task Description",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/17-home-screen-add-task-task-description/",
+          "keyText": [
+            "Index",
+            "Focuse",
+            "Profile",
+            "Calendar",
+            "Do math homework",
+            "Do chapter 2 to 5 for next week",
+            "Add Task"
+          ]
+        },
+        {
+          "id": "18-home-screen-add-task-task-alarm",
+          "name": "Home Screen / Add Task / Task Alarm",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/18-home-screen-add-task-task-alarm/",
+          "keyText": [
+            "Index",
+            "Do math homework",
+            "Do chapter 2 to 5 for next week",
+            "Add Task",
+            "Cancel",
+            "Choose Time",
+            "FEBRUARY",
+            "2022",
+            "5",
+            "12",
+            "19",
+            "26"
+          ]
+        },
+        {
+          "id": "19-home-screen-add-task-task-alarm-2",
+          "name": "Home Screen / Add Task / Task Alarm",
+          "variant": 2,
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/19-home-screen-add-task-task-alarm-2/",
+          "keyText": [
+            "Index",
+            "Do math homework",
+            "Do chapter 2 to 5 for next week",
+            "Add Task",
+            "Choose Time",
+            "08",
+            "07",
+            "09",
+            "19",
+            "20",
+            "21",
+            "PM"
+          ]
+        },
+        {
+          "id": "20-home-screen-add-task",
+          "name": "Home Screen / Add Task",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/20-home-screen-add-task/",
+          "keyText": [
+            "Index",
+            "Do math homework",
+            "Do chapter 2 to 5 for next week",
+            "Add Task"
+          ]
+        },
+        {
+          "id": "21-home-screen-add-task-task-priority",
+          "name": "Home Screen / Add Task / Task Priority",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/21-home-screen-add-task-task-priority/",
+          "keyText": [
+            "Index",
+            "Do math homework",
+            "Do chapter 2 to 5 for next week",
+            "Add Task",
+            "Task Priority",
+            "Cancel",
+            "1",
+            "5",
+            "9",
+            "2",
+            "6",
+            "10"
+          ]
+        },
+        {
+          "id": "22-home-screen",
+          "name": "Home Screen",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/22-home-screen/",
+          "keyText": [
+            "Search for your task...",
+            "Index",
+            "Today",
+            "Completed",
+            "Today At 16:45",
+            "Buy Grocery",
+            "Do Math Homework",
+            "University",
+            "1",
+            "Tack out dogs",
+            "Today At 18:20",
+            "Home"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Category",
+      "screens": [
+        {
+          "id": "23-categories-screen-choose-category",
+          "name": "Categories screen / Choose category",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/23-categories-screen-choose-category/",
+          "keyText": [
+            "Home Page",
+            "Do math homework",
+            "Do chapter 2 to 5 for next week",
+            "Add Task",
+            "Add Category",
+            "Choose Category",
+            "Grocery",
+            "Music",
+            "Work",
+            "University",
+            "Home",
+            "Health"
+          ]
+        },
+        {
+          "id": "24-categories-screen-create-category",
+          "name": "Categories screen / Create category",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/24-categories-screen-create-category/",
+          "keyText": [
+            "Create new category",
+            "Category name :",
+            "Category icon :",
+            "Category color :",
+            "Category name",
+            "Choose icon from library",
+            "Create Category",
+            "Cancel"
+          ]
+        },
+        {
+          "id": "25-categories-screen-create-category-2",
+          "name": "Categories screen / Create category",
+          "variant": 2,
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/25-categories-screen-create-category-2/",
+          "keyText": [
+            "Create new category",
+            "Category name :",
+            "Category icon :",
+            "Category color :",
+            "Family",
+            "Choose icon from library",
+            "Create Category",
+            "Cancel"
+          ]
+        },
+        {
+          "id": "26-categories-screen-create-category-3",
+          "name": "Categories screen / Create category",
+          "variant": 3,
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/26-categories-screen-create-category-3/",
+          "keyText": [
+            "Create new category",
+            "Category name :",
+            "Category icon :",
+            "Category color :",
+            "Family",
+            "Create Category",
+            "Cancel"
+          ]
+        },
+        {
+          "id": "27-categories-screen-create-category-4",
+          "name": "Categories screen / Create category",
+          "variant": 4,
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/27-categories-screen-create-category-4/",
+          "keyText": [
+            "Create new category",
+            "Category name :",
+            "Category icon :",
+            "Category color :",
+            "Family",
+            "Create Category",
+            "Cancel"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Task Screen",
+      "screens": [
+        {
+          "id": "28-task-screen",
+          "name": "Task Screen",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/28-task-screen/",
+          "keyText": [
+            "Do Math Homework",
+            "Do chapter 2 to 5 for next week",
+            "Sub - Task",
+            "Add Sub - Task",
+            "Task Time :",
+            "Today At 16:45",
+            "Task Priority :",
+            "Default",
+            "Task Category :",
+            "University",
+            "Delete Task",
+            "Edit Task"
+          ]
+        },
+        {
+          "id": "29-task-screen-edit-task",
+          "name": "Task Screen / Edit Task",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/29-task-screen-edit-task/",
+          "keyText": [
+            "Do Math Homework",
+            "Do chapter 2 to 5 for next week",
+            "Sub - Task",
+            "Add Sub - Task",
+            "Task Time :",
+            "Today At 16:45",
+            "Task Priority :",
+            "Default",
+            "Task Category :",
+            "University",
+            "Delete Task",
+            "Edit Task"
+          ]
+        },
+        {
+          "id": "30-task-screen-edit-task-2",
+          "name": "Task Screen / Edit Task",
+          "variant": 2,
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/30-task-screen-edit-task-2/",
+          "keyText": [
+            "Do Math Homework",
+            "Do chapter 2 to 5 for next week",
+            "Sub - Task",
+            "Add Sub - Task",
+            "Task Time :",
+            "Today At 16:45",
+            "Task Priority :",
+            "Default",
+            "Task Category :",
+            "University",
+            "Delete Task",
+            "Edit Task"
+          ]
+        },
+        {
+          "id": "31-task-screen-edit-category",
+          "name": "Task Screen / Edit Category",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/31-task-screen-edit-category/",
+          "keyText": [
+            "Do Math Homework",
+            "Do chapter 2 to 5 for next week",
+            "Sub - Task",
+            "Add Sub - Task",
+            "Task Time :",
+            "Today At 16:45",
+            "Task Priority :",
+            "Default",
+            "Task Category :",
+            "University",
+            "Delete Task",
+            "Edit Task"
+          ]
+        },
+        {
+          "id": "32-task-screen-edit-task-priority",
+          "name": "Task Screen / Edit Task Priority",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/32-task-screen-edit-task-priority/",
+          "keyText": [
+            "Do Math Homework",
+            "Do chapter 2 to 5 for next week",
+            "Sub - Task",
+            "Add Sub - Task",
+            "Task Time :",
+            "Today At 16:45",
+            "Task Priority :",
+            "Default",
+            "Task Category :",
+            "University",
+            "Delete Task",
+            "Edit Task"
+          ]
+        },
+        {
+          "id": "33-task-screen-delete-task",
+          "name": "Task Screen / Delete Task",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/33-task-screen-delete-task/",
+          "keyText": [
+            "Do Math Homework",
+            "Do chapter 2 to 5 for next week",
+            "Sub - Task",
+            "Add Sub - Task",
+            "Task Time :",
+            "Today At 16:45",
+            "Task Priority :",
+            "Default",
+            "Task Category :",
+            "University",
+            "Delete Task",
+            "Edit Task"
+          ]
+        },
+        {
+          "id": "34-task-screen-edit-task-date",
+          "name": "Task Screen / Edit Task Date",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/34-task-screen-edit-task-date/",
+          "keyText": [
+            "Do Math Homework",
+            "Do chapter 2 to 5 for next week",
+            "Sub - Task",
+            "Add Sub - Task",
+            "Task Time :",
+            "Today At 16:45",
+            "Task Priority :",
+            "Default",
+            "Task Category :",
+            "University",
+            "Delete Task",
+            "Edit Task"
+          ]
+        },
+        {
+          "id": "35-task-screen-edit-task-time",
+          "name": "Task Screen / Edit Task Time",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/35-task-screen-edit-task-time/",
+          "keyText": [
+            "Do Math Homework",
+            "Do chapter 2 to 5 for next week",
+            "Sub - Task",
+            "Add Sub - Task",
+            "Task Time :",
+            "Today At 16:45",
+            "Task Priority :",
+            "Default",
+            "Task Category :",
+            "University",
+            "Delete Task",
+            "Edit Task"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Calendar",
+      "screens": [
+        {
+          "id": "36-calandar-screen-today",
+          "name": "Calandar Screen/Today",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/36-calandar-screen-today/",
+          "keyText": [
+            "Index",
+            "Focuse",
+            "Profile",
+            "Calendar",
+            "FEBRUARY",
+            "2022",
+            "WED",
+            "9",
+            "TUE",
+            "8",
+            "MON",
+            "7"
+          ]
+        },
+        {
+          "id": "37-calandar-screen-conpleted",
+          "name": "Calandar Screen/Conpleted",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/37-calandar-screen-conpleted/",
+          "keyText": [
+            "Calendar",
+            "FEBRUARY",
+            "2022",
+            "WED",
+            "9",
+            "TUE",
+            "8",
+            "MON",
+            "7",
+            "SAT",
+            "12",
+            "SUN"
+          ]
+        },
+        {
+          "id": "38-calandar-screen-add-task-task-title",
+          "name": "Calandar Screen/Add Task/Task Title",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/38-calandar-screen-add-task-task-title/",
+          "keyText": [
+            "Calendar",
+            "FEBRUARY",
+            "2022",
+            "WED",
+            "9",
+            "TUE",
+            "8",
+            "MON",
+            "7",
+            "SAT",
+            "12",
+            "SUN"
+          ]
+        },
+        {
+          "id": "39-calandar-screen-add-task-task-description",
+          "name": "Calandar Screen/Add Task/Task Description",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/39-calandar-screen-add-task-task-description/",
+          "keyText": [
+            "Calendar",
+            "FEBRUARY",
+            "2022",
+            "WED",
+            "9",
+            "TUE",
+            "8",
+            "MON",
+            "7",
+            "SAT",
+            "12",
+            "SUN"
+          ]
+        },
+        {
+          "id": "40-calandar-screen-add-task-choose-date",
+          "name": "Calandar Screen/Add Task/Choose Date",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/40-calandar-screen-add-task-choose-date/",
+          "keyText": [
+            "Calendar",
+            "FEBRUARY",
+            "2022",
+            "WED",
+            "9",
+            "TUE",
+            "8",
+            "MON",
+            "7",
+            "SAT",
+            "12",
+            "SUN"
+          ]
+        },
+        {
+          "id": "41-calandar-screen-add-task-choose-time",
+          "name": "Calandar Screen/Add Task/Choose Time",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/41-calandar-screen-add-task-choose-time/",
+          "keyText": [
+            "Calendar",
+            "FEBRUARY",
+            "2022",
+            "WED",
+            "9",
+            "TUE",
+            "8",
+            "MON",
+            "7",
+            "SAT",
+            "12",
+            "SUN"
+          ]
+        },
+        {
+          "id": "42-calandar-screen-add-task-choose-category",
+          "name": "Calandar Screen/Add Task/Choose Category",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/42-calandar-screen-add-task-choose-category/",
+          "keyText": [
+            "Calendar",
+            "FEBRUARY",
+            "2022",
+            "WED",
+            "9",
+            "TUE",
+            "8",
+            "MON",
+            "7",
+            "SAT",
+            "12",
+            "SUN"
+          ]
+        },
+        {
+          "id": "43-calandar-screen-add-task-task-priority",
+          "name": "Calandar Screen/Add Task/Task Priority",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/43-calandar-screen-add-task-task-priority/",
+          "keyText": [
+            "Calendar",
+            "FEBRUARY",
+            "2022",
+            "WED",
+            "9",
+            "TUE",
+            "8",
+            "MON",
+            "7",
+            "SAT",
+            "12",
+            "SUN"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Focus Mode",
+      "screens": [
+        {
+          "id": "44-focus-mood",
+          "name": "Focus Mood",
+          "size": [
+            375,
+            1413
+          ],
+          "path": "screens/44-focus-mood/",
+          "keyText": [
+            "Focus Mode",
+            "Overview",
+            "Start Focusing",
+            "While your focus mode is on, all of your notifications will be off",
+            "This Week",
+            "1h",
+            "2h",
+            "3h",
+            "4h",
+            "5h",
+            "6h",
+            "SUN"
+          ]
+        },
+        {
+          "id": "45-focus-mood-2",
+          "name": "Focus Mood",
+          "variant": 2,
+          "size": [
+            375,
+            1413
+          ],
+          "path": "screens/45-focus-mood-2/",
+          "keyText": [
+            "Focus Mode",
+            "Overview",
+            "Stop Focusing",
+            "While your focus mode is on, all of your notifications will be off",
+            "30:18",
+            "This Week",
+            "1h",
+            "2h",
+            "3h",
+            "4h",
+            "5h",
+            "6h"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "User Profile",
+      "screens": [
+        {
+          "id": "46-profile",
+          "name": "Profile",
+          "size": [
+            375,
+            1096
+          ],
+          "path": "screens/46-profile/",
+          "keyText": [
+            "Profile",
+            "Martha Hays",
+            "10 Task left",
+            "5 Task done",
+            "Settings",
+            "Account",
+            "Uptodo",
+            "App Settings",
+            "Change account name",
+            "Change account password",
+            "Change account Image",
+            "Log out"
+          ]
+        },
+        {
+          "id": "47-profile-change-name",
+          "name": "Profile / Change name",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/47-profile-change-name/",
+          "keyText": [
+            "Profile",
+            "Martha Hays",
+            "10 Task left",
+            "5 Task done",
+            "Settings",
+            "Account",
+            "Uptodo",
+            "App Settings",
+            "Change account name",
+            "Change account password",
+            "Change account Image",
+            "About US"
+          ]
+        },
+        {
+          "id": "48-profile-change-password",
+          "name": "Profile / Change Password",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/48-profile-change-password/",
+          "keyText": [
+            "Profile",
+            "Martha Hays",
+            "10 Task left",
+            "5 Task done",
+            "Settings",
+            "Account",
+            "Uptodo",
+            "App Settings",
+            "Change account name",
+            "Change account password",
+            "Change account Image",
+            "About US"
+          ]
+        },
+        {
+          "id": "49-profile-change-profile-image",
+          "name": "Profile / change profile image",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/49-profile-change-profile-image/",
+          "keyText": [
+            "Profile",
+            "Martha Hays",
+            "10 Task left",
+            "5 Task done",
+            "Settings",
+            "Account",
+            "Uptodo",
+            "App Settings",
+            "Change account name",
+            "Change account password",
+            "Change account Image",
+            "About US"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Settings",
+      "screens": [
+        {
+          "id": "50-settings",
+          "name": "Settings",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/50-settings/",
+          "keyText": [
+            "Settings",
+            "Import",
+            "Change app language",
+            "Change app color",
+            "Change app typography",
+            "Import from Google calendar"
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "kind": "component",
+      "name": "_Suggestion [Dark Mode=True, Type=Words]",
+      "file": "components/suggestion-dark-mode-true-type-words.png",
+      "spec": "components/suggestion-dark-mode-true-type-words.md",
+      "size": [
+        390,
+        46
+      ],
+      "uses": 1
+    },
+    {
+      "kind": "component",
+      "name": "apple",
+      "file": "components/apple.png",
+      "spec": "components/apple.md",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 6
+    },
+    {
+      "kind": "component",
+      "name": "Calendar",
+      "file": "components/calendar.png",
+      "spec": "components/calendar.md",
+      "size": [
+        327,
+        326
+      ],
+      "uses": 2
+    },
+    {
+      "kind": "component",
+      "name": "Choose Time",
+      "file": "components/choose-time.png",
+      "spec": "components/choose-time.md",
+      "size": [
+        327,
+        206
+      ],
+      "uses": 2
+    },
+    {
+      "kind": "component",
+      "name": "Facebook",
+      "file": "components/facebook.png",
+      "spec": "components/facebook.md",
+      "size": [
+        32,
+        32
+      ],
+      "uses": 1
+    },
+    {
+      "kind": "component",
+      "name": "gmail",
+      "file": "components/gmail.png",
+      "spec": "components/gmail.md",
+      "size": [
+        32,
+        32
+      ],
+      "uses": 1
+    },
+    {
+      "kind": "component",
+      "name": "google",
+      "file": "components/google.png",
+      "spec": "components/google.md",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 6
+    },
+    {
+      "kind": "component",
+      "name": "HomeIndicator [Dark Mode=True]",
+      "file": "components/homeindicator-dark-mode-true.png",
+      "spec": "components/homeindicator-dark-mode-true.md",
+      "size": [
+        375,
+        34
+      ],
+      "uses": 1
+    },
+    {
+      "kind": "component",
+      "name": "instagram",
+      "file": "components/instagram.png",
+      "spec": "components/instagram.md",
+      "size": [
+        32,
+        32
+      ],
+      "uses": 1
+    },
+    {
+      "kind": "system",
+      "name": "Keyboard",
+      "uses": 8
+    },
+    {
+      "kind": "system",
+      "name": "Keyboards / iPhone [Theme=Dark, Orientation=Portrait, Case=Uppercase, CTA=false, Dragger=false]",
+      "uses": 1
+    },
+    {
+      "kind": "component",
+      "name": "Search Bar",
+      "file": "components/search-bar.png",
+      "spec": "components/search-bar.md",
+      "size": [
+        326,
+        48
+      ],
+      "uses": 5
+    },
+    {
+      "kind": "component",
+      "name": "StatusBar / iPhone X (or newer) [Dark Mode=False, Type=Default]",
+      "file": "components/statusbar-iphone-x-or-newer-dark-mode-false-type-default.png",
+      "spec": "components/statusbar-iphone-x-or-newer-dark-mode-false-type-default.md",
+      "size": [
+        375,
+        44
+      ],
+      "uses": 14
+    },
+    {
+      "kind": "component",
+      "name": "StatusBar / iPhone X (or newer) [Dark Mode=True, Type=Default]",
+      "file": "components/statusbar-iphone-x-or-newer-dark-mode-true-type-default.png",
+      "spec": "components/statusbar-iphone-x-or-newer-dark-mode-true-type-default.md",
+      "size": [
+        375,
+        44
+      ],
+      "uses": 36
+    },
+    {
+      "kind": "component",
+      "name": "telegram",
+      "file": "components/telegram.png",
+      "spec": "components/telegram.md",
+      "size": [
+        32,
+        32
+      ],
+      "uses": 1
+    },
+    {
+      "kind": "component",
+      "name": "twitter",
+      "file": "components/twitter.png",
+      "spec": "components/twitter.md",
+      "size": [
+        32,
+        32
+      ],
+      "uses": 1
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/bold/calendar",
+      "file": "assets/icons/bold-calendar.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 7,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/bold/clock",
+      "file": "assets/icons/bold-clock.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 1,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/bold/home-2",
+      "file": "assets/icons/bold-home-2.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 4,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/add",
+      "file": "assets/icons/outline-add.svg",
+      "size": [
+        32,
+        32
+      ],
+      "uses": 18,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/add",
+      "file": "assets/icons/outline-add.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 8,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/arrow-down",
+      "file": "assets/icons/outline-arrow-down.svg",
+      "size": [
+        16,
+        16
+      ],
+      "uses": 3,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/arrow-left",
+      "file": "assets/icons/outline-arrow-left.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 7,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/arrow-left",
+      "file": "assets/icons/outline-arrow-left.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 33,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/arrow-right",
+      "file": "assets/icons/outline-arrow-right.svg",
+      "size": [
+        16,
+        16
+      ],
+      "uses": 22,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/calendar",
+      "file": "assets/icons/outline-calendar.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 10,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/camera",
+      "file": "assets/icons/outline-camera.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 4,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/clock",
+      "file": "assets/icons/outline-clock.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 16,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/edit-2",
+      "file": "assets/icons/outline-edit-2.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 8,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/flag",
+      "file": "assets/icons/outline-flag.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 70,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/flash",
+      "file": "assets/icons/outline-flash.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 3,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/hierarchy",
+      "file": "assets/icons/outline-hierarchy.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 8,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/home-2",
+      "file": "assets/icons/outline-home-2.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 13,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/info-circle",
+      "file": "assets/icons/outline-info-circle.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 9,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/info-circle",
+      "file": "assets/icons/outline-info-circle.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 3,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/key",
+      "file": "assets/icons/outline-key.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 4,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/logout",
+      "file": "assets/icons/outline-logout.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 1,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/menu",
+      "file": "assets/icons/outline-menu.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 3,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/repeat",
+      "file": "assets/icons/outline-repeat.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 8,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/search-normal",
+      "file": "assets/icons/outline-search-normal.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 1,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/send",
+      "file": "assets/icons/outline-send.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 8,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/setting-2",
+      "file": "assets/icons/outline-setting-2.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 4,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/sort",
+      "file": "assets/icons/outline-sort.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 8,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/tag",
+      "file": "assets/icons/outline-tag.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 16,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/timer",
+      "file": "assets/icons/outline-timer.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 16,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/trash",
+      "file": "assets/icons/outline-trash.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 7,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/user",
+      "file": "assets/icons/outline-user.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 18,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/user",
+      "file": "assets/icons/outline-user.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 4,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/like",
+      "file": "assets/icons/outline-like.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 0,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/language-square",
+      "file": "assets/icons/outline-language-square.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 0,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/brush",
+      "file": "assets/icons/outline-brush.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 0,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/text",
+      "file": "assets/icons/outline-text.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 0,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/outline/import",
+      "file": "assets/icons/outline-import.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 0,
+      "recolorable": true
+    }
+  ],
+  "images": [
+    {
+      "file": "assets/images/avatar-profile.jpg",
+      "usedAs": "Profile screen avatar (circular mask, 85px)"
+    },
+    {
+      "file": "assets/images/avatar-header.jpg",
+      "usedAs": "Small avatar in the Home/Index header (42px circle)"
+    }
+  ],
+  "elements": [
+    {
+      "name": "button-primary",
+      "description": "Primary button (disabled-looking state on empty login form)",
+      "size": [
+        327,
+        48
+      ],
+      "png": "elements/button-primary.png",
+      "svg": "elements/button-primary.svg",
+      "seenIn": "screens/06-login-screen/"
+    },
+    {
+      "name": "button-primary-filled",
+      "description": "Primary filled button (LOGIN)",
+      "size": [
+        327,
+        48
+      ],
+      "png": "elements/button-primary-filled.png",
+      "svg": "elements/button-primary-filled.svg",
+      "seenIn": "screens/05-start-screen/"
+    },
+    {
+      "name": "button-outline",
+      "description": "Outlined button (CREATE ACCOUNT)",
+      "size": [
+        327,
+        48
+      ],
+      "png": "elements/button-outline.png",
+      "svg": "elements/button-outline.svg",
+      "seenIn": "screens/05-start-screen/"
+    },
+    {
+      "name": "button-onboarding-next",
+      "description": "Small primary button (NEXT)",
+      "size": [
+        90,
+        48
+      ],
+      "png": "elements/button-onboarding-next.png",
+      "svg": "elements/button-onboarding-next.svg",
+      "seenIn": "screens/02-onboading/"
+    },
+    {
+      "name": "button-social-google",
+      "description": "Social login button (Google)",
+      "size": [
+        327,
+        48
+      ],
+      "png": "elements/button-social-google.png",
+      "svg": "elements/button-social-google.svg",
+      "seenIn": "screens/06-login-screen/"
+    },
+    {
+      "name": "button-social-apple",
+      "description": "Social login button (Apple)",
+      "size": [
+        327,
+        48
+      ],
+      "png": "elements/button-social-apple.png",
+      "svg": "elements/button-social-apple.svg",
+      "seenIn": "screens/06-login-screen/"
+    },
+    {
+      "name": "divider-or",
+      "description": "Divider with \"or\"",
+      "size": [
+        327,
+        24
+      ],
+      "png": "elements/divider-or.png",
+      "svg": "elements/divider-or.svg",
+      "seenIn": "screens/06-login-screen/"
+    },
+    {
+      "name": "text-field-username",
+      "description": "Labelled text field",
+      "size": [
+        327,
+        80
+      ],
+      "png": "elements/text-field-username.png",
+      "svg": "elements/text-field-username.svg",
+      "seenIn": "screens/06-login-screen/"
+    },
+    {
+      "name": "text-field-password",
+      "description": "Labelled password field",
+      "size": [
+        327,
+        80
+      ],
+      "png": "elements/text-field-password.png",
+      "svg": "elements/text-field-password.svg",
+      "seenIn": "screens/06-login-screen/"
+    },
+    {
+      "name": "onboarding-page-indicator",
+      "description": "Onboarding page indicator",
+      "size": [
+        95,
+        4
+      ],
+      "png": "elements/onboarding-page-indicator.png",
+      "svg": "elements/onboarding-page-indicator.svg",
+      "seenIn": "screens/02-onboading/"
+    },
+    {
+      "name": "home-header",
+      "description": "Home header (menu, title, avatar)",
+      "size": [
+        327,
+        42
+      ],
+      "png": "elements/home-header.png",
+      "svg": "elements/home-header.svg",
+      "seenIn": "screens/22-home-screen/"
+    },
+    {
+      "name": "task-card-university",
+      "description": "Task card with category chip + priority",
+      "size": [
+        327,
+        72
+      ],
+      "png": "elements/task-card-university.png",
+      "svg": "elements/task-card-university.svg",
+      "seenIn": "screens/22-home-screen/"
+    },
+    {
+      "name": "task-card-home",
+      "description": "Task card (Home category)",
+      "size": [
+        327,
+        72
+      ],
+      "png": "elements/task-card-home.png",
+      "svg": "elements/task-card-home.svg",
+      "seenIn": "screens/22-home-screen/"
+    },
+    {
+      "name": "task-card-work",
+      "description": "Task card (Work category)",
+      "size": [
+        327,
+        72
+      ],
+      "png": "elements/task-card-work.png",
+      "svg": "elements/task-card-work.svg",
+      "seenIn": "screens/22-home-screen/"
+    },
+    {
+      "name": "task-card-completed",
+      "description": "Completed task card",
+      "size": [
+        327,
+        72
+      ],
+      "png": "elements/task-card-completed.png",
+      "svg": "elements/task-card-completed.svg",
+      "seenIn": "screens/22-home-screen/"
+    },
+    {
+      "name": "dropdown-chip-today",
+      "description": "Filter dropdown chip (Today)",
+      "size": [
+        76,
+        31
+      ],
+      "png": "elements/dropdown-chip-today.png",
+      "svg": "elements/dropdown-chip-today.svg",
+      "seenIn": "screens/22-home-screen/"
+    },
+    {
+      "name": "dropdown-chip-completed",
+      "description": "Filter dropdown chip (Completed)",
+      "size": [
+        102,
+        31
+      ],
+      "png": "elements/dropdown-chip-completed.png",
+      "svg": "elements/dropdown-chip-completed.svg",
+      "seenIn": "screens/22-home-screen/"
+    },
+    {
+      "name": "bottom-navigation-bar",
+      "description": "Bottom tab bar with centre add button",
+      "size": [
+        375,
+        124
+      ],
+      "png": "elements/bottom-navigation-bar.png",
+      "svg": "elements/bottom-navigation-bar.svg",
+      "seenIn": "screens/22-home-screen/"
+    },
+    {
+      "name": "add-task-sheet",
+      "description": "Add Task bottom sheet (title input + actions)",
+      "size": [
+        375,
+        228
+      ],
+      "png": "elements/add-task-sheet.png",
+      "svg": "elements/add-task-sheet.svg",
+      "seenIn": "screens/16-home-screen-add-task-task-title/"
+    },
+    {
+      "name": "modal-choose-category",
+      "description": "Choose Category modal (category grid)",
+      "size": [
+        327,
+        556
+      ],
+      "png": "elements/modal-choose-category.png",
+      "svg": "elements/modal-choose-category.svg",
+      "seenIn": "screens/23-categories-screen-choose-category/"
+    },
+    {
+      "name": "category-tile-grocery",
+      "description": "Category tile (icon + label)",
+      "size": [
+        64,
+        90
+      ],
+      "png": "elements/category-tile-grocery.png",
+      "svg": "elements/category-tile-grocery.svg",
+      "seenIn": "screens/23-categories-screen-choose-category/"
+    },
+    {
+      "name": "modal-task-priority",
+      "description": "Task priority modal (1\u201310 grid)",
+      "size": [
+        327,
+        360
+      ],
+      "png": "elements/modal-task-priority.png",
+      "svg": "elements/modal-task-priority.svg",
+      "seenIn": "screens/21-home-screen-add-task-task-priority/"
+    },
+    {
+      "name": "modal-delete-task",
+      "description": "Delete confirmation dialog",
+      "size": [
+        327,
+        198
+      ],
+      "png": "elements/modal-delete-task.png",
+      "svg": "elements/modal-delete-task.svg",
+      "seenIn": "screens/33-task-screen-delete-task/"
+    },
+    {
+      "name": "modal-edit-task-title",
+      "description": "Edit task title dialog",
+      "size": [
+        327,
+        225
+      ],
+      "png": "elements/modal-edit-task-title.png",
+      "svg": "elements/modal-edit-task-title.svg",
+      "seenIn": "screens/29-task-screen-edit-task/"
+    },
+    {
+      "name": "task-detail-row-time",
+      "description": "Task detail row (label + value pill)",
+      "size": [
+        327,
+        37
+      ],
+      "png": "elements/task-detail-row-time.png",
+      "svg": "elements/task-detail-row-time.svg",
+      "seenIn": "screens/28-task-screen/"
+    },
+    {
+      "name": "task-detail-row-category",
+      "description": "Task detail row (category)",
+      "size": [
+        327,
+        40
+      ],
+      "png": "elements/task-detail-row-category.png",
+      "svg": "elements/task-detail-row-category.svg",
+      "seenIn": "screens/28-task-screen/"
+    },
+    {
+      "name": "task-detail-delete",
+      "description": "Delete Task action",
+      "size": [
+        114,
+        24
+      ],
+      "png": "elements/task-detail-delete.png",
+      "svg": "elements/task-detail-delete.svg",
+      "seenIn": "screens/28-task-screen/"
+    },
+    {
+      "name": "calendar-week-strip",
+      "description": "Calendar month header + week day strip",
+      "size": [
+        375,
+        107
+      ],
+      "png": "elements/calendar-week-strip.png",
+      "svg": "elements/calendar-week-strip.svg",
+      "seenIn": "screens/36-calandar-screen-today/"
+    },
+    {
+      "name": "calendar-today-completed-toggle",
+      "description": "Today / Completed segmented toggle",
+      "size": [
+        326,
+        80
+      ],
+      "png": "elements/calendar-today-completed-toggle.png",
+      "svg": "elements/calendar-today-completed-toggle.svg",
+      "seenIn": "screens/36-calandar-screen-today/"
+    },
+    {
+      "name": "focus-timer",
+      "description": "Focus timer ring",
+      "size": [
+        213,
+        213
+      ],
+      "png": "elements/focus-timer.png",
+      "svg": "elements/focus-timer.svg",
+      "seenIn": "screens/44-focus-mood/"
+    },
+    {
+      "name": "focus-weekly-chart",
+      "description": "Weekly overview bar chart",
+      "size": [
+        327,
+        233
+      ],
+      "png": "elements/focus-weekly-chart.png",
+      "svg": "elements/focus-weekly-chart.svg",
+      "seenIn": "screens/44-focus-mood/"
+    },
+    {
+      "name": "focus-app-usage-row",
+      "description": "App usage row",
+      "size": [
+        327,
+        56
+      ],
+      "png": "elements/focus-app-usage-row.png",
+      "svg": "elements/focus-app-usage-row.svg",
+      "seenIn": "screens/44-focus-mood/"
+    },
+    {
+      "name": "profile-avatar",
+      "description": "Profile avatar (circular mask)",
+      "size": [
+        85,
+        85
+      ],
+      "png": "elements/profile-avatar.png",
+      "svg": "elements/profile-avatar.svg",
+      "seenIn": "screens/46-profile/"
+    },
+    {
+      "name": "profile-stat-box",
+      "description": "Profile stat box",
+      "size": [
+        154,
+        58
+      ],
+      "png": "elements/profile-stat-box.png",
+      "svg": "elements/profile-stat-box.svg",
+      "seenIn": "screens/46-profile/"
+    },
+    {
+      "name": "settings-row",
+      "description": "Settings list row (icon, label, chevron)",
+      "size": [
+        327,
+        48
+      ],
+      "png": "elements/settings-row.png",
+      "svg": "elements/settings-row.svg",
+      "seenIn": "screens/46-profile/"
+    },
+    {
+      "name": "logout-row",
+      "description": "Log out row",
+      "size": [
+        86,
+        24
+      ],
+      "png": "elements/logout-row.png",
+      "svg": "elements/logout-row.svg",
+      "seenIn": "screens/46-profile/"
+    },
+    {
+      "name": "sheet-change-profile-image",
+      "description": "Action sheet (change profile image)",
+      "size": [
+        375,
+        244
+      ],
+      "png": "elements/sheet-change-profile-image.png",
+      "svg": "elements/sheet-change-profile-image.svg",
+      "seenIn": "screens/49-profile-change-profile-image/"
+    }
+  ]
+}

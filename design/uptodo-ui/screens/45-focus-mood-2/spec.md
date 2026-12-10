@@ -1,0 +1,145 @@
+# Focus Mood (variant 2)
+
+Section: **Focus Mode** · Frame 375×1413 · Background #121212
+
+![screen](screen.png)
+
+Coordinates are absolute within the screen (top-left = 0,0) in points (1x). Colors are hex; names in parentheses are the design's color styles.
+Status bar, keyboard and icon internals are summarised as components.
+
+## Layer tree
+
+- **Focus Mood** `frame` @(0,0) 375×1413 · bg #121212 (BG Color)
+  - **Focus Mode** `text` @(137,57) 102×20 — "Focus Mode" Lato Regular 20px/20px · color #ffffffde · align center
+  - **Overview** `text` @(24,537) 83×20 — "Overview" Lato Regular 20px/20px · color #ffffffde
+  - **Ellipse 26** `ellipse` @(81,133) 213×213 · bg #555555 · radius 50%
+  - **Ellipse 27** `ellipse` @(81,133) 213×213 · bg #8687e7 (Primary Color) · radius 50%
+  - **Button** `frame` @(99,434) 177×48 · bg #8687e7 (Primary Color) · radius 4 · flex-row gap 10 pad 12/24/12/24
+    - **Stop Focusing** `text` @(138.5,446) 98×24 — "Stop Focusing" Lato Regular 16px/auto · color #ffffff (Label Color/Dark/Primary)
+  - **While your focus mode is on, all of your notifications will be off** `text` @(25,366) 325×48 — "While your focus mode is on, all of your notifications will be off" Lato Regular 16px/auto · color #ffffffde · align center
+  - **30:18** `text` @(136,210) 103×60 — "30:18" Lato Medium 40px/auto · color #ffffffde · align center
+  - **Frame 159** `frame` @(252,531) 99×31 · bg #ffffff36 · radius 6 · flex-row gap 10 pad 5/10/5/10
+    - **This Week** `text` @(262,536) 53×21 — "This Week" Lato Regular 12px/21px · color #ffffffde
+    - **vuesax/outline/arrow-down** (component) `instance` @(325,538.5) 16×16
+  - **Group 303** `frame` @(24,594) 327×233
+    - **Vector 3** `vector` @(45.1,594) 305.9×207 · bg #ffffffde · border 2px #ffffffde
+    - **1h** `text` @(24,771) 14×20 — "1h" Lato Regular 12px/20px · color #ffffffde
+    - **2h** `text` @(24,737) 14×20 — "2h" Lato Regular 12px/20px · color #ffffffde
+    - **3h** `text` @(24,703) 14×20 — "3h" Lato Regular 12px/20px · color #ffffffde
+    - **4h** `text` @(24,669) 14×20 — "4h" Lato Regular 12px/20px · color #ffffffde
+    - **5h** `text` @(24,635) 14×20 — "5h" Lato Regular 12px/20px · color #ffffffde
+    - **6h** `text` @(24,601) 14×20 — "6h" Lato Regular 12px/20px · color #ffffffde
+    - **Group 302** `frame` @(51.1,704) 31.1×123
+      - **SUN** `text` @(55.1,807) 24.1×20 — "SUN" Lato Regular 12px/20px · color #ff4949 (Error)
+      - **Rectangle 127** `rect` @(53.1,729) 28.1×67 · bg #a5a5a5 · radius 4
+      - **2h 30m** `text` @(51.1,704) 31.1×20 — "2h 30m" Lato Regular 10px/20px · color #ffffffde
+    - **Group 301** `frame` @(97.2,670) 31.1×157
+      - **MON** `text` @(98.2,807) 29.1×20 — "MON" Lato Regular 12px/20px · color #ffffffde
+      - **Rectangle 128** `rect` @(98.2,695) 28.1×101 · bg #a5a5a5 · radius 4
+      - **3h 30m** `text` @(97.2,670) 31.1×20 — "3h 30m" Lato Regular 10px/20px · color #ffffffde
+    - **Group 297** `frame` @(272.8,635) 31.1×192
+      - **FRI** `text` @(279.8,807) 18.1×20 — "FRI" Lato Regular 12px/20px · color #ffffffde
+      - **Rectangle 132** `rect` @(274.8,660) 28.1×136 · bg #8687e7 (Primary Color/50) · radius 4
+      - **4h 30m** `text` @(272.8,635) 31.1×20 — "4h 30m" Lato Regular 10px/20px · color #ffffffde
+    - **Group 300** `frame` @(143.4,620) 28.1×207
+      - **TUE** `text` @(146.4,807) 22.1×20 — "TUE" Lato Regular 12px/20px · color #ffffffde
+      - **Rectangle 129** `rect` @(143.4,645) 28.1×151 · bg #a5a5a5 · radius 4
+      - **5H** `text` @(151.4,620) 13×20 — "5H" Lato Regular 10px/20px · color #ffffffde
+    - **Group 299** `frame` @(186.5,688) 28.1×139
+      - **WED** `text` @(186.5,807) 28.1×20 — "WED" Lato Regular 12px/20px · color #ffffffde
+      - **Rectangle 130** `rect` @(186.5,713) 28.1×83 · bg #a5a5a5 · radius 4
+      - **3h** `text` @(195.5,688) 11×20 — "3h" Lato Regular 10px/20px · color #ffffffde
+    - **Group 298** `frame` @(229.6,658) 28.1×169
+      - **THU** `text` @(231.6,807) 24.1×20 — "THU" Lato Regular 12px/20px · color #ffffffde
+      - **Rectangle 131** `rect` @(229.6,679) 28.1×117 · bg #a5a5a5 · radius 4
+      - **4h** `text` @(238.7,658) 11×20 — "4h" Lato Regular 10px/20px · color #ffffffde
+    - **Group 296** `frame` @(318.9,722) 28.1×105
+      - **SAT** `text` @(322.9,807) 20.1×20 — "SAT" Lato Regular 12px/20px · color #ff4949 (Error)
+      - **Rectangle 133** `rect` @(318.9,747) 28.1×49 · bg #a5a5a5 · radius 4
+      - **2h** `text` @(327.9,722) 11×20 — "2h" Lato Regular 10px/20px · color #ffffffde
+  - **Applications** `text` @(24,851) 109×30 — "Applications" Lato Regular 20px/auto · color #ffffffde
+  - **Frame 201** `frame` @(24,897) 327×56
+    - **App Box** `frame` @(24,897) 327×56
+      - **Rectangle 134** `rect` @(24,897) 327×56 · bg #4c4c4c · radius 4
+      - **instagram** (component) `instance` @(36,909) 32×32
+        - **bg** `rect` @(38,911) 28×28 · bg radial-gradient(#b13589 0%, #c62f94 79%, #8a3ac8 100%) · radius 6
+        - **bg** `rect` @(38,911) 28×28 · bg radial-gradient(#e0e8b7 0%, #fb8a2e 44%, #e2425c 71%, #e2425c 100%) · radius 6
+        - **bg** `rect` @(38,911) 28×28 · bg radial-gradient(#406adc 16%, #6a45be 47%, #6a45be 100%) · radius 6
+        - **instagram** `vector` @(42,915) 20×20 · bg #ffffff (Label Color/Dark/Primary)
+      - **Instagram** `text` @(77,901) 62×21 — "Instagram" Lato Regular 14px/auto · color #ffffff (Label Color/Dark/Primary)
+      - **You spent 4h on Instagram today** `text` @(77,927) 171×18 — "You spent 4h on Instagram today" Lato Regular 12px/auto · color #ffffff (Label Color/Dark/Primary)
+      - **vuesax/outline/info-circle** (component) `instance` @(311,913) 24×24
+      - **Vector 4** `vector` @(295,905) 0×41 · border 2px #979797
+  - **Frame 200** `frame` @(24,969) 327×56
+    - **App Box** `frame` @(24,969) 327×56
+      - **Rectangle 134** `rect` @(24,969) 327×56 · bg #4c4c4c · radius 4
+      - **Twitter** `text` @(77,973) 46×21 — "Twitter" Lato Regular 14px/auto · color #ffffff (Label Color/Dark/Primary)
+      - **You spent 3h on Twitter today** `text` @(77,999) 157×18 — "You spent 3h on Twitter today" Lato Regular 12px/auto · color #ffffff (Label Color/Dark/Primary)
+      - **vuesax/outline/info-circle** (component) `instance` @(311,985) 24×24
+      - **Vector 4** `vector` @(295,977) 0×41 · border 2px #979797
+      - **twitter** (component) `instance` @(36,981) 32×32
+        - **twitter** `vector` @(39,986) 28×23 · bg #47acdf
+  - **Frame 199** `frame` @(24,1041) 327×56
+    - **Group 304** `frame` @(24,1041) 327×56
+      - **Rectangle 134** `rect` @(24,1041) 327×56 · bg #4c4c4c · radius 4
+      - **Facebook** `text` @(77,1045) 60×21 — "Facebook" Lato Regular 14px/auto · color #ffffff (Label Color/Dark/Primary)
+      - **You spent 1h on Facebbok today** `text` @(77,1071) 169×18 — "You spent 1h on Facebbok today" Lato Regular 12px/auto · color #ffffff (Label Color/Dark/Primary)
+      - **vuesax/outline/info-circle** (component) `instance` @(311,1057) 24×24
+      - **Vector 4** `vector` @(295,1049) 0×41 · border 2px #979797
+      - **Facebook** (component) `instance` @(36,1053) 32×32
+        - **bg** `ellipse` @(38,1055) 28×28 · bg linear-gradient(#18acfe 0%, #0163e0 100%) · radius 50%
+        - **f** `vector` @(46,1061) 12×22 · bg #ffffff (Label Color/Dark/Primary)
+  - **Frame 198** `frame` @(24,1113) 327×56
+    - **Group 305** `frame` @(24,1113) 327×56
+      - **Rectangle 134** `rect` @(24,1113) 327×56 · bg #4c4c4c · radius 4
+      - **Telegram** `text` @(77,1117) 57×21 — "Telegram" Lato Regular 14px/auto · color #ffffff (Label Color/Dark/Primary)
+      - **You spent 30m on Telegram today** `text` @(77,1143) 176×18 — "You spent 30m on Telegram today" Lato Regular 12px/auto · color #ffffff (Label Color/Dark/Primary)
+      - **vuesax/outline/info-circle** (component) `instance` @(311,1129) 24×24
+      - **Vector 4** `vector` @(295,1121) 0×41 · border 2px #979797
+      - **telegram** (component) `instance` @(36,1125) 32×32
+        - **bg** `ellipse` @(38,1127) 28×28 · bg linear-gradient(#37bbfe 0%, #007dbb 100%) · radius 50%
+        - **vector** `vector` @(43,1134) 16×14 · bg #ffffff (Label Color/Dark/Primary)
+  - **Frame 197** `frame` @(24,1185) 327×56
+    - **Group 306** `frame` @(24,1185) 327×56
+      - **Rectangle 134** `rect` @(24,1185) 327×56 · bg #4c4c4c · radius 4
+      - **Gmail** `text` @(77,1189) 37×21 — "Gmail" Lato Regular 14px/auto · color #ffffff (Label Color/Dark/Primary)
+      - **You spent 45m on Gmail today** `text` @(77,1215) 159×18 — "You spent 45m on Gmail today" Lato Regular 12px/auto · color #ffffff (Label Color/Dark/Primary)
+      - **vuesax/outline/info-circle** (component) `instance` @(311,1201) 24×24
+      - **Vector 4** `vector` @(295,1193) 0×41 · border 2px #979797
+      - **gmail** (component) `instance` @(36,1197) 32×32
+        - **bg** `vector` @(38,1199) 28×28 · bg #ffffff (Label Color/Dark/Primary)
+        - **gmail** `frame` @(41,1204) 22×17
+          - **Vector** `vector` @(45.9,1205.5) 12.1×11.3 · bg #ea4335
+          - **Vector** `vector` @(58.1,1204) 4.9×8.3 · bg #fbbc05
+          - **Vector** `vector` @(58.1,1208.5) 4.9×12.5 · bg #34a853
+          - **Vector** `vector` @(45.9,1212.1) 0×8.9 · bg #c5221f
+          - **Vector** `vector` @(41,1204) 4.9×8.1 · bg #c5221f
+          - **Vector** `vector` @(45.9,1205.5) 0×6.5 · bg #c5221f
+          - **Vector** `vector` @(41,1208.5) 4.9×12.5 · bg #4285f4
+  - **Group 309** `frame` @(0,1281) 375×132
+    - **Rectangle 96** `rect` @(0,1313) 375×100 · bg #363636 (Secondary Color)
+    - **Group 265** `frame` @(20,1325) 48×50
+      - **Rectangle 126** `rect` @(20,1325) 48×50
+      - **Group 264** `frame` @(29,1325) 30×50
+        - **Index** `text` @(29,1357) 30×18 — "Index" Lato Regular 12px/auto · color #ffffffde
+        - **vuesax/outline/home-2** (component) `instance` @(32,1325) 24×24
+    - **Group 162** `frame` @(156,1281) 64×64
+      - **Ellipse 14** `ellipse` @(156,1281) 64×64 · bg #8687e7 (Primary Color) · radius 50%
+      - **vuesax/outline/add** (component) `instance` @(172,1297) 32×32
+    - **Group 169** `frame` @(240,1325) 48×50
+      - **Rectangle 98** `rect` @(240,1325) 48×50
+      - **Group 163** `frame` @(248,1325) 31×50
+        - **vuesax/bold/clock** (component) `instance` @(252,1325) 24×24
+        - **Focus** `text` @(248,1357) 31×18 — "Focus" Lato Regular 12px/auto · color #ffffffde
+    - **Group 170** `frame` @(308,1325) 48×50
+      - **Rectangle 99** `rect` @(308,1325) 48×50
+      - **Group 164** `frame` @(314,1325) 36×50
+        - **vuesax/outline/user** (component) `instance` @(320,1325) 24×24
+        - **Profile** `text` @(314,1357) 36×18 — "Profile" Lato Regular 12px/auto · color #ffffffde
+    - **Group 168** `frame` @(88,1325) 48×50
+      - **Rectangle 97** `rect` @(88,1325) 48×50
+      - **Group 161** `frame` @(88,1325) 48×50
+        - **vuesax/outline/calendar** (component) `instance` @(100,1325) 24×24
+        - **Calendar** `text` @(88,1357) 48×18 — "Calendar" Lato Regular 12px/auto · color #ffffffde
+    - **Rectangle 90** `rect` @(122,1392) 134×5 · bg #ffffff (Label Color/Dark/Primary) · radius 36
+  - **StatusBar / iPhone X (or newer)** (component: StatusBar / iPhone X (or newer) [Dark Mode=True, Type=Default]) `instance` @(0,0) 375×44

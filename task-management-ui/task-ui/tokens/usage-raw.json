@@ -1,0 +1,349 @@
+{
+  "colorStyles": {
+    "Gray 1": "#333333",
+    "color/black": "#24252c",
+    "Color/Primary": "#5f33e1",
+    "Color/Black": "#24252c",
+    "Color/Secondery": "#6e6a7c",
+    "Orange/54 - FFB02E": "#ffb02e",
+    "Magenta/43 - BB1D80": "#bb1d80",
+    "Neutral/8 - FFFFFF": "#ffffff",
+    "Magenta/45 - F70A8D": "#f70a8d",
+    "Neutral/2 - 212121": "#212121",
+    "Red Orange/94 - 402A32": "#402a32",
+    "color/white": "#fafafa",
+    "color/grey": "#eff0f7",
+    "color/yellow": "#f6e31a",
+    "System Bg Dark Base / Primary": "#000000",
+    "Label Light / Primary": "#000000",
+    "Color Light / Green": "#34c759",
+    "SystemGreen / Light": "#34c759",
+    "Grayscale/Label": "#6e7191",
+    "Grayscale/Input": "#eff0f6",
+    "Grayscale/Off-Black": "#14142b",
+    "Color/White": "#cccccc"
+  },
+  "colorsByUsage": [
+    {
+      "color": "#24252c",
+      "uses": 41,
+      "style": "Color/Black"
+    },
+    {
+      "color": "#ffffff",
+      "uses": 33,
+      "style": "Neutral/8 - FFFFFF"
+    },
+    {
+      "color": "#5f33e1",
+      "uses": 17,
+      "style": "Color/Primary"
+    },
+    {
+      "color": "#6e6a7c",
+      "uses": 16,
+      "style": "Color/Secondery"
+    },
+    {
+      "color": "#ab94ff",
+      "uses": 8,
+      "style": null
+    },
+    {
+      "color": "#eee9ff",
+      "uses": 6,
+      "style": null
+    },
+    {
+      "color": "#ffe4f2",
+      "uses": 6,
+      "style": null
+    },
+    {
+      "color": "#ede8ff",
+      "uses": 5,
+      "style": null
+    },
+    {
+      "color": "#0087ff",
+      "uses": 3,
+      "style": null
+    },
+    {
+      "color": "#ede4ff",
+      "uses": 3,
+      "style": null
+    },
+    {
+      "color": "#ffe6d4",
+      "uses": 3,
+      "style": null
+    },
+    {
+      "color": "#d9d9d9",
+      "uses": 2,
+      "style": null
+    },
+    {
+      "color": "#ffe9e1",
+      "uses": 2,
+      "style": null
+    },
+    {
+      "color": "#000000",
+      "uses": 2,
+      "style": "System Bg Dark Base / Primary"
+    },
+    {
+      "color": "#ff7d53",
+      "uses": 2,
+      "style": null
+    },
+    {
+      "color": "#fff6d4",
+      "uses": 2,
+      "style": null
+    },
+    {
+      "color": "#e3f2ff",
+      "uses": 2,
+      "style": null
+    },
+    {
+      "color": "#eaed2a",
+      "uses": 1,
+      "style": null
+    },
+    {
+      "color": "#ffd7e4",
+      "uses": 1,
+      "style": null
+    },
+    {
+      "color": "#92deff",
+      "uses": 1,
+      "style": null
+    },
+    {
+      "color": "#be9fff",
+      "uses": 1,
+      "style": null
+    },
+    {
+      "color": "#7ffcaa",
+      "uses": 1,
+      "style": null
+    },
+    {
+      "color": "#a4e7f9",
+      "uses": 1,
+      "style": null
+    },
+    {
+      "color": "#e7f3ff",
+      "uses": 1,
+      "style": null
+    },
+    {
+      "color": "#8764ff",
+      "uses": 1,
+      "style": null
+    },
+    {
+      "color": "#f478b8",
+      "uses": 1,
+      "style": null
+    },
+    {
+      "color": "#9260f4",
+      "uses": 1,
+      "style": null
+    },
+    {
+      "color": "#ff9142",
+      "uses": 1,
+      "style": null
+    },
+    {
+      "color": "#ffd12e",
+      "uses": 1,
+      "style": null
+    },
+    {
+      "color": "#047c78",
+      "uses": 1,
+      "style": null
+    }
+  ],
+  "typography": [
+    {
+      "family": "Lexend Deca",
+      "weight": "Regular",
+      "size": 11,
+      "lineHeight": "100%",
+      "letterSpacing": "0",
+      "uses": 32,
+      "samples": [
+        "6",
+        "4",
+        "Office Project",
+        "Personal Project"
+      ]
+    },
+    {
+      "family": "Lexend Deca",
+      "weight": "Regular",
+      "size": 14,
+      "lineHeight": "100%",
+      "letterSpacing": "0",
+      "uses": 20,
+      "samples": [
+        "This productive tool is designed to help",
+        "Hello!",
+        "Your today’s task\nalmost done!",
+        "85%"
+      ]
+    },
+    {
+      "family": "Lexend Deca",
+      "weight": "SemiBold",
+      "size": 19,
+      "lineHeight": "100%",
+      "letterSpacing": "0",
+      "uses": 12,
+      "samples": [
+        "Let’s Start",
+        "Livia Vaccaro",
+        "In Progress",
+        "Task Groups"
+      ]
+    },
+    {
+      "family": "Lexend Deca",
+      "weight": "Regular",
+      "size": 9,
+      "lineHeight": "100%",
+      "letterSpacing": "0",
+      "uses": 9,
+      "samples": [
+        "Done",
+        "In Progress",
+        "To-do",
+        "Project Name"
+      ]
+    },
+    {
+      "family": "Lexend Deca",
+      "weight": "SemiBold",
+      "size": 14,
+      "lineHeight": "100%",
+      "letterSpacing": "0",
+      "uses": 3,
+      "samples": [
+        "View Task",
+        "All",
+        "Work"
+      ]
+    },
+    {
+      "family": "Lexend Deca",
+      "weight": "SemiBold",
+      "size": 24,
+      "lineHeight": "100%",
+      "letterSpacing": "0",
+      "uses": 1,
+      "samples": [
+        "Task Management &\nTo-Do List"
+      ]
+    },
+    {
+      "family": "Poppins",
+      "weight": "SemiBold Italic",
+      "size": 14,
+      "lineHeight": "17px",
+      "letterSpacing": "0",
+      "uses": 1,
+      "samples": [
+        "Grocery\nshop"
+      ]
+    }
+  ],
+  "radii": [
+    {
+      "value": 15,
+      "uses": 19
+    },
+    {
+      "value": 7,
+      "uses": 11
+    },
+    {
+      "value": 3,
+      "uses": 4
+    },
+    {
+      "value": 9,
+      "uses": 4
+    },
+    {
+      "value": 19,
+      "uses": 2
+    },
+    {
+      "value": 24,
+      "uses": 1
+    }
+  ],
+  "spacing": {
+    "gaps": [],
+    "paddings": []
+  },
+  "shadows": [
+    {
+      "value": "shadow 0px 4px 32px 0px #0000000a",
+      "uses": 18
+    },
+    {
+      "value": "foreground_blur 150px",
+      "uses": 15
+    },
+    {
+      "value": "foreground_blur 100px",
+      "uses": 5
+    },
+    {
+      "value": "foreground_blur 130px",
+      "uses": 3
+    },
+    {
+      "value": "foreground_blur 30px",
+      "uses": 2
+    },
+    {
+      "value": "shadow 2px 10px 18px 0px #5f33e17d",
+      "uses": 2
+    },
+    {
+      "value": "shadow 0px 6px 6px 0px #5f33e159",
+      "uses": 2
+    },
+    {
+      "value": "shadow 0px 0px 20px 0px #00000008",
+      "uses": 1
+    }
+  ],
+  "fonts": [
+    {
+      "font": "Lexend Deca Regular",
+      "uses": 61
+    },
+    {
+      "font": "Lexend Deca SemiBold",
+      "uses": 16
+    },
+    {
+      "font": "Poppins SemiBold Italic",
+      "uses": 1
+    }
+  ]
+}

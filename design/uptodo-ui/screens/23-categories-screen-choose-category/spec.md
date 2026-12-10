@@ -1,0 +1,111 @@
+# Categories screen / Choose category
+
+Section: **Category** · Frame 375×812 · Background #121212
+
+![screen](screen.png)
+
+Coordinates are absolute within the screen (top-left = 0,0) in points (1x). Colors are hex; names in parentheses are the design's color styles.
+Status bar, keyboard and icon internals are summarised as components.
+
+## Layer tree
+
+- **Categories screen / Choose category** `frame` @(0,0) 375×812 · bg #121212 (BG Color)
+  - **Group 172** `frame` @(24,56) 327×42
+    - **Group 158** `frame` @(24,56) 42×42
+      - **Rectangle 95** `rect` @(24,56) 42×42
+      - **vuesax/outline/sort** (component) `instance` @(33,65) 24×24
+    - **Group 159** `frame` @(309,56) 42×42
+      - **Rectangle 95** `rect` @(309,56) 42×42
+      - **Ellipse 13** `ellipse` @(309,56) 42×42 · bg image · radius 50%
+    - **Home Page** `text` @(140,67) 96×20 — "Home Page" Lato Regular 20px/20px · color #ffffffde · align center
+  - **Task Box** `frame` @(24,609) 327×186
+    - **vuesax/outline/tag** (component) `instance` @(80,771) 24×24
+    - **vuesax/outline/timer** (component) `instance` @(24,771) 24×24
+    - **Do math homework** `text` @(24,661) 156×27 — "Do math homework" Lato Regular 18px/auto · color #ffffff (Label Color/Dark/Primary)
+    - **Do chapter 2 to 5 for next week** `text` @(24,717) 247×27 — "Do chapter 2 to 5 for next week" Lato Regular 18px/auto · color #afafaf (gray)
+    - **Add Task** `text` @(25,609) 81×30 — "Add Task" Lato Bold 20px/auto · color #ffffff (Label Color/Dark/Primary)
+    - **vuesax/outline/send** (component) `instance` @(327,771) 24×24
+    - **vuesax/outline/flag** (component) `instance` @(136,771) 24×24
+  - **Rectangle 103** `rect` @(0,0) 375×812 · bg #000000bd
+  - **StatusBar / iPhone X (or newer)** (component: StatusBar / iPhone X (or newer) [Dark Mode=True, Type=Default]) `instance` @(0,0) 375×44
+  - **Rectangle 90** `rect` @(121,799) 134×5 · bg #ffffff (Label Color/Dark/Primary) · radius 36
+  - **Category Box** `frame` @(24,128) 327×556
+    - **Rectangle 118** `rect` @(24,128) 327×556 · bg #363636 (Secondary Color) · radius 4
+    - **Add Category Button** `frame` @(43,625) 289×48 · bg #8687e7 (Primary Color) · radius 4 · flex-row gap 10 pad 12/24/12/24
+      - **Add Category** `text` @(139,637) 97×24 — "Add Category" Lato Regular 16px/auto · color #ffffff (Label Color/Dark/Primary)
+    - **Choose Category** `text` @(127,138) 123×24 — "Choose Category" Lato Bold 16px/auto · color #ffffffde
+    - **Divider** `vector` @(29,172) 316×0 · border 1px #979797
+    - **Group 286** `frame` @(43,187) 64×90
+      - **Grocery** `text` @(50,256) 50×21 — "Grocery" Lato Medium 14px/auto · color #ffffffde
+      - **Group 267** `frame` @(43,187) 64×64
+        - **Rectangle 119** `rect` @(43,187) 64×64 · bg #ccff80 · radius 4
+        - **bread 1** `frame` @(59,203) 32×32
+          - **Vector** `vector` @(62,208) 26×22 · border 2px #21a300
+    - **Group 280** `frame` @(43,399) 64×90
+      - **Music** `text` @(57,468) 37×21 — "Music" Lato Medium 14px/auto · color #ffffffde
+      - **Group 273** `frame` @(43,399) 64×64
+        - **Rectangle 119** `rect` @(43,399) 64×64 · bg #fc80ff · radius 4
+        - **music (1) 1** `frame` @(61,417) 29×29
+          - **Vector** `vector` @(63.5,419.1) 24.1×24.9 · bg #a000a3
+    - **Group 287** `frame` @(156,187) 64×90
+      - **Work** `text` @(171,256) 35×21 — "Work" Lato Medium 14px/auto · color #ffffffde
+      - **Group 268** `frame` @(156,187) 64×64
+        - **Rectangle 119** `rect` @(156,187) 64×64 · bg #ff9680 · radius 4
+        - **briefcase 1** `frame` @(172,203) 32×32
+          - **Vector** `vector` @(173,206) 30×26 · bg #a31d00
+    - **Group 284** `frame` @(156,293) 64×90
+      - **University** `text` @(157,362) 63×21 — "University" Lato Medium 14px/auto · color #ffffffde
+      - **Group 271** `frame` @(156,293) 64×64
+        - **Rectangle 119** `rect` @(156,293) 64×64 · bg #809cff · radius 4
+        - **mortarboard 1** `frame` @(172,309) 32×32
+          - **Vector** `vector` @(173.3,315.1) 28×21.2 · bg #0055a3
+    - **Group 279** `frame` @(42,505) 64×90
+      - **Home** `text` @(55,574) 38×21 — "Home" Lato Medium 14px/auto · color #ffffffde
+      - **Group 276** `frame` @(42,505) 64×64
+        - **Rectangle 119** `rect` @(42,505) 64×64 · bg #ffcc80 · radius 4
+        - **home (2) 1** `frame` @(58,521) 32×32
+          - **Vector** `vector` @(62,523.6) 24×26.7 · bg #a36200
+    - **Group 281** `frame` @(156,399) 64×90
+      - **Health** `text` @(167,468) 42×21 — "Health" Lato Medium 14px/auto · color #ffffffde
+      - **Group 274** `frame` @(156,399) 64×64
+        - **Rectangle 119** `rect` @(156,399) 64×64 · bg #80ffa3 · radius 4
+        - **heartbeat 1** `frame` @(172,415) 32×32
+          - **Vector** `vector` @(174,419) 28.1×24 · bg #00a3a3
+    - **Group 283** `frame` @(269,293) 64×90
+      - **Social** `text` @(283,362) 36×21 — "Social" Lato Medium 14px/auto · color #ffffffde
+      - **Group 272** `frame` @(269,293) 64×64
+        - **Rectangle 119** `rect` @(269,293) 64×64 · bg #ff80eb · radius 4
+        - **megaphone 1** `frame` @(285,309) 32×32
+          - **Vector** `vector` @(301.9,311) 10×24.7 · bg #a30089
+          - **Vector** `vector` @(285,317.2) 19.1×12.4 · bg #a30089
+          - **Vector** `vector` @(288.3,318.9) 28.7×20.1 · bg #a30089
+    - **Group 282** `frame` @(269,399) 64×90
+      - **Movie** `text` @(282,468) 39×21 — "Movie" Lato Medium 14px/auto · color #ffffffde
+      - **Group 275** `frame` @(269,399) 64×64
+        - **Rectangle 119** `rect` @(269,399) 64×64 · bg #80d1ff · radius 4
+        - **video-camera 1** `frame` @(285,415) 32×32
+          - **Vector** `vector` @(287.7,423) 26.7×16 · bg #0069a3
+    - **Group 288** `frame` @(269,187) 64×90
+      - **Sport** `text` @(284,256) 34×21 — "Sport" Lato Medium 14px/auto · color #ffffffde
+      - **Group 269** `frame` @(269,187) 64×64
+        - **Rectangle 119** `rect` @(269,187) 64×64 · bg #80ffff · radius 4
+        - **sport 1** `frame` @(285,203) 32×32
+          - **Vector** `vector` @(285,203) 32×32
+          - **Group** `frame` @(285,209.7) 32×16
+            - **Vector** `vector` @(285,209.7) 32×16 · bg #00a32f
+    - **Group 285** `frame` @(43,293) 64×90
+      - **Design** `text` @(54,362) 43×21 — "Design" Lato Medium 14px/auto · color #ffffffde
+      - **Group 270** `frame` @(43,293) 64×64
+        - **Rectangle 119** `rect` @(43,293) 64×64 · bg #80ffd9 · radius 4
+        - **design (1) 1** `frame` @(59,309) 32×32
+          - **XMLID_1580_** `vector` @(63.8,327.6) 9×9 · border 1.7px #00a372
+          - **XMLID_1579_** `vector` @(76.8,313.8) 8.8×8.8 · border 1.7px #00a372
+          - **XMLID_1578_** `vector` @(76.7,327.7) 9×8.9 · bg #00a372
+          - **XMLID_1577_** `vector` @(76.6,327.7) 9×8.9 · bg #00a372
+          - **XMLID_1576_** `vector` @(63.8,313.9) 8.8×8.7 · border 1.7px #00a372
+    - **Group 278** `frame` @(151,505) 74×90
+      - **Create New** `text` @(151,574) 74×21 — "Create New" Lato Medium 14px/auto · color #ffffffde
+      - **Group 277** `frame` @(156,505) 64×64
+        - **Rectangle 119** `rect` @(156,505) 64×64 · bg #80ffd1 · radius 4
+        - **add 1** `frame` @(172,521) 32×32
+          - **Vector** `vector` @(172.5,521.5) 31×31 · bg #00a369

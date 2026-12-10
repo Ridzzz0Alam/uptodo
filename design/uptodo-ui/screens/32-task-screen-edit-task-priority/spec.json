@@ -1,0 +1,1278 @@
+{
+ "name": "Task Screen / Edit Task Priority",
+ "type": "FRAME",
+ "x": 0,
+ "y": 0,
+ "w": 375,
+ "h": 812,
+ "fill": "#121212",
+ "fillToken": "BG Color",
+ "children": [
+  {
+   "name": "Rectangle 104",
+   "type": "ROUNDED_RECTANGLE",
+   "x": 0,
+   "y": 0,
+   "w": 375,
+   "h": 812,
+   "fill": "#363636"
+  },
+  {
+   "name": "StatusBar / iPhone X (or newer)",
+   "type": "INSTANCE",
+   "x": 0,
+   "y": 0,
+   "w": 375,
+   "h": 44,
+   "component": "StatusBar / iPhone X (or newer) [Dark Mode=True, Type=Default]"
+  },
+  {
+   "name": "Close",
+   "type": "FRAME",
+   "x": 24,
+   "y": 55,
+   "w": 32,
+   "h": 32,
+   "children": [
+    {
+     "name": "Rectangle 120",
+     "type": "ROUNDED_RECTANGLE",
+     "x": 24,
+     "y": 55,
+     "w": 32,
+     "h": 32,
+     "fill": "#1d1d1d",
+     "radius": 4
+    },
+    {
+     "name": "vuesax/outline/add",
+     "type": "INSTANCE",
+     "x": 28,
+     "y": 59,
+     "w": 24,
+     "h": 24,
+     "component": "vuesax/outline/add"
+    }
+   ]
+  },
+  {
+   "name": "Repeat",
+   "type": "FRAME",
+   "x": 319,
+   "y": 55,
+   "w": 32,
+   "h": 32,
+   "children": [
+    {
+     "name": "Rectangle 120",
+     "type": "ROUNDED_RECTANGLE",
+     "x": 319,
+     "y": 55,
+     "w": 32,
+     "h": 32,
+     "fill": "#1d1d1d",
+     "radius": 4
+    },
+    {
+     "name": "vuesax/outline/repeat",
+     "type": "INSTANCE",
+     "x": 323,
+     "y": 59,
+     "w": 24,
+     "h": 24,
+     "component": "vuesax/outline/repeat"
+    }
+   ]
+  },
+  {
+   "name": "Task Title",
+   "type": "FRAME",
+   "x": 24,
+   "y": 113,
+   "w": 327,
+   "h": 61,
+   "children": [
+    {
+     "name": "vuesax/outline/edit-2",
+     "type": "INSTANCE",
+     "x": 327,
+     "y": 113,
+     "w": 24,
+     "h": 24,
+     "component": "vuesax/outline/edit-2"
+    },
+    {
+     "name": "Ellipse 15",
+     "type": "ELLIPSE",
+     "x": 24,
+     "y": 117,
+     "w": 16,
+     "h": 16,
+     "fill": "#363636",
+     "stroke": {
+      "color": "#ffffff",
+      "width": 1.5,
+      "align": "inside"
+     },
+     "radius": "50%"
+    },
+    {
+     "name": "Do Math Homework",
+     "type": "TEXT",
+     "x": 61,
+     "y": 114,
+     "w": 175,
+     "h": 21,
+     "fill": "#ffffff",
+     "text": "Do Math Homework",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 20,
+      "lineHeight": "21px",
+      "letterSpacing": "-0.3px"
+     }
+    },
+    {
+     "name": "Do chapter 2 to 5 for next week",
+     "type": "TEXT",
+     "x": 61,
+     "y": 150,
+     "w": 220,
+     "h": 24,
+     "fill": "#afafaf",
+     "fillToken": "gray",
+     "text": "Do chapter 2 to 5 for next week",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Sub - Task",
+   "type": "FRAME",
+   "x": 24,
+   "y": 416,
+   "w": 329,
+   "h": 37,
+   "children": [
+    {
+     "name": "Sub - Task",
+     "type": "TEXT",
+     "x": 56,
+     "y": 424,
+     "w": 67,
+     "h": 21,
+     "fill": "#ffffff",
+     "text": "Sub - Task",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 16,
+      "lineHeight": "21px",
+      "letterSpacing": "-0.3px"
+     }
+    },
+    {
+     "name": "Frame 161",
+     "type": "FRAME",
+     "x": 249,
+     "y": 416,
+     "w": 104,
+     "h": 37,
+     "fill": "#ffffff36",
+     "radius": 6,
+     "autoLayout": {
+      "direction": "row",
+      "gap": 10,
+      "padding": [
+       8,
+       16,
+       8,
+       16
+      ],
+      "justify": "center",
+      "align": "center"
+     },
+     "children": [
+      {
+       "name": "Add Sub - Task",
+       "type": "TEXT",
+       "x": 265,
+       "y": 424,
+       "w": 72,
+       "h": 21,
+       "fill": "#ffffff",
+       "text": "Add Sub - Task",
+       "font": {
+        "family": "Lato",
+        "weight": "Regular",
+        "size": 12,
+        "lineHeight": "21px",
+        "letterSpacing": "-0.3px"
+       }
+      }
+     ]
+    },
+    {
+     "name": "vuesax/outline/hierarchy",
+     "type": "INSTANCE",
+     "x": 24,
+     "y": 423,
+     "w": 24,
+     "h": 24,
+     "component": "vuesax/outline/hierarchy"
+    }
+   ]
+  },
+  {
+   "name": "Task Time",
+   "type": "FRAME",
+   "x": 24,
+   "y": 212,
+   "w": 327,
+   "h": 37,
+   "children": [
+    {
+     "name": "Task Time :",
+     "type": "TEXT",
+     "x": 56,
+     "y": 220,
+     "w": 73,
+     "h": 21,
+     "fill": "#ffffff",
+     "text": "Task Time :",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 16,
+      "lineHeight": "21px",
+      "letterSpacing": "-0.3px"
+     }
+    },
+    {
+     "name": "Frame 159",
+     "type": "FRAME",
+     "x": 243,
+     "y": 212,
+     "w": 108,
+     "h": 37,
+     "fill": "#ffffff36",
+     "radius": 6,
+     "autoLayout": {
+      "direction": "row",
+      "gap": 10,
+      "padding": [
+       8,
+       16,
+       8,
+       16
+      ],
+      "justify": "center",
+      "align": "center"
+     },
+     "children": [
+      {
+       "name": "Today At 16:45",
+       "type": "TEXT",
+       "x": 259,
+       "y": 220,
+       "w": 76,
+       "h": 21,
+       "fill": "#ffffff",
+       "text": "Today At 16:45",
+       "font": {
+        "family": "Lato",
+        "weight": "Regular",
+        "size": 12,
+        "lineHeight": "21px",
+        "letterSpacing": "-0.3px"
+       }
+      }
+     ]
+    },
+    {
+     "name": "vuesax/outline/timer",
+     "type": "INSTANCE",
+     "x": 24,
+     "y": 219,
+     "w": 24,
+     "h": 24,
+     "component": "vuesax/outline/timer"
+    }
+   ]
+  },
+  {
+   "name": "Task Priority",
+   "type": "FRAME",
+   "x": 24,
+   "y": 350,
+   "w": 327,
+   "h": 37,
+   "children": [
+    {
+     "name": "Task Priority :",
+     "type": "TEXT",
+     "x": 56,
+     "y": 358,
+     "w": 91,
+     "h": 21,
+     "fill": "#ffffff",
+     "text": "Task Priority :",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 16,
+      "lineHeight": "21px",
+      "letterSpacing": "-0.3px"
+     }
+    },
+    {
+     "name": "Frame 160",
+     "type": "FRAME",
+     "x": 281,
+     "y": 350,
+     "w": 70,
+     "h": 37,
+     "fill": "#ffffff36",
+     "radius": 6,
+     "autoLayout": {
+      "direction": "row",
+      "gap": 10,
+      "padding": [
+       8,
+       16,
+       8,
+       16
+      ],
+      "justify": "center",
+      "align": "center"
+     },
+     "children": [
+      {
+       "name": "Default",
+       "type": "TEXT",
+       "x": 297,
+       "y": 358,
+       "w": 38,
+       "h": 21,
+       "fill": "#ffffff",
+       "text": "Default",
+       "font": {
+        "family": "Lato",
+        "weight": "Regular",
+        "size": 12,
+        "lineHeight": "21px",
+        "letterSpacing": "-0.3px"
+       }
+      }
+     ]
+    },
+    {
+     "name": "vuesax/outline/flag",
+     "type": "INSTANCE",
+     "x": 24,
+     "y": 357,
+     "w": 24,
+     "h": 24,
+     "component": "vuesax/outline/flag"
+    }
+   ]
+  },
+  {
+   "name": "Task Category",
+   "type": "FRAME",
+   "x": 24,
+   "y": 283,
+   "w": 327,
+   "h": 40,
+   "children": [
+    {
+     "name": "Task Category :",
+     "type": "TEXT",
+     "x": 56,
+     "y": 293,
+     "w": 102,
+     "h": 21,
+     "fill": "#ffffff",
+     "text": "Task Category :",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 16,
+      "lineHeight": "21px",
+      "letterSpacing": "-0.3px"
+     }
+    },
+    {
+     "name": "Frame 162",
+     "type": "FRAME",
+     "x": 233,
+     "y": 283,
+     "w": 118,
+     "h": 40,
+     "fill": "#ffffff36",
+     "radius": 6,
+     "autoLayout": {
+      "direction": "row",
+      "gap": 10,
+      "padding": [
+       8,
+       16,
+       8,
+       16
+      ],
+      "justify": "center",
+      "align": "center"
+     },
+     "children": [
+      {
+       "name": "mortarboard 1",
+       "type": "FRAME",
+       "x": 249,
+       "y": 291,
+       "w": 24,
+       "h": 24,
+       "children": [
+        {
+         "name": "Vector",
+         "type": "VECTOR",
+         "x": 250,
+         "y": 295.6,
+         "w": 21,
+         "h": 15.9,
+         "fill": "#54adff"
+        }
+       ]
+      },
+      {
+       "name": "University",
+       "type": "TEXT",
+       "x": 283,
+       "y": 292.5,
+       "w": 52,
+       "h": 21,
+       "fill": "#ffffff",
+       "text": "University",
+       "font": {
+        "family": "Lato",
+        "weight": "Regular",
+        "size": 12,
+        "lineHeight": "21px",
+        "letterSpacing": "-0.3px"
+       }
+      }
+     ]
+    },
+    {
+     "name": "vuesax/outline/tag",
+     "type": "INSTANCE",
+     "x": 24,
+     "y": 291,
+     "w": 24,
+     "h": 24,
+     "component": "vuesax/outline/tag"
+    }
+   ]
+  },
+  {
+   "name": "Delete Task",
+   "type": "FRAME",
+   "x": 24,
+   "y": 482,
+   "w": 114,
+   "h": 24,
+   "children": [
+    {
+     "name": "vuesax/outline/trash",
+     "type": "INSTANCE",
+     "x": 24,
+     "y": 482,
+     "w": 24,
+     "h": 24,
+     "component": "vuesax/outline/trash"
+    },
+    {
+     "name": "Delete Task",
+     "type": "TEXT",
+     "x": 59,
+     "y": 483,
+     "w": 79,
+     "h": 21,
+     "fill": "#ff4949",
+     "fillToken": "Error",
+     "text": "Delete Task",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 16,
+      "lineHeight": "21px",
+      "letterSpacing": "-0.3px"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Create Category Button",
+   "type": "FRAME",
+   "x": 24,
+   "y": 724,
+   "w": 327,
+   "h": 48,
+   "fill": "#8687e7",
+   "fillToken": "Primary Color",
+   "radius": 4,
+   "autoLayout": {
+    "direction": "row",
+    "gap": 10,
+    "padding": [
+     12,
+     24,
+     12,
+     24
+    ],
+    "justify": "center",
+    "align": "center"
+   },
+   "children": [
+    {
+     "name": "Edit Task",
+     "type": "TEXT",
+     "x": 156,
+     "y": 736,
+     "w": 63,
+     "h": 24,
+     "fill": "#ffffff",
+     "text": "Edit Task",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Rectangle 103",
+   "type": "ROUNDED_RECTANGLE",
+   "x": 0,
+   "y": 0,
+   "w": 375,
+   "h": 812,
+   "fill": "#000000bd"
+  },
+  {
+   "name": "Edit Task Priority",
+   "type": "FRAME",
+   "x": 24,
+   "y": 228,
+   "w": 327,
+   "h": 360,
+   "children": [
+    {
+     "name": "Rectangle 121",
+     "type": "ROUNDED_RECTANGLE",
+     "x": 24,
+     "y": 228,
+     "w": 327,
+     "h": 360,
+     "fill": "#363636",
+     "radius": 4
+    },
+    {
+     "name": "Divider",
+     "type": "VECTOR",
+     "x": 32,
+     "y": 268,
+     "w": 312,
+     "h": 0,
+     "stroke": {
+      "color": "#979797",
+      "width": 1,
+      "align": "center"
+     }
+    },
+    {
+     "name": "Edit Task Priority",
+     "type": "TEXT",
+     "x": 130,
+     "y": 238,
+     "w": 114,
+     "h": 20,
+     "fill": "#ffffffde",
+     "text": "Edit Task Priority",
+     "font": {
+      "family": "Lato",
+      "weight": "Bold",
+      "size": 16,
+      "lineHeight": "20px",
+      "letterSpacing": "-0.5px"
+     },
+     "align": "center"
+    },
+    {
+     "name": "Cancel Button",
+     "type": "FRAME",
+     "x": 32,
+     "y": 532,
+     "w": 143,
+     "h": 48,
+     "radius": 4,
+     "autoLayout": {
+      "direction": "row",
+      "gap": 10,
+      "padding": [
+       12,
+       24,
+       12,
+       24
+      ],
+      "justify": "center",
+      "align": "center"
+     },
+     "children": [
+      {
+       "name": "Cancel",
+       "type": "TEXT",
+       "x": 79.5,
+       "y": 544,
+       "w": 48,
+       "h": 24,
+       "fill": "#8687e7",
+       "fillToken": "Primary Color",
+       "text": "Cancel",
+       "font": {
+        "family": "Lato",
+        "weight": "Regular",
+        "size": 16,
+        "lineHeight": "auto",
+        "letterSpacing": "0"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Group 228",
+     "type": "FRAME",
+     "x": 35,
+     "y": 290,
+     "w": 64,
+     "h": 64,
+     "children": [
+      {
+       "name": "Rectangle 122",
+       "type": "ROUNDED_RECTANGLE",
+       "x": 35,
+       "y": 290,
+       "w": 64,
+       "h": 64,
+       "fill": "#8687e7",
+       "fillToken": "Primary Color",
+       "radius": 4
+      },
+      {
+       "name": "Group 227",
+       "type": "FRAME",
+       "x": 55,
+       "y": 297,
+       "w": 24,
+       "h": 50,
+       "children": [
+        {
+         "name": "1",
+         "type": "TEXT",
+         "x": 62,
+         "y": 326,
+         "w": 10,
+         "h": 21,
+         "fill": "#ffffffde",
+         "text": "1",
+         "font": {
+          "family": "Lato",
+          "weight": "Regular",
+          "size": 16,
+          "lineHeight": "21px",
+          "letterSpacing": "-0.3px"
+         }
+        },
+        {
+         "name": "vuesax/outline/flag",
+         "type": "INSTANCE",
+         "x": 55,
+         "y": 297,
+         "w": 24,
+         "h": 24,
+         "component": "vuesax/outline/flag"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Group 232",
+     "type": "FRAME",
+     "x": 35,
+     "y": 370,
+     "w": 64,
+     "h": 64,
+     "children": [
+      {
+       "name": "Rectangle 122",
+       "type": "ROUNDED_RECTANGLE",
+       "x": 35,
+       "y": 370,
+       "w": 64,
+       "h": 64,
+       "fill": "#272727",
+       "radius": 4
+      },
+      {
+       "name": "Group 227",
+       "type": "FRAME",
+       "x": 55,
+       "y": 377,
+       "w": 24,
+       "h": 50,
+       "children": [
+        {
+         "name": "5",
+         "type": "TEXT",
+         "x": 62,
+         "y": 406,
+         "w": 10,
+         "h": 21,
+         "fill": "#ffffffde",
+         "text": "5",
+         "font": {
+          "family": "Lato",
+          "weight": "Regular",
+          "size": 16,
+          "lineHeight": "21px",
+          "letterSpacing": "-0.3px"
+         }
+        },
+        {
+         "name": "vuesax/outline/flag",
+         "type": "INSTANCE",
+         "x": 55,
+         "y": 377,
+         "w": 24,
+         "h": 24,
+         "component": "vuesax/outline/flag"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Group 236",
+     "type": "FRAME",
+     "x": 35,
+     "y": 450,
+     "w": 64,
+     "h": 64,
+     "children": [
+      {
+       "name": "Rectangle 122",
+       "type": "ROUNDED_RECTANGLE",
+       "x": 35,
+       "y": 450,
+       "w": 64,
+       "h": 64,
+       "fill": "#272727",
+       "radius": 4
+      },
+      {
+       "name": "Group 227",
+       "type": "FRAME",
+       "x": 55,
+       "y": 457,
+       "w": 24,
+       "h": 50,
+       "children": [
+        {
+         "name": "9",
+         "type": "TEXT",
+         "x": 62,
+         "y": 486,
+         "w": 10,
+         "h": 21,
+         "fill": "#ffffffde",
+         "text": "9",
+         "font": {
+          "family": "Lato",
+          "weight": "Regular",
+          "size": 16,
+          "lineHeight": "21px",
+          "letterSpacing": "-0.3px"
+         }
+        },
+        {
+         "name": "vuesax/outline/flag",
+         "type": "INSTANCE",
+         "x": 55,
+         "y": 457,
+         "w": 24,
+         "h": 24,
+         "component": "vuesax/outline/flag"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Group 229",
+     "type": "FRAME",
+     "x": 115,
+     "y": 290,
+     "w": 64,
+     "h": 64,
+     "children": [
+      {
+       "name": "Rectangle 122",
+       "type": "ROUNDED_RECTANGLE",
+       "x": 115,
+       "y": 290,
+       "w": 64,
+       "h": 64,
+       "fill": "#272727",
+       "radius": 4
+      },
+      {
+       "name": "Group 227",
+       "type": "FRAME",
+       "x": 135,
+       "y": 297,
+       "w": 24,
+       "h": 50,
+       "children": [
+        {
+         "name": "2",
+         "type": "TEXT",
+         "x": 142,
+         "y": 326,
+         "w": 10,
+         "h": 21,
+         "fill": "#ffffffde",
+         "text": "2",
+         "font": {
+          "family": "Lato",
+          "weight": "Regular",
+          "size": 16,
+          "lineHeight": "21px",
+          "letterSpacing": "-0.3px"
+         }
+        },
+        {
+         "name": "vuesax/outline/flag",
+         "type": "INSTANCE",
+         "x": 135,
+         "y": 297,
+         "w": 24,
+         "h": 24,
+         "component": "vuesax/outline/flag"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Group 233",
+     "type": "FRAME",
+     "x": 115,
+     "y": 370,
+     "w": 64,
+     "h": 64,
+     "children": [
+      {
+       "name": "Rectangle 122",
+       "type": "ROUNDED_RECTANGLE",
+       "x": 115,
+       "y": 370,
+       "w": 64,
+       "h": 64,
+       "fill": "#272727",
+       "radius": 4
+      },
+      {
+       "name": "Group 227",
+       "type": "FRAME",
+       "x": 135,
+       "y": 377,
+       "w": 24,
+       "h": 50,
+       "children": [
+        {
+         "name": "6",
+         "type": "TEXT",
+         "x": 142,
+         "y": 406,
+         "w": 10,
+         "h": 21,
+         "fill": "#ffffffde",
+         "text": "6",
+         "font": {
+          "family": "Lato",
+          "weight": "Regular",
+          "size": 16,
+          "lineHeight": "21px",
+          "letterSpacing": "-0.3px"
+         }
+        },
+        {
+         "name": "vuesax/outline/flag",
+         "type": "INSTANCE",
+         "x": 135,
+         "y": 377,
+         "w": 24,
+         "h": 24,
+         "component": "vuesax/outline/flag"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Group 237",
+     "type": "FRAME",
+     "x": 115,
+     "y": 450,
+     "w": 64,
+     "h": 64,
+     "children": [
+      {
+       "name": "Rectangle 122",
+       "type": "ROUNDED_RECTANGLE",
+       "x": 115,
+       "y": 450,
+       "w": 64,
+       "h": 64,
+       "fill": "#272727",
+       "radius": 4
+      },
+      {
+       "name": "Group 227",
+       "type": "FRAME",
+       "x": 135,
+       "y": 457,
+       "w": 24,
+       "h": 50,
+       "children": [
+        {
+         "name": "10",
+         "type": "TEXT",
+         "x": 138,
+         "y": 486,
+         "w": 19,
+         "h": 21,
+         "fill": "#ffffffde",
+         "text": "10",
+         "font": {
+          "family": "Lato",
+          "weight": "Regular",
+          "size": 16,
+          "lineHeight": "21px",
+          "letterSpacing": "-0.3px"
+         }
+        },
+        {
+         "name": "vuesax/outline/flag",
+         "type": "INSTANCE",
+         "x": 135,
+         "y": 457,
+         "w": 24,
+         "h": 24,
+         "component": "vuesax/outline/flag"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Group 230",
+     "type": "FRAME",
+     "x": 195,
+     "y": 290,
+     "w": 64,
+     "h": 64,
+     "children": [
+      {
+       "name": "Rectangle 122",
+       "type": "ROUNDED_RECTANGLE",
+       "x": 195,
+       "y": 290,
+       "w": 64,
+       "h": 64,
+       "fill": "#272727",
+       "fillToken": "Tertiary Color",
+       "radius": 4
+      },
+      {
+       "name": "Group 227",
+       "type": "FRAME",
+       "x": 215,
+       "y": 297,
+       "w": 24,
+       "h": 50,
+       "children": [
+        {
+         "name": "3",
+         "type": "TEXT",
+         "x": 222,
+         "y": 326,
+         "w": 10,
+         "h": 21,
+         "fill": "#ffffffde",
+         "text": "3",
+         "font": {
+          "family": "Lato",
+          "weight": "Regular",
+          "size": 16,
+          "lineHeight": "21px",
+          "letterSpacing": "-0.3px"
+         }
+        },
+        {
+         "name": "vuesax/outline/flag",
+         "type": "INSTANCE",
+         "x": 215,
+         "y": 297,
+         "w": 24,
+         "h": 24,
+         "component": "vuesax/outline/flag"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Group 234",
+     "type": "FRAME",
+     "x": 195,
+     "y": 370,
+     "w": 64,
+     "h": 64,
+     "children": [
+      {
+       "name": "Rectangle 122",
+       "type": "ROUNDED_RECTANGLE",
+       "x": 195,
+       "y": 370,
+       "w": 64,
+       "h": 64,
+       "fill": "#272727",
+       "radius": 4
+      },
+      {
+       "name": "Group 227",
+       "type": "FRAME",
+       "x": 215,
+       "y": 377,
+       "w": 24,
+       "h": 50,
+       "children": [
+        {
+         "name": "7",
+         "type": "TEXT",
+         "x": 222,
+         "y": 406,
+         "w": 10,
+         "h": 21,
+         "fill": "#ffffffde",
+         "text": "7",
+         "font": {
+          "family": "Lato",
+          "weight": "Regular",
+          "size": 16,
+          "lineHeight": "21px",
+          "letterSpacing": "-0.3px"
+         }
+        },
+        {
+         "name": "vuesax/outline/flag",
+         "type": "INSTANCE",
+         "x": 215,
+         "y": 377,
+         "w": 24,
+         "h": 24,
+         "component": "vuesax/outline/flag"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Group 231",
+     "type": "FRAME",
+     "x": 275,
+     "y": 290,
+     "w": 64,
+     "h": 64,
+     "children": [
+      {
+       "name": "Rectangle 122",
+       "type": "ROUNDED_RECTANGLE",
+       "x": 275,
+       "y": 290,
+       "w": 64,
+       "h": 64,
+       "fill": "#272727",
+       "radius": 4
+      },
+      {
+       "name": "Group 227",
+       "type": "FRAME",
+       "x": 295,
+       "y": 297,
+       "w": 24,
+       "h": 50,
+       "children": [
+        {
+         "name": "4",
+         "type": "TEXT",
+         "x": 302,
+         "y": 326,
+         "w": 10,
+         "h": 21,
+         "fill": "#ffffffde",
+         "text": "4",
+         "font": {
+          "family": "Lato",
+          "weight": "Regular",
+          "size": 16,
+          "lineHeight": "21px",
+          "letterSpacing": "-0.3px"
+         }
+        },
+        {
+         "name": "vuesax/outline/flag",
+         "type": "INSTANCE",
+         "x": 295,
+         "y": 297,
+         "w": 24,
+         "h": 24,
+         "component": "vuesax/outline/flag"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Group 235",
+     "type": "FRAME",
+     "x": 275,
+     "y": 370,
+     "w": 64,
+     "h": 64,
+     "children": [
+      {
+       "name": "Rectangle 122",
+       "type": "ROUNDED_RECTANGLE",
+       "x": 275,
+       "y": 370,
+       "w": 64,
+       "h": 64,
+       "fill": "#272727",
+       "radius": 4
+      },
+      {
+       "name": "Group 227",
+       "type": "FRAME",
+       "x": 295,
+       "y": 377,
+       "w": 24,
+       "h": 50,
+       "children": [
+        {
+         "name": "8",
+         "type": "TEXT",
+         "x": 302,
+         "y": 406,
+         "w": 10,
+         "h": 21,
+         "fill": "#ffffffde",
+         "text": "8",
+         "font": {
+          "family": "Lato",
+          "weight": "Regular",
+          "size": 16,
+          "lineHeight": "21px",
+          "letterSpacing": "-0.3px"
+         }
+        },
+        {
+         "name": "vuesax/outline/flag",
+         "type": "INSTANCE",
+         "x": 295,
+         "y": 377,
+         "w": 24,
+         "h": 24,
+         "component": "vuesax/outline/flag"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Delete Button",
+     "type": "FRAME",
+     "x": 190,
+     "y": 532,
+     "w": 153,
+     "h": 48,
+     "fill": "#8687e7",
+     "fillToken": "Primary Color",
+     "radius": 4,
+     "autoLayout": {
+      "direction": "row",
+      "gap": 10,
+      "padding": [
+       12,
+       24,
+       12,
+       24
+      ],
+      "justify": "center",
+      "align": "center"
+     },
+     "children": [
+      {
+       "name": "Edit",
+       "type": "TEXT",
+       "x": 252,
+       "y": 544,
+       "w": 29,
+       "h": 24,
+       "fill": "#ffffff",
+       "text": "Edit",
+       "font": {
+        "family": "Lato",
+        "weight": "Regular",
+        "size": 16,
+        "lineHeight": "auto",
+        "letterSpacing": "0"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Rectangle 90",
+   "type": "ROUNDED_RECTANGLE",
+   "x": 121,
+   "y": 799,
+   "w": 134,
+   "h": 5,
+   "fill": "#ffffff",
+   "radius": 36
+  }
+ ]
+}

@@ -1,0 +1,720 @@
+{
+  "file": "Task management & to-do list app (Community)",
+  "viewport": {
+    "width": 375,
+    "height": 812
+  },
+  "sections": [
+    {
+      "name": "App",
+      "screens": [
+        {
+          "id": "01-lets-start",
+          "name": "let's start",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/01-lets-start/",
+          "keyText": [
+            "Task Management & To-Do List",
+            "Let\u2019s Start",
+            "This productive tool is designed to help you better manage your task  project-wise conveniently!"
+          ]
+        },
+        {
+          "id": "02-home",
+          "name": "home",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/02-home/",
+          "keyText": [
+            "Hello!",
+            "Livia Vaccaro",
+            "Your today\u2019s task almost done!",
+            "View Task",
+            "85%",
+            "In Progress",
+            "Task Groups",
+            "6",
+            "4",
+            "Office Project",
+            "Personal Project",
+            "Grocery shopping app design"
+          ]
+        },
+        {
+          "id": "03-todays-tasks",
+          "name": "today's tasks",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/03-todays-tasks/",
+          "keyText": [
+            "Today\u2019s Tasks",
+            "May",
+            "Sun",
+            "Mon",
+            "Tue",
+            "Sat",
+            "Fri",
+            "25",
+            "26",
+            "27",
+            "24",
+            "23"
+          ]
+        },
+        {
+          "id": "04-add-project-in-task-list",
+          "name": "add project in task list",
+          "size": [
+            375,
+            812
+          ],
+          "path": "screens/04-add-project-in-task-list/",
+          "keyText": [
+            "Add Project",
+            "Project Name",
+            "Star Date",
+            "End Date",
+            "Description",
+            "Grocery Shopping App",
+            "01 May, 2022",
+            "30 June, 2022",
+            "This application is designed for super shops. By using  this application they can enlist all their products in one  place and can deliver. Customers will get a one-stop  solution for their daily shopping.",
+            "Task Group",
+            "Work",
+            "Change Logo"
+          ]
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "kind": "icon",
+      "name": "Iconly/Bold/Arrow - Down 2",
+      "file": "assets/icons/iconly-bold-arrow-down-2.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 3,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "Iconly/Bold/Arrow - Down 2",
+      "file": "assets/icons/iconly-bold-arrow-down-2.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 3,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "Iconly/Bold/Arrow - Left",
+      "file": "assets/icons/iconly-bold-arrow-left.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 3,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "Iconly/Bold/Arrow - Left",
+      "file": "assets/icons/iconly-bold-arrow-left.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 3,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "Iconly/Bold/Time Circle",
+      "file": "assets/icons/iconly-bold-time-circle.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 4,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/bold/book",
+      "file": "assets/icons/bold-book.svg",
+      "size": [
+        20,
+        20
+      ],
+      "uses": 2,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/bold/briefcase",
+      "file": "assets/icons/bold-briefcase.svg",
+      "size": [
+        20,
+        20
+      ],
+      "uses": 5,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/bold/notification",
+      "file": "assets/icons/bold-notification.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 2,
+      "recolorable": false
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/bold/user-octagon",
+      "file": "assets/icons/bold-user-octagon.svg",
+      "size": [
+        20,
+        20
+      ],
+      "uses": 1,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/bulk/calendar",
+      "file": "assets/icons/bulk-calendar.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 2,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/bulk/document-text",
+      "file": "assets/icons/bulk-document-text.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 1,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/bulk/profile-2user",
+      "file": "assets/icons/bulk-profile-2user.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 1,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/linear/add",
+      "file": "assets/icons/linear-add.svg",
+      "size": [
+        28,
+        28
+      ],
+      "uses": 1,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/bulk/more",
+      "file": "assets/icons/bulk-more.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 0,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/bold/home",
+      "file": "assets/icons/bold-home.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 0,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/bold/calendar",
+      "file": "assets/icons/bold-calendar.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 0,
+      "recolorable": true
+    },
+    {
+      "kind": "icon",
+      "name": "vuesax/bulk/home",
+      "file": "assets/icons/bulk-home.svg",
+      "size": [
+        24,
+        24
+      ],
+      "uses": 0,
+      "recolorable": true
+    }
+  ],
+  "images": [
+    {
+      "file": "assets/images/avatar.jpg",
+      "usedAs": "Profile photo in the Home header (46px circle)"
+    },
+    {
+      "file": "assets/images/vase-with-tulips-glasses-and-pencil.png",
+      "usedAs": "vase with tulips, glasses and pencil"
+    },
+    {
+      "file": "assets/images/girl-with-laptop-3d.png",
+      "usedAs": "female sitting on the floor with cup in hand and laptop on leg"
+    },
+    {
+      "file": "assets/images/grocery-shop-logo-1.png",
+      "usedAs": "Grocery shop logo (layer 1 of 2, Add Project screen)"
+    },
+    {
+      "file": "assets/images/blue-desk-calendar.png",
+      "usedAs": "Blue desk calendar"
+    },
+    {
+      "file": "assets/images/close-up-of-pink-coffee-cup.png",
+      "usedAs": "close up of pink coffee cup"
+    },
+    {
+      "file": "assets/images/blue-stopwatch-with-pink-arrow.png",
+      "usedAs": "Blue stopwatch with pink arrow"
+    },
+    {
+      "file": "assets/images/multicolored-smartphone-notifications.png",
+      "usedAs": "multicolored smartphone notifications"
+    },
+    {
+      "file": "assets/images/pie-chart.png",
+      "usedAs": "pie chart"
+    },
+    {
+      "file": "assets/images/grocery-shop-logo-2.png",
+      "usedAs": "Grocery shop logo (layer 2 of 2)"
+    }
+  ],
+  "elements": [
+    {
+      "name": "onboarding-illustration",
+      "description": "3D illustration cluster (raster images + decorative dots)",
+      "size": [
+        291,
+        360
+      ],
+      "at": [
+        79,
+        60
+      ],
+      "png": "elements/onboarding-illustration.png",
+      "svg": "elements/onboarding-illustration.svg",
+      "seenIn": "screens/01-lets-start/"
+    },
+    {
+      "name": "onboarding-title-block",
+      "description": "Title + description text block",
+      "size": [
+        295,
+        150
+      ],
+      "at": [
+        40,
+        505
+      ],
+      "png": "elements/onboarding-title-block.png",
+      "svg": "elements/onboarding-title-block.svg",
+      "seenIn": "screens/01-lets-start/"
+    },
+    {
+      "name": "button-primary-with-arrow",
+      "description": "Primary button with trailing arrow and soft purple shadow",
+      "size": [
+        331,
+        60
+      ],
+      "at": [
+        22,
+        687
+      ],
+      "png": "elements/button-primary-with-arrow.png",
+      "svg": "elements/button-primary-with-arrow.svg",
+      "seenIn": "screens/01-lets-start/"
+    },
+    {
+      "name": "home-header",
+      "description": "Avatar, greeting, name and notification bell",
+      "size": [
+        331,
+        46
+      ],
+      "at": [
+        22,
+        28
+      ],
+      "png": "elements/home-header.png",
+      "svg": "elements/home-header.svg",
+      "seenIn": "screens/02-home/"
+    },
+    {
+      "name": "progress-hero-card",
+      "description": "Purple hero card: message, \"View Task\" button, circular progress",
+      "size": [
+        331,
+        146
+      ],
+      "at": [
+        22,
+        98
+      ],
+      "png": "elements/progress-hero-card.png",
+      "svg": "elements/progress-hero-card.svg",
+      "seenIn": "screens/02-home/"
+    },
+    {
+      "name": "section-title-with-count",
+      "description": "Section title with count badge",
+      "size": [
+        150,
+        32
+      ],
+      "at": [
+        18,
+        262
+      ],
+      "png": "elements/section-title-with-count.png",
+      "svg": "elements/section-title-with-count.svg",
+      "seenIn": "screens/02-home/"
+    },
+    {
+      "name": "project-card-in-progress",
+      "description": "In-progress project card (tinted bg, icon chip, progress bar)",
+      "size": [
+        202,
+        116
+      ],
+      "at": [
+        22,
+        308
+      ],
+      "png": "elements/project-card-in-progress.png",
+      "svg": "elements/project-card-in-progress.svg",
+      "seenIn": "screens/02-home/"
+    },
+    {
+      "name": "task-group-row",
+      "description": "Task group row: icon tile, name, task count, progress ring",
+      "size": [
+        331,
+        66
+      ],
+      "at": [
+        22,
+        488
+      ],
+      "png": "elements/task-group-row.png",
+      "svg": "elements/task-group-row.svg",
+      "seenIn": "screens/02-home/"
+    },
+    {
+      "name": "task-group-row-personal",
+      "description": "Task group row (purple variant)",
+      "size": [
+        331,
+        66
+      ],
+      "at": [
+        22,
+        570
+      ],
+      "png": "elements/task-group-row-personal.png",
+      "svg": "elements/task-group-row-personal.svg",
+      "seenIn": "screens/02-home/"
+    },
+    {
+      "name": "task-group-row-study",
+      "description": "Task group row (orange variant)",
+      "size": [
+        331,
+        66
+      ],
+      "at": [
+        22,
+        652
+      ],
+      "png": "elements/task-group-row-study.png",
+      "svg": "elements/task-group-row-study.svg",
+      "seenIn": "screens/02-home/"
+    },
+    {
+      "name": "bottom-navigation",
+      "description": "Bottom nav with raised centre add button (Home active)",
+      "size": [
+        375,
+        78
+      ],
+      "at": [
+        0,
+        734
+      ],
+      "png": "elements/bottom-navigation.png",
+      "svg": "elements/bottom-navigation.svg",
+      "seenIn": "screens/02-home/"
+    },
+    {
+      "name": "top-bar",
+      "description": "Back arrow, centred title, notification bell",
+      "size": [
+        331,
+        32
+      ],
+      "at": [
+        22,
+        24
+      ],
+      "png": "elements/top-bar.png",
+      "svg": "elements/top-bar.svg",
+      "seenIn": "screens/03-todays-tasks/"
+    },
+    {
+      "name": "date-strip",
+      "description": "Horizontal date selector",
+      "size": [
+        375,
+        84
+      ],
+      "at": [
+        0,
+        84
+      ],
+      "png": "elements/date-strip.png",
+      "svg": "elements/date-strip.svg",
+      "seenIn": "screens/03-todays-tasks/"
+    },
+    {
+      "name": "date-chip-selected",
+      "description": "Selected date chip",
+      "size": [
+        64,
+        84
+      ],
+      "at": [
+        156,
+        84
+      ],
+      "png": "elements/date-chip-selected.png",
+      "svg": "elements/date-chip-selected.svg",
+      "seenIn": "screens/03-todays-tasks/"
+    },
+    {
+      "name": "date-chip-default",
+      "description": "Default date chip",
+      "size": [
+        64,
+        84
+      ],
+      "at": [
+        80,
+        84
+      ],
+      "png": "elements/date-chip-default.png",
+      "svg": "elements/date-chip-default.svg",
+      "seenIn": "screens/03-todays-tasks/"
+    },
+    {
+      "name": "filter-tabs",
+      "description": "Filter pills (All active, To do, In Progress, Completed)",
+      "size": [
+        353,
+        34
+      ],
+      "at": [
+        22,
+        200
+      ],
+      "png": "elements/filter-tabs.png",
+      "svg": "elements/filter-tabs.svg",
+      "seenIn": "screens/03-todays-tasks/"
+    },
+    {
+      "name": "task-card-done",
+      "description": "Task card with Done status",
+      "size": [
+        331,
+        94
+      ],
+      "at": [
+        22,
+        262
+      ],
+      "png": "elements/task-card-done.png",
+      "svg": "elements/task-card-done.svg",
+      "seenIn": "screens/03-todays-tasks/"
+    },
+    {
+      "name": "task-card-in-progress",
+      "description": "Task card with In Progress status",
+      "size": [
+        331,
+        94
+      ],
+      "at": [
+        22,
+        372
+      ],
+      "png": "elements/task-card-in-progress.png",
+      "svg": "elements/task-card-in-progress.svg",
+      "seenIn": "screens/03-todays-tasks/"
+    },
+    {
+      "name": "task-card-todo",
+      "description": "Task card with To-do status",
+      "size": [
+        331,
+        94
+      ],
+      "at": [
+        22,
+        482
+      ],
+      "png": "elements/task-card-todo.png",
+      "svg": "elements/task-card-todo.svg",
+      "seenIn": "screens/03-todays-tasks/"
+    },
+    {
+      "name": "bottom-navigation-calendar-active",
+      "description": "Bottom nav (Calendar active)",
+      "size": [
+        375,
+        78
+      ],
+      "at": [
+        0,
+        734
+      ],
+      "png": "elements/bottom-navigation-calendar-active.png",
+      "svg": "elements/bottom-navigation-calendar-active.svg",
+      "seenIn": "screens/03-todays-tasks/"
+    },
+    {
+      "name": "select-field-task-group",
+      "description": "Select field with icon tile, label, value and chevron",
+      "size": [
+        331,
+        63
+      ],
+      "at": [
+        22,
+        80
+      ],
+      "png": "elements/select-field-task-group.png",
+      "svg": "elements/select-field-task-group.svg",
+      "seenIn": "screens/04-add-project-in-task-list/"
+    },
+    {
+      "name": "text-field",
+      "description": "Text field (label + value)",
+      "size": [
+        331,
+        63
+      ],
+      "at": [
+        22,
+        167
+      ],
+      "png": "elements/text-field.png",
+      "svg": "elements/text-field.svg",
+      "seenIn": "screens/04-add-project-in-task-list/"
+    },
+    {
+      "name": "textarea",
+      "description": "Multi-line description field",
+      "size": [
+        331,
+        142
+      ],
+      "at": [
+        22,
+        254
+      ],
+      "png": "elements/textarea.png",
+      "svg": "elements/textarea.svg",
+      "seenIn": "screens/04-add-project-in-task-list/"
+    },
+    {
+      "name": "date-field",
+      "description": "Date field with calendar icon and chevron",
+      "size": [
+        331,
+        63
+      ],
+      "at": [
+        22,
+        420
+      ],
+      "png": "elements/date-field.png",
+      "svg": "elements/date-field.svg",
+      "seenIn": "screens/04-add-project-in-task-list/"
+    },
+    {
+      "name": "logo-picker-row",
+      "description": "Logo preview + \"Change Logo\" button",
+      "size": [
+        331,
+        63
+      ],
+      "at": [
+        22,
+        594
+      ],
+      "png": "elements/logo-picker-row.png",
+      "svg": "elements/logo-picker-row.svg",
+      "seenIn": "screens/04-add-project-in-task-list/"
+    },
+    {
+      "name": "button-primary",
+      "description": "Primary button",
+      "size": [
+        331,
+        60
+      ],
+      "at": [
+        22,
+        730
+      ],
+      "png": "elements/button-primary.png",
+      "svg": "elements/button-primary.svg",
+      "seenIn": "screens/04-add-project-in-task-list/"
+    }
+  ]
+}

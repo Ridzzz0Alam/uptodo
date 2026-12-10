@@ -1,0 +1,162 @@
+{
+ "name": "Start Screen",
+ "type": "FRAME",
+ "x": 0,
+ "y": 0,
+ "w": 375,
+ "h": 812,
+ "fill": "#121212",
+ "fillToken": "BG Color",
+ "children": [
+  {
+   "name": "Welcome to UpTodo",
+   "type": "TEXT",
+   "x": 42,
+   "y": 139,
+   "w": 291,
+   "h": 38,
+   "fill": "#ffffffde",
+   "text": "Welcome to UpTodo",
+   "font": {
+    "family": "Lato",
+    "weight": "Bold",
+    "size": 32,
+    "lineHeight": "100%",
+    "letterSpacing": "0"
+   },
+   "align": "center"
+  },
+  {
+   "name": "Please login to your account or create new account to continue",
+   "type": "TEXT",
+   "x": 44,
+   "y": 203,
+   "w": 287,
+   "h": 48,
+   "fill": "#ffffffab",
+   "text": "Please login to your account or create new account to continue",
+   "font": {
+    "family": "Lato",
+    "weight": "Regular",
+    "size": 16,
+    "lineHeight": "auto",
+    "letterSpacing": "0"
+   },
+   "align": "center"
+  },
+  {
+   "name": "Frame 121",
+   "type": "FRAME",
+   "x": 24,
+   "y": 621,
+   "w": 327,
+   "h": 48,
+   "fill": "#8875ff",
+   "radius": 4,
+   "autoLayout": {
+    "direction": "row",
+    "gap": 10,
+    "padding": [
+     12,
+     138,
+     12,
+     138
+    ],
+    "justify": "center",
+    "align": "center"
+   },
+   "children": [
+    {
+     "name": "LOGIN",
+     "type": "TEXT",
+     "x": 162.5,
+     "y": 633,
+     "w": 50,
+     "h": 24,
+     "fill": "#ffffff",
+     "text": "LOGIN",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Frame 122",
+   "type": "FRAME",
+   "x": 24,
+   "y": 697,
+   "w": 327,
+   "h": 48,
+   "stroke": {
+    "color": "#8e7cff",
+    "width": 2,
+    "align": "inside"
+   },
+   "radius": 4,
+   "autoLayout": {
+    "direction": "row",
+    "gap": 10,
+    "padding": [
+     12,
+     24,
+     12,
+     24
+    ],
+    "justify": "center",
+    "align": "center"
+   },
+   "children": [
+    {
+     "name": "Create account",
+     "type": "TEXT",
+     "x": 117,
+     "y": 709,
+     "w": 141,
+     "h": 24,
+     "fill": "#ffffff",
+     "text": "Create account",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     },
+     "textCase": "upper"
+    }
+   ]
+  },
+  {
+   "name": "vuesax/outline/arrow-left",
+   "type": "SYMBOL",
+   "x": 24,
+   "y": 57,
+   "w": 24,
+   "h": 24
+  },
+  {
+   "name": "Rectangle 90",
+   "type": "ROUNDED_RECTANGLE",
+   "x": 121,
+   "y": 799,
+   "w": 134,
+   "h": 5,
+   "fill": "#ffffff",
+   "radius": 36
+  },
+  {
+   "name": "StatusBar / iPhone X (or newer)",
+   "type": "INSTANCE",
+   "x": 0,
+   "y": 0,
+   "w": 375,
+   "h": 44,
+   "component": "StatusBar / iPhone X (or newer) [Dark Mode=False, Type=Default]"
+  }
+ ]
+}

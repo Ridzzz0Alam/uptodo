@@ -1,0 +1,330 @@
+package com.uptodo.app.ui.screens
+
+import android.Manifest
+import android.content.Intent
+import android.net.Uri
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.core.content.FileProvider
+import com.uptodo.app.R
+import com.uptodo.app.data.UserState
+import com.uptodo.app.ui.components.Avatar
+import com.uptodo.app.ui.components.BackButton
+import com.uptodo.app.ui.components.ChoiceDialog
+import com.uptodo.app.ui.components.PageTitle
+import com.uptodo.app.ui.components.Shape4
+import com.uptodo.app.ui.components.TextInputDialog
+import com.uptodo.app.ui.components.UpDialog
+import com.uptodo.app.ui.components.UpIcon
+import com.uptodo.app.ui.components.UpTextField
+import com.uptodo.app.ui.theme.AppFont
+import com.uptodo.app.ui.theme.UpColors
+import com.uptodo.app.ui.theme.UpType
+import kotlinx.coroutines.launch
+import java.io.File
+
+@Composable
+private fun SectionLabel(text: String) {
+    Text(text, style = UpType.bodySm, color = UpColors.TextMuted, modifier = Modifier.padding(top = 16.dp, bottom = 4.dp))
+}
+
+/** Settings list row: icon, label, chevron. */
+@Composable
+fun SettingsRow(icon: Int, label: String, onClick: () -> Unit, color: Color = UpColors.Text, chevron: Boolean = true) {
+    Row(
+        Modifier.fillMaxWidth().height(48.dp).clip(Shape4).clickable(onClick = onClick),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        UpIcon(icon, tint = color)
+        Spacer(Modifier.width(10.dp))
+        Text(label, style = UpType.body, color = color, modifier = Modifier.weight(1f))
+        if (chevron) UpIcon(R.drawable.ic_outline_arrow_right, tint = UpColors.Text)
+    }
+}
+
+/** 46–49 Profile. */
+@Composable
+fun ProfileScreen(
+    user: UserState,
+    tasksLeft: Int,
+    tasksDone: Int,
+    onAppSettings: () -> Unit,
+    onChangeName: (String) -> Unit,
+    onChangePassword: suspend (String, String) -> String?,
+    onAvatarPicked: (Uri) -> Unit,
+    onAbout: () -> Unit,
+    onFaq: () -> Unit,
+    onLogout: () -> Unit,
+    contentPadding: PaddingValues,
+) {
+    val context = LocalContext.current
+    var modal by remember { mutableStateOf<String?>(null) }
+
+    val gallery = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> uri?.let(onAvatarPicked) }
+    val documents = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(onAvatarPicked) }
+    var cameraUri by rememberSaveable { mutableStateOf<Uri?>(null) }
+    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok -> if (ok) cameraUri?.let(onAvatarPicked) }
+
+    Column(
+        Modifier.fillMaxSize().background(UpColors.Bg).verticalScroll(rememberScrollState())
+            .padding(horizontal = 24.dp).padding(bottom = contentPadding.calculateBottomPadding() + 16.dp),
+    ) {
+        PageTitle("Profile", Modifier.padding(top = 13.dp, bottom = 24.dp))
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Avatar(user.avatarPath, user.avatarVersion, user.displayName, 85.dp, Modifier.clip(CircleShape).clickable { modal = "image" })
+            Spacer(Modifier.height(10.dp))
+            Text(user.displayName, style = UpType.headerMedium)
+        }
+        Spacer(Modifier.height(20.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+            StatBox("$tasksLeft Task left", Modifier.weight(1f))
+            StatBox("$tasksDone Task done", Modifier.weight(1f))
+        }
+        SectionLabel("Settings")
+        SettingsRow(R.drawable.ic_outline_setting_2, "App Settings", onAppSettings)
+        SectionLabel("Account")
+        SettingsRow(R.drawable.ic_outline_user, "Change account name", { modal = "name" })
+        SettingsRow(R.drawable.ic_outline_key, "Change account password", { modal = "password" })
+        SettingsRow(R.drawable.ic_outline_camera, "Change account Image", { modal = "image" })
+        SectionLabel("Uptodo")
+        SettingsRow(R.drawable.ic_outline_menu, "About US", onAbout)
+        SettingsRow(R.drawable.ic_outline_info_circle, "FAQ", onFaq)
+        SettingsRow(R.drawable.ic_outline_flash, "Help & Feedback", {
+            val send = Intent(Intent.ACTION_SEND).setType("text/plain")
+                .putExtra(Intent.EXTRA_SUBJECT, "UpTodo feedback")
+            context.startActivity(Intent.createChooser(send, "Send feedback"))
+        })
+        SettingsRow(R.drawable.ic_outline_like, "Support US", {
+            val share = Intent(Intent.ACTION_SEND).setType("text/plain")
+                .putExtra(Intent.EXTRA_TEXT, "I'm organising my day with UpTodo, a simple dark-themed to-do app.")
+            context.startActivity(Intent.createChooser(share, "Share UpTodo"))
+        })
+        Spacer(Modifier.height(8.dp))
+        SettingsRow(R.drawable.ic_outline_logout, "Log out", onLogout, color = UpColors.Error, chevron = false)
+    }
+
+    when (modal) {
+        "name" -> TextInputDialog("Change account name", user.displayName, "Your name", "Edit", onDismiss = { modal = null }) {
+            onChangeName(it); modal = null
+        }
+        "password" -> ChangePasswordDialog(onDismiss = { modal = null }, onSave = onChangePassword)
+        "image" -> ImageSourceSheet(
+            onDismiss = { modal = null },
+            onCamera = {
+                modal = null
+                val dir = File(context.cacheDir, "camera").apply { mkdirs() }
+                val file = File(dir, "avatar_${System.currentTimeMillis()}.jpg")
+                val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", file)
+                cameraUri = uri
+                runCatching { camera.launch(uri) }.onFailure { Toast.makeText(context, "No camera app found", Toast.LENGTH_SHORT).show() }
+            },
+            onGallery = { modal = null; gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+            onDrive = { modal = null; documents.launch(arrayOf("image/*")) },
+        )
+    }
+}
+
+@Composable
+private fun StatBox(text: String, modifier: Modifier) {
+    Box(modifier.height(58.dp).clip(Shape4).background(UpColors.Surface), contentAlignment = Alignment.Center) {
+        Text(text, style = UpType.body, color = Color.White)
+    }
+}
+
+@Composable
+private fun ChangePasswordDialog(onDismiss: () -> Unit, onSave: suspend (String, String) -> String?) {
+    var old by remember { mutableStateOf("") }
+    var new by remember { mutableStateOf("") }
+    var error by remember { mutableStateOf<String?>(null) }
+    val scope = rememberCoroutineScope()
+    val context = LocalContext.current
+    UpDialog("Change account Password", onDismiss, "Edit", confirmEnabled = old.isNotEmpty() && new.isNotEmpty(), onConfirm = {
+        if (new.length < 6) { error = "New password must be at least 6 characters."; return@UpDialog }
+        scope.launch {
+            error = onSave(old, new)
+            if (error == null) {
+                Toast.makeText(context, "Password changed", Toast.LENGTH_SHORT).show()
+                onDismiss()
+            }
+        }
+    }) {
+        Column(Modifier.padding(horizontal = 6.dp)) {
+            Text("Enter old password", style = UpType.bodySm, color = UpColors.TextMuted)
+            Spacer(Modifier.height(8.dp))
+            UpTextField(old, { old = it; error = null }, "Old password", password = true, background = Color.Transparent)
+            Spacer(Modifier.height(16.dp))
+            Text("Enter new password", style = UpType.bodySm, color = UpColors.TextMuted)
+            Spacer(Modifier.height(8.dp))
+            UpTextField(new, { new = it; error = null }, "New password", password = true, background = Color.Transparent)
+            error?.let { Text(it, style = UpType.bodySm, color = UpColors.Error, modifier = Modifier.padding(top = 8.dp)) }
+        }
+    }
+}
+
+/** "Change account Image" action sheet from the bottom. */
+@Composable
+private fun ImageSourceSheet(onDismiss: () -> Unit, onCamera: () -> Unit, onGallery: () -> Unit, onDrive: () -> Unit) {
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Box(Modifier.fillMaxSize().clickable(interactionSource = null, indication = null, onClick = onDismiss), contentAlignment = Alignment.BottomCenter) {
+            Column(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)).background(UpColors.Surface)
+                    .clickable(interactionSource = null, indication = null) {}
+                    .navigationBarsPadding().padding(horizontal = 24.dp).padding(top = 10.dp, bottom = 24.dp),
+            ) {
+                Text("Change account Image", style = UpType.subtitle, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp))
+                Box(Modifier.fillMaxWidth().height(1.dp).background(UpColors.Border))
+                Spacer(Modifier.height(10.dp))
+                listOf("Take picture" to onCamera, "Import from gallery" to onGallery, "Import from Google Drive" to onDrive).forEach { (label, action) ->
+                    Text(
+                        label, style = UpType.body,
+                        modifier = Modifier.fillMaxWidth().clip(Shape4).clickable(onClick = action).padding(vertical = 14.dp),
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** 50 Settings. */
+@Composable
+fun SettingsScreen(
+    user: UserState,
+    onBack: () -> Unit,
+    onPrimaryColor: (Long) -> Unit,
+    onFont: (AppFont) -> Unit,
+    onImportCalendar: suspend () -> Int,
+) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var modal by remember { mutableStateOf<String?>(null) }
+    val runImport: () -> Unit = {
+        scope.launch {
+            val n = onImportCalendar()
+            Toast.makeText(context, if (n == 0) "No new events to import" else "Imported $n event${if (n == 1) "" else "s"} as tasks", Toast.LENGTH_LONG).show()
+        }
+    }
+    val calendarPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) runImport() else Toast.makeText(context, "Calendar permission is needed to import events", Toast.LENGTH_LONG).show()
+    }
+
+    Column(Modifier.fillMaxSize().background(UpColors.Bg).statusBarsPadding().navigationBarsPadding().padding(horizontal = 24.dp)) {
+        Box(Modifier.fillMaxWidth().padding(top = 8.dp), contentAlignment = Alignment.Center) {
+            BackButton(onBack, Modifier.align(Alignment.CenterStart))
+            PageTitle("Settings")
+        }
+        Spacer(Modifier.height(12.dp))
+        SectionLabel("Settings")
+        SettingsRow(R.drawable.ic_outline_brush, "Change app color", { modal = "color" })
+        SettingsRow(R.drawable.ic_outline_text, "Change app typography", { modal = "font" })
+        SettingsRow(R.drawable.ic_outline_language_square, "Change app language", { modal = "language" })
+        SectionLabel("Import")
+        SettingsRow(R.drawable.ic_outline_import, "Import from Google calendar", { calendarPermission.launch(Manifest.permission.READ_CALENDAR) })
+    }
+
+    when (modal) {
+        "color" -> {
+            val current = MaterialTheme.colorScheme.primary
+            var chosen by remember { mutableStateOf(current) }
+            UpDialog("Change app color", { modal = null }, "Save", onConfirm = { onPrimaryColor(chosen.toArgb().toLong() and 0xFFFFFFFFL); modal = null }) {
+                Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    UpColors.PrimaryChoices.chunked(4).forEach { row ->
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                            row.forEach { c ->
+                                Box(Modifier.size(44.dp).clip(CircleShape).background(c).clickable { chosen = c }, contentAlignment = Alignment.Center) {
+                                    if (c.toArgb() == chosen.toArgb()) UpIcon(R.drawable.ic_check, tint = Color.White)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        "font" -> {
+            val fonts = AppFont.entries
+            val selected = fonts.indexOfFirst { it.name == user.font }.coerceAtLeast(0)
+            ChoiceDialog("Change app typography", fonts.map { it.label }, selected, { modal = null }) { onFont(fonts[it]); modal = null }
+        }
+        "language" -> UpDialog("Change app language", { modal = null }, confirmText = null, cancelText = "Close") {
+            Text("English", style = UpType.body, modifier = Modifier.padding(horizontal = 8.dp))
+            Spacer(Modifier.height(8.dp))
+            Text("UpTodo is only available in English for now.", style = UpType.bodySm, color = UpColors.TextMuted, modifier = Modifier.padding(horizontal = 8.dp))
+        }
+    }
+}
+
+/** About US and FAQ pages. */
+@Composable
+fun InfoScreen(kind: String, onBack: () -> Unit) {
+    val (title, entries) = if (kind == "faq") {
+        "FAQ" to listOf(
+            "How do I add a task?" to "Tap the + button at the bottom. Type a title, then use the timer, tag and flag icons to set a time, category and priority, and tap send.",
+            "How do I complete a task?" to "Tap the circle on the left of a task card. Completed tasks move to the Completed list.",
+            "Will I get reminders?" to "Yes. When a task has a time, UpTodo notifies you at that time.",
+            "How do I make a new category?" to "In the category picker, tap Create New. Long-press a category to delete it.",
+            "What does Focus Mode do?" to "It times your focus sessions and turns on Do Not Disturb while it runs, if you allow it. Your focus time shows in the weekly overview.",
+            "Where is my data stored?" to "Everything stays on this phone. UpTodo has no server.",
+        )
+    } else {
+        "About US" to listOf(
+            "UpTodo" to "A simple, dark-themed to-do list to manage your tasks, build a daily routine and stay focused.",
+            "Version" to "1.0",
+        )
+    }
+    Column(Modifier.fillMaxSize().background(UpColors.Bg).statusBarsPadding().navigationBarsPadding()) {
+        Box(Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(top = 8.dp), contentAlignment = Alignment.Center) {
+            BackButton(onBack, Modifier.align(Alignment.CenterStart))
+            PageTitle(title)
+        }
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+            entries.forEach { (q, a) ->
+                Column {
+                    Text(q, style = UpType.subtitle)
+                    Spacer(Modifier.height(6.dp))
+                    Text(a, style = UpType.body.copy(lineHeight = 24.sp), color = UpColors.TextMuted)
+                }
+            }
+        }
+    }
+}

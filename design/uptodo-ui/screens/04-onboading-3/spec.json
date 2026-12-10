@@ -1,0 +1,931 @@
+{
+ "name": "Onboading",
+ "type": "FRAME",
+ "x": 0,
+ "y": 0,
+ "w": 375,
+ "h": 812,
+ "fill": "#121212",
+ "fillToken": "BG Color",
+ "children": [
+  {
+   "name": "Orgonaize your tasks",
+   "type": "TEXT",
+   "x": 36,
+   "y": 467,
+   "w": 303,
+   "h": 38,
+   "fill": "#ffffffde",
+   "text": "Orgonaize your tasks",
+   "font": {
+    "family": "Lato",
+    "weight": "Bold",
+    "size": 32,
+    "lineHeight": "100%",
+    "letterSpacing": "0"
+   }
+  },
+  {
+   "name": "You can organize your daily tasks by adding your tasks into separate categories",
+   "type": "TEXT",
+   "x": 38,
+   "y": 547,
+   "w": 299,
+   "h": 48,
+   "fill": "#ffffffde",
+   "text": "You can organize your daily tasks by adding your tasks into separate categories",
+   "font": {
+    "family": "Lato",
+    "weight": "Regular",
+    "size": 16,
+    "lineHeight": "auto",
+    "letterSpacing": "0"
+   },
+   "align": "center"
+  },
+  {
+   "name": "Back",
+   "type": "TEXT",
+   "x": 24,
+   "y": 721,
+   "w": 43,
+   "h": 24,
+   "fill": "#ffffff70",
+   "text": "Back",
+   "font": {
+    "family": "Lato",
+    "weight": "Regular",
+    "size": 16,
+    "lineHeight": "auto",
+    "letterSpacing": "0"
+   },
+   "textCase": "upper"
+  },
+  {
+   "name": "Skip",
+   "type": "TEXT",
+   "x": 24,
+   "y": 56,
+   "w": 35,
+   "h": 24,
+   "fill": "#ffffff70",
+   "text": "Skip",
+   "font": {
+    "family": "Lato",
+    "weight": "Regular",
+    "size": 16,
+    "lineHeight": "auto",
+    "letterSpacing": "0"
+   },
+   "textCase": "upper"
+  },
+  {
+   "name": "Frame 121",
+   "type": "FRAME",
+   "x": 201,
+   "y": 709,
+   "w": 150,
+   "h": 48,
+   "fill": "#8875ff",
+   "radius": 4,
+   "autoLayout": {
+    "direction": "row",
+    "gap": 10,
+    "padding": [
+     12,
+     24,
+     12,
+     24
+    ],
+    "justify": "center",
+    "align": "center"
+   },
+   "children": [
+    {
+     "name": "Get Started",
+     "type": "TEXT",
+     "x": 225,
+     "y": 721,
+     "w": 102,
+     "h": 24,
+     "fill": "#ffffff",
+     "text": "Get Started",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     },
+     "textCase": "upper"
+    }
+   ]
+  },
+  {
+   "name": "Rectangle 90",
+   "type": "ROUNDED_RECTANGLE",
+   "x": 121,
+   "y": 799,
+   "w": 134,
+   "h": 5,
+   "fill": "#ffffff",
+   "radius": 36
+  },
+  {
+   "name": "NAV",
+   "type": "FRAME",
+   "x": 141,
+   "y": 413,
+   "w": 94.8,
+   "h": 4,
+   "children": [
+    {
+     "name": "Rectangle 100",
+     "type": "ROUNDED_RECTANGLE",
+     "x": 209.6,
+     "y": 413,
+     "w": 26.3,
+     "h": 4,
+     "fill": "#ffffffde",
+     "radius": 56
+    },
+    {
+     "name": "Rectangle 101",
+     "type": "ROUNDED_RECTANGLE",
+     "x": 141,
+     "y": 413,
+     "w": 26.3,
+     "h": 4,
+     "fill": "#afafaf",
+     "fillToken": "gray",
+     "radius": 56
+    },
+    {
+     "name": "Rectangle 102",
+     "type": "ROUNDED_RECTANGLE",
+     "x": 175.3,
+     "y": 413,
+     "w": 26.3,
+     "h": 4,
+     "fill": "#afafaf",
+     "fillToken": "gray",
+     "radius": 56
+    }
+   ]
+  },
+  {
+   "name": "StatusBar / iPhone X (or newer)",
+   "type": "INSTANCE",
+   "x": 0,
+   "y": 0,
+   "w": 375,
+   "h": 44,
+   "component": "StatusBar / iPhone X (or newer) [Dark Mode=False, Type=Default]"
+  },
+  {
+   "name": "Frame 161",
+   "type": "FRAME",
+   "x": 59,
+   "y": 98,
+   "w": 257,
+   "h": 251,
+   "children": [
+    {
+     "name": "Group 181",
+     "type": "FRAME",
+     "x": 59,
+     "y": 98,
+     "w": 257,
+     "h": 251,
+     "children": [
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 265.6,
+       "y": 270.3,
+       "w": 0.7,
+       "h": 59.5,
+       "fill": "#231f20"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 279.3,
+       "y": 170.6,
+       "w": 0.7,
+       "h": 150.3,
+       "fill": "#231f20"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 272.5,
+       "y": 219.1,
+       "w": 0.7,
+       "h": 110.7,
+       "fill": "#231f20"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 293,
+       "y": 198,
+       "w": 0.7,
+       "h": 114.3,
+       "fill": "#231f20"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 286.1,
+       "y": 168.3,
+       "w": 0.7,
+       "h": 154.3,
+       "fill": "#231f20"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 248.4,
+       "y": 318,
+       "w": 43.9,
+       "h": 43.9,
+       "fill": "#cccccc"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 262.8,
+       "y": 294.2,
+       "w": 33.4,
+       "h": 12.9,
+       "fill": "#cccccc"
+      },
+      {
+       "name": "Group",
+       "type": "FRAME",
+       "x": 257.1,
+       "y": 302,
+       "w": 41,
+       "h": 0.7,
+       "children": [
+        {
+         "name": "Vector",
+         "type": "VECTOR",
+         "x": 257.1,
+         "y": 302,
+         "w": 41,
+         "h": 0.7,
+         "fill": "#425ac2"
+        }
+       ]
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 269.9,
+       "y": 159.1,
+       "w": 23.7,
+       "h": 29.9,
+       "fill": "#ffc1c1"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 239,
+       "y": 250.4,
+       "w": 28,
+       "h": 32,
+       "fill": "#ffc1c1"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 260.8,
+       "y": 215.3,
+       "w": 23.2,
+       "h": 43.3,
+       "fill": "#ffc1c1"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 289.9,
+       "y": 188.3,
+       "w": 25.3,
+       "h": 30.3,
+       "fill": "#ffc1c1"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 290.8,
+       "y": 228.1,
+       "w": 25.2,
+       "h": 26.6,
+       "fill": "#ffc1c1"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 277.6,
+       "y": 262.1,
+       "w": 28.9,
+       "h": 21.5,
+       "fill": "#ffc1c1"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 247.3,
+       "y": 191.2,
+       "w": 2.3,
+       "h": 2.3,
+       "fill": "#ffffff"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 278.3,
+       "y": 177.8,
+       "w": 2.3,
+       "h": 2.3,
+       "fill": "#ffffff"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 293.4,
+       "y": 198.8,
+       "w": 2.3,
+       "h": 2.3,
+       "fill": "#ffffff"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 278.1,
+       "y": 230.3,
+       "w": 2.3,
+       "h": 2.3,
+       "fill": "#ffffff"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 305.3,
+       "y": 240.5,
+       "w": 2.3,
+       "h": 2.3,
+       "fill": "#ffffff"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 298,
+       "y": 272,
+       "w": 2.3,
+       "h": 2.3,
+       "fill": "#ffffff"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 250.4,
+       "y": 266.1,
+       "w": 2.3,
+       "h": 2.3,
+       "fill": "#ffffff"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 99.2,
+       "y": 203.7,
+       "w": 3.4,
+       "h": 73.9,
+       "fill": "#cccccc"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 84,
+       "y": 210.4,
+       "w": 3.4,
+       "h": 65.2,
+       "fill": "#cccccc"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 115.3,
+       "y": 215.1,
+       "w": 3.4,
+       "h": 65.2,
+       "fill": "#cccccc"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 75.9,
+       "y": 273.2,
+       "w": 52,
+       "h": 66.9,
+       "fill": "#c4c4c4"
+      },
+      {
+       "name": "Group",
+       "type": "FRAME",
+       "x": 80.3,
+       "y": 283.9,
+       "w": 63.1,
+       "h": 0.7,
+       "children": [
+        {
+         "name": "Vector",
+         "type": "VECTOR",
+         "x": 80.3,
+         "y": 283.9,
+         "w": 63.1,
+         "h": 0.7,
+         "fill": "#ffc1c1"
+        }
+       ]
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 59,
+       "y": 166.1,
+       "w": 95.2,
+       "h": 60.5,
+       "fill": "#ffc1c1"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 78.1,
+       "y": 254.3,
+       "w": 16.8,
+       "h": 10.8,
+       "fill": "#ffc1c1"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 97.8,
+       "y": 238.2,
+       "w": 35,
+       "h": 16.7,
+       "fill": "#ffc1c1"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 101,
+       "y": 106.5,
+       "w": 187.7,
+       "h": 140.5,
+       "fill": "#a4b8ea"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 115.6,
+       "y": 128.6,
+       "w": 118.9,
+       "h": 3.9,
+       "fill": "#ffffff"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 115.6,
+       "y": 159.4,
+       "w": 118.9,
+       "h": 3.9,
+       "fill": "#ffffff"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 115.6,
+       "y": 190.2,
+       "w": 118.9,
+       "h": 3.9,
+       "fill": "#ffffff"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 115.6,
+       "y": 221,
+       "w": 118.9,
+       "h": 3.9,
+       "fill": "#ffffff"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 244.4,
+       "y": 121.1,
+       "w": 18.6,
+       "h": 18.5,
+       "fill": "#ffffff"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 244.4,
+       "y": 151.7,
+       "w": 18.6,
+       "h": 18.5,
+       "fill": "#ffffff"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 244.4,
+       "y": 182.3,
+       "w": 18.6,
+       "h": 18.5,
+       "fill": "#ffffff"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 244.4,
+       "y": 212.9,
+       "w": 18.6,
+       "h": 18.5,
+       "fill": "#ffffff"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 243.7,
+       "y": 195.8,
+       "w": 12.1,
+       "h": 4.5,
+       "fill": "#fe958e"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 240.6,
+       "y": 193.4,
+       "w": 10,
+       "h": 10.8,
+       "fill": "#ffb3b6"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 140.1,
+       "y": 243.7,
+       "w": 62.1,
+       "h": 89.6,
+       "fill": "#ffc1c1"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 150.4,
+       "y": 179.6,
+       "w": 52.5,
+       "h": 64.2,
+       "fill": "#425ac2"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 169.5,
+       "y": 169.3,
+       "w": 14.2,
+       "h": 16.2,
+       "fill": "#e98896"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 163.4,
+       "y": 146.6,
+       "w": 25.6,
+       "h": 28.3,
+       "fill": "#ffb3b6"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 194.3,
+       "y": 181.7,
+       "w": 51.4,
+       "h": 43.8,
+       "fill": "#425ac2"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 126.1,
+       "y": 181.4,
+       "w": 34.1,
+       "h": 56.9,
+       "fill": "#425ac2"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 184.3,
+       "y": 333.2,
+       "w": 17.6,
+       "h": 6.2,
+       "fill": "#fe958e"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 145.5,
+       "y": 333.2,
+       "w": 17.6,
+       "h": 6.2,
+       "fill": "#fe958e"
+      },
+      {
+       "name": "Group",
+       "type": "FRAME",
+       "x": 151.9,
+       "y": 195.6,
+       "w": 48.3,
+       "h": 31.4,
+       "children": [
+        {
+         "name": "Vector",
+         "type": "VECTOR",
+         "x": 199.5,
+         "y": 195.6,
+         "w": 0.7,
+         "h": 30.4,
+         "fill": "#fc6262"
+        },
+        {
+         "name": "Vector",
+         "type": "VECTOR",
+         "x": 151.9,
+         "y": 197,
+         "w": 0.7,
+         "h": 30.1,
+         "fill": "#fc6262"
+        }
+       ]
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 252.3,
+       "y": 186.2,
+       "w": 4.5,
+       "h": 4.3,
+       "fill": "#fee2e3"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 255.9,
+       "y": 185.4,
+       "w": 1.7,
+       "h": 1.7,
+       "fill": "#0e24a5"
+      },
+      {
+       "name": "Mask Group",
+       "type": "FRAME",
+       "x": 140.1,
+       "y": 243.7,
+       "w": 62.1,
+       "h": 89.6,
+       "children": [
+        {
+         "name": "Vector",
+         "type": "VECTOR",
+         "x": 140.1,
+         "y": 243.7,
+         "w": 62.1,
+         "h": 89.6,
+         "fill": "#ffc1c1"
+        },
+        {
+         "name": "Group",
+         "type": "FRAME",
+         "x": 132.3,
+         "y": 246.6,
+         "w": 75.8,
+         "h": 83.1,
+         "children": [
+          {
+           "name": "Vector",
+           "type": "VECTOR",
+           "x": 156.2,
+           "y": 246.6,
+           "w": 52,
+           "h": 1.5,
+           "fill": "#03053f"
+          },
+          {
+           "name": "Vector",
+           "type": "VECTOR",
+           "x": 132.3,
+           "y": 252.2,
+           "w": 75.7,
+           "h": 1.7,
+           "fill": "#03053f"
+          },
+          {
+           "name": "Vector",
+           "type": "VECTOR",
+           "x": 132.3,
+           "y": 258.1,
+           "w": 75.7,
+           "h": 1.7,
+           "fill": "#03053f"
+          },
+          {
+           "name": "Vector",
+           "type": "VECTOR",
+           "x": 132.3,
+           "y": 263.9,
+           "w": 75.7,
+           "h": 1.7,
+           "fill": "#03053f"
+          },
+          {
+           "name": "Vector",
+           "type": "VECTOR",
+           "x": 132.3,
+           "y": 269.8,
+           "w": 75.7,
+           "h": 1.7,
+           "fill": "#03053f"
+          },
+          {
+           "name": "Vector",
+           "type": "VECTOR",
+           "x": 132.3,
+           "y": 275.6,
+           "w": 75.7,
+           "h": 1.7,
+           "fill": "#03053f"
+          },
+          {
+           "name": "Vector",
+           "type": "VECTOR",
+           "x": 132.3,
+           "y": 281.4,
+           "w": 75.7,
+           "h": 1.7,
+           "fill": "#03053f"
+          },
+          {
+           "name": "Vector",
+           "type": "VECTOR",
+           "x": 132.3,
+           "y": 287.3,
+           "w": 75.7,
+           "h": 1.7,
+           "fill": "#03053f"
+          },
+          {
+           "name": "Vector",
+           "type": "VECTOR",
+           "x": 132.3,
+           "y": 293.1,
+           "w": 75.7,
+           "h": 1.7,
+           "fill": "#03053f"
+          },
+          {
+           "name": "Vector",
+           "type": "VECTOR",
+           "x": 132.3,
+           "y": 298.9,
+           "w": 75.7,
+           "h": 1.7,
+           "fill": "#03053f"
+          },
+          {
+           "name": "Vector",
+           "type": "VECTOR",
+           "x": 132.3,
+           "y": 304.8,
+           "w": 75.7,
+           "h": 1.7,
+           "fill": "#03053f"
+          },
+          {
+           "name": "Vector",
+           "type": "VECTOR",
+           "x": 132.3,
+           "y": 310.6,
+           "w": 75.7,
+           "h": 1.7,
+           "fill": "#03053f"
+          },
+          {
+           "name": "Vector",
+           "type": "VECTOR",
+           "x": 132.3,
+           "y": 316.4,
+           "w": 75.7,
+           "h": 1.7,
+           "fill": "#03053f"
+          },
+          {
+           "name": "Vector",
+           "type": "VECTOR",
+           "x": 132.3,
+           "y": 322.3,
+           "w": 75.7,
+           "h": 1.7,
+           "fill": "#03053f"
+          },
+          {
+           "name": "Vector",
+           "type": "VECTOR",
+           "x": 132.3,
+           "y": 328.1,
+           "w": 75.7,
+           "h": 1.7,
+           "fill": "#03053f"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 161.3,
+       "y": 137.7,
+       "w": 25.9,
+       "h": 33.1,
+       "fill": "#fe958e"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 246.4,
+       "y": 128.5,
+       "w": 2.2,
+       "h": 10.1,
+       "fill": "#fe958e"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 252.2,
+       "y": 134.3,
+       "w": 10.1,
+       "h": 2.2,
+       "fill": "#fe958e"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 246.4,
+       "y": 159,
+       "w": 2.2,
+       "h": 10.1,
+       "fill": "#fe958e"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 252.2,
+       "y": 164.7,
+       "w": 10.1,
+       "h": 2.2,
+       "fill": "#fe958e"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 123.1,
+       "y": 98,
+       "w": 6,
+       "h": 20.3,
+       "fill": "#425ac2"
+      },
+      {
+       "name": "Vector",
+       "type": "VECTOR",
+       "x": 264.6,
+       "y": 98,
+       "w": 6,
+       "h": 20.3,
+       "fill": "#425ac2"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

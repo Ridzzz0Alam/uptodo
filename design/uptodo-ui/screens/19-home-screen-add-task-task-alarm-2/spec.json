@@ -1,0 +1,538 @@
+{
+ "name": "Home Screen / Add Task / Task Alarm",
+ "type": "FRAME",
+ "x": 0,
+ "y": 0,
+ "w": 375,
+ "h": 812,
+ "fill": "#121212",
+ "fillToken": "BG Color",
+ "children": [
+  {
+   "name": "Group 172",
+   "type": "FRAME",
+   "x": 24,
+   "y": 56,
+   "w": 327,
+   "h": 42,
+   "children": [
+    {
+     "name": "Group 158",
+     "type": "FRAME",
+     "x": 24,
+     "y": 56,
+     "w": 42,
+     "h": 42,
+     "children": [
+      {
+       "name": "Rectangle 95",
+       "type": "ROUNDED_RECTANGLE",
+       "x": 24,
+       "y": 56,
+       "w": 42,
+       "h": 42
+      },
+      {
+       "name": "vuesax/outline/sort",
+       "type": "INSTANCE",
+       "x": 33,
+       "y": 65,
+       "w": 24,
+       "h": 24,
+       "component": "vuesax/outline/sort"
+      }
+     ]
+    },
+    {
+     "name": "Group 159",
+     "type": "FRAME",
+     "x": 309,
+     "y": 56,
+     "w": 42,
+     "h": 42,
+     "children": [
+      {
+       "name": "Rectangle 95",
+       "type": "ROUNDED_RECTANGLE",
+       "x": 309,
+       "y": 56,
+       "w": 42,
+       "h": 42
+      },
+      {
+       "name": "Ellipse 13",
+       "type": "ELLIPSE",
+       "x": 309,
+       "y": 56,
+       "w": 42,
+       "h": 42,
+       "fill": "image",
+       "image": "assets/images/avatar-header.jpg",
+       "radius": "50%"
+      }
+     ]
+    },
+    {
+     "name": "Index",
+     "type": "TEXT",
+     "x": 164,
+     "y": 67,
+     "w": 47,
+     "h": 20,
+     "fill": "#ffffffde",
+     "text": "Index",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 20,
+      "lineHeight": "20px",
+      "letterSpacing": "-0.5px"
+     },
+     "align": "center"
+    }
+   ]
+  },
+  {
+   "name": "Task Box",
+   "type": "FRAME",
+   "x": 24,
+   "y": 609,
+   "w": 327,
+   "h": 186,
+   "children": [
+    {
+     "name": "vuesax/outline/tag",
+     "type": "INSTANCE",
+     "x": 80,
+     "y": 771,
+     "w": 24,
+     "h": 24,
+     "component": "vuesax/outline/tag"
+    },
+    {
+     "name": "vuesax/outline/timer",
+     "type": "INSTANCE",
+     "x": 24,
+     "y": 771,
+     "w": 24,
+     "h": 24,
+     "component": "vuesax/outline/timer"
+    },
+    {
+     "name": "Do math homework",
+     "type": "TEXT",
+     "x": 24,
+     "y": 661,
+     "w": 156,
+     "h": 27,
+     "fill": "#ffffff",
+     "text": "Do math homework",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 18,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    },
+    {
+     "name": "Do chapter 2 to 5 for next week",
+     "type": "TEXT",
+     "x": 24,
+     "y": 717,
+     "w": 247,
+     "h": 27,
+     "fill": "#afafaf",
+     "fillToken": "gray",
+     "text": "Do chapter 2 to 5 for next week",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 18,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    },
+    {
+     "name": "Add Task",
+     "type": "TEXT",
+     "x": 25,
+     "y": 609,
+     "w": 81,
+     "h": 30,
+     "fill": "#ffffff",
+     "text": "Add Task",
+     "font": {
+      "family": "Lato",
+      "weight": "Bold",
+      "size": 20,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    },
+    {
+     "name": "vuesax/outline/send",
+     "type": "INSTANCE",
+     "x": 327,
+     "y": 771,
+     "w": 24,
+     "h": 24,
+     "component": "vuesax/outline/send"
+    },
+    {
+     "name": "vuesax/outline/flag",
+     "type": "INSTANCE",
+     "x": 136,
+     "y": 771,
+     "w": 24,
+     "h": 24,
+     "component": "vuesax/outline/flag"
+    }
+   ]
+  },
+  {
+   "name": "Rectangle 103",
+   "type": "ROUNDED_RECTANGLE",
+   "x": 0,
+   "y": 0,
+   "w": 375,
+   "h": 812,
+   "fill": "#000000bd"
+  },
+  {
+   "name": "StatusBar / iPhone X (or newer)",
+   "type": "INSTANCE",
+   "x": 0,
+   "y": 0,
+   "w": 375,
+   "h": 44,
+   "component": "StatusBar / iPhone X (or newer) [Dark Mode=True, Type=Default]"
+  },
+  {
+   "name": "Choose Time",
+   "type": "SYMBOL",
+   "x": 24,
+   "y": 305,
+   "w": 327,
+   "h": 206,
+   "children": [
+    {
+     "name": "Rectangle 114",
+     "type": "ROUNDED_RECTANGLE",
+     "x": 24,
+     "y": 305,
+     "w": 327,
+     "h": 206,
+     "fill": "#363636",
+     "radius": 4
+    },
+    {
+     "name": "Choose Time",
+     "type": "TEXT",
+     "x": 142,
+     "y": 315,
+     "w": 92,
+     "h": 24,
+     "fill": "#ffffffde",
+     "text": "Choose Time",
+     "font": {
+      "family": "Lato",
+      "weight": "Medium",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    },
+    {
+     "name": "Rectangle 115",
+     "type": "ROUNDED_RECTANGLE",
+     "x": 67,
+     "y": 370,
+     "w": 64,
+     "h": 64,
+     "fill": "#272727",
+     "radius": 4
+    },
+    {
+     "name": "08",
+     "type": "TEXT",
+     "x": 85,
+     "y": 384,
+     "w": 28,
+     "h": 36,
+     "fill": "#ffffffde",
+     "text": "08",
+     "font": {
+      "family": "Lato",
+      "weight": "SemiBold",
+      "size": 24,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    },
+    {
+     "name": "07",
+     "type": "TEXT",
+     "x": 90,
+     "y": 368,
+     "w": 19,
+     "h": 24,
+     "fill": "#ffffff1a",
+     "text": "07",
+     "font": {
+      "family": "Lato",
+      "weight": "SemiBold",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    },
+    {
+     "name": "09",
+     "type": "TEXT",
+     "x": 90,
+     "y": 412,
+     "w": 19,
+     "h": 24,
+     "fill": "#ffffff1a",
+     "text": "09",
+     "font": {
+      "family": "Lato",
+      "weight": "SemiBold",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    },
+    {
+     "name": "Rectangle 116",
+     "type": "ROUNDED_RECTANGLE",
+     "x": 164,
+     "y": 370,
+     "w": 64,
+     "h": 64,
+     "fill": "#272727",
+     "radius": 4
+    },
+    {
+     "name": "19",
+     "type": "TEXT",
+     "x": 187,
+     "y": 368,
+     "w": 19,
+     "h": 24,
+     "fill": "#ffffff1a",
+     "text": "19",
+     "font": {
+      "family": "Lato",
+      "weight": "SemiBold",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    },
+    {
+     "name": "20",
+     "type": "TEXT",
+     "x": 182,
+     "y": 384,
+     "w": 28,
+     "h": 36,
+     "fill": "#ffffffde",
+     "text": "20",
+     "font": {
+      "family": "Lato",
+      "weight": "SemiBold",
+      "size": 24,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    },
+    {
+     "name": "21",
+     "type": "TEXT",
+     "x": 187,
+     "y": 412,
+     "w": 19,
+     "h": 24,
+     "fill": "#ffffff1a",
+     "text": "21",
+     "font": {
+      "family": "Lato",
+      "weight": "SemiBold",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    },
+    {
+     "name": "Rectangle 117",
+     "type": "ROUNDED_RECTANGLE",
+     "x": 244,
+     "y": 370,
+     "w": 64,
+     "h": 64,
+     "fill": "#272727",
+     "radius": 4
+    },
+    {
+     "name": "PM",
+     "type": "TEXT",
+     "x": 263,
+     "y": 412,
+     "w": 25,
+     "h": 24,
+     "fill": "#ffffff1a",
+     "text": "PM",
+     "font": {
+      "family": "Lato",
+      "weight": "SemiBold",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    },
+    {
+     "name": "AM",
+     "type": "TEXT",
+     "x": 256,
+     "y": 384,
+     "w": 39,
+     "h": 36,
+     "fill": "#ffffffde",
+     "text": "AM",
+     "font": {
+      "family": "Lato",
+      "weight": "SemiBold",
+      "size": 24,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    },
+    {
+     "name": ":",
+     "type": "TEXT",
+     "x": 144,
+     "y": 387,
+     "w": 6,
+     "h": 30,
+     "fill": "#ffffffde",
+     "text": ":",
+     "font": {
+      "family": "Lato",
+      "weight": "SemiBold",
+      "size": 20,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    },
+    {
+     "name": "Divider",
+     "type": "VECTOR",
+     "x": 32,
+     "y": 349,
+     "w": 312,
+     "h": 0,
+     "stroke": {
+      "color": "#979797",
+      "width": 1,
+      "align": "center"
+     }
+    },
+    {
+     "name": "Cancel Button",
+     "type": "FRAME",
+     "x": 32,
+     "y": 455,
+     "w": 153,
+     "h": 48,
+     "radius": 4,
+     "autoLayout": {
+      "direction": "row",
+      "gap": 10,
+      "padding": [
+       12,
+       24,
+       12,
+       24
+      ],
+      "justify": "center",
+      "align": "center"
+     },
+     "children": [
+      {
+       "name": "Cancel",
+       "type": "TEXT",
+       "x": 84.5,
+       "y": 467,
+       "w": 48,
+       "h": 24,
+       "fill": "#8687e7",
+       "fillToken": "Primary Color",
+       "text": "Cancel",
+       "font": {
+        "family": "Lato",
+        "weight": "Regular",
+        "size": 16,
+        "lineHeight": "auto",
+        "letterSpacing": "0"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Save Button",
+     "type": "FRAME",
+     "x": 190,
+     "y": 455,
+     "w": 153,
+     "h": 48,
+     "fill": "#8687e7",
+     "fillToken": "Primary Color",
+     "radius": 4,
+     "autoLayout": {
+      "direction": "row",
+      "gap": 10,
+      "padding": [
+       12,
+       24,
+       12,
+       24
+      ],
+      "justify": "center",
+      "align": "center"
+     },
+     "children": [
+      {
+       "name": "Save",
+       "type": "TEXT",
+       "x": 250,
+       "y": 467,
+       "w": 33,
+       "h": 24,
+       "fill": "#ffffff",
+       "text": "Save",
+       "font": {
+        "family": "Lato",
+        "weight": "Regular",
+        "size": 16,
+        "lineHeight": "auto",
+        "letterSpacing": "0"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Rectangle 90",
+   "type": "ROUNDED_RECTANGLE",
+   "x": 121,
+   "y": 799,
+   "w": 134,
+   "h": 5,
+   "fill": "#ffffff",
+   "radius": 36
+  }
+ ]
+}

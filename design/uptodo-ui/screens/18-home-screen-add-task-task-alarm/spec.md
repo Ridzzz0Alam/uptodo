@@ -1,0 +1,164 @@
+# Home Screen / Add Task / Task Alarm
+
+Section: **Index** · Frame 375×812 · Background #121212
+
+![screen](screen.png)
+
+Coordinates are absolute within the screen (top-left = 0,0) in points (1x). Colors are hex; names in parentheses are the design's color styles.
+Status bar, keyboard and icon internals are summarised as components.
+
+## Layer tree
+
+- **Home Screen / Add Task / Task Alarm** `frame` @(0,0) 375×812 · bg #121212 (BG Color)
+  - **Group 172** `frame` @(24,56) 327×42
+    - **Group 158** `frame` @(24,56) 42×42
+      - **Rectangle 95** `rect` @(24,56) 42×42
+      - **vuesax/outline/sort** (component) `instance` @(33,65) 24×24
+    - **Group 159** `frame` @(309,56) 42×42
+      - **Rectangle 95** `rect` @(309,56) 42×42
+      - **Ellipse 13** `ellipse` @(309,56) 42×42 · bg image · radius 50%
+    - **Index** `text` @(164,67) 47×20 — "Index" Lato Regular 20px/20px · color #ffffffde · align center
+  - **Task Box** `frame` @(24,609) 327×186
+    - **vuesax/outline/tag** (component) `instance` @(80,771) 24×24
+    - **vuesax/outline/timer** (component) `instance` @(24,771) 24×24
+    - **Do math homework** `text` @(24,661) 156×27 — "Do math homework" Lato Regular 18px/auto · color #ffffff (Label Color/Dark/Primary)
+    - **Do chapter 2 to 5 for next week** `text` @(24,717) 247×27 — "Do chapter 2 to 5 for next week" Lato Regular 18px/auto · color #afafaf (gray)
+    - **Add Task** `text` @(25,609) 81×30 — "Add Task" Lato Bold 20px/auto · color #ffffff (Label Color/Dark/Primary)
+    - **vuesax/outline/send** (component) `instance` @(327,771) 24×24
+    - **vuesax/outline/flag** (component) `instance` @(136,771) 24×24
+  - **Rectangle 103** `rect` @(0,0) 375×812 · bg #000000bd
+  - **StatusBar / iPhone X (or newer)** (component: StatusBar / iPhone X (or newer) [Dark Mode=True, Type=Default]) `instance` @(0,0) 375×44
+  - **Calendar** `symbol` @(24,274) 327×326
+    - **Rectangle 96** `rect` @(24,274) 327×326 · bg #363636 (Secondary Color) · radius 4
+    - **Cancel Button** `frame` @(32,544) 153×48 · radius 4 · flex-row gap 10 pad 12/24/12/24
+      - **Cancel** `text` @(84.5,556) 48×24 — "Cancel" Lato Regular 16px/auto · color #8687e7 (Primary Color)
+    - **Choose Time Button** `frame` @(190,544) 153×48 · bg #8687e7 (Primary Color) · radius 4 · flex-row gap 10 pad 12/24/12/24
+      - **Choose Time** `text` @(220.5,556) 92×24 — "Choose Time" Lato Regular 16px/auto · color #ffffff (Label Color/Dark/Primary)
+    - **Group 186** `frame` @(152,283) 71×36
+      - **FEBRUARY** `text` @(152,283) 71×21 — "FEBRUARY" Lato Regular 14px/auto · color #ffffffde
+      - **2022** `text` @(176,304) 24×15 — "2022" Lato Regular 10px/auto · color #afafaf (gray)
+    - **Frame 185** `frame` @(39,288) 26×26 · flex-row gap 10 pad 5/5/5/5
+      - **vuesax/outline/arrow-right** (component) `instance` @(60,309) 16×16
+    - **Frame 186** `frame` @(336,314) 26×26 · flex-row gap 10 pad 5/5/5/5
+      - **vuesax/outline/arrow-right** (component) `instance` @(357,335) 16×16
+    - **Divider** `vector` @(32,328) 312×0 · border 1px #979797
+    - **Group 193** `frame` @(317,336) 24×185
+      - **5** `frame` @(317,361) 24×24
+        - **Rectangle 108** `rect` @(317,361) 24×24 · bg #272727 (Tertiary Color) · radius 6
+        - **5** `text` @(326,364) 7×18 — "5" Lato Bold 12px/auto · color #ffffffde
+      - **12** `frame` @(317,395) 24×24
+        - **Rectangle 108** `rect` @(317,395) 24×24 · bg #272727 (Tertiary Color) · radius 6
+        - **12** `text` @(322,398) 14×18 — "12" Lato Bold 12px/auto · color #ffffffde
+      - **19** `frame` @(317,429) 24×24
+        - **Rectangle 108** `rect` @(317,429) 24×24 · bg #272727 (Tertiary Color) · radius 6
+        - **19** `text` @(322,432) 14×18 — "19" Lato Bold 12px/auto · color #ffffffde
+      - **26** `frame` @(317,463) 24×24
+        - **Rectangle 108** `rect` @(317,463) 24×24 · bg #272727 (Tertiary Color) · radius 6
+        - **26** `text` @(322,466) 14×18 — "26" Lato Bold 12px/auto · color #ffffffde
+      - **5** `frame` @(317,497) 24×24
+        - **Rectangle 112** `rect` @(317,497) 24×24 · radius 6
+        - **5** `text` @(326,500) 7×18 — "5" Lato Bold 12px/auto · color #afafaf (gray)
+      - **SAT** `text` @(320,336) 18×15 — "SAT" Lato Bold 10px/auto · color #ff4949 (Error)
+    - **Group 192** `frame` @(270,336) 24×185
+      - **4** `frame` @(270,361) 24×24
+        - **Rectangle 108** `rect` @(270,361) 24×24 · bg #272727 (Tertiary Color) · radius 6
+        - **4** `text` @(279,364) 7×18 — "4" Lato Bold 12px/auto · color #ffffffde
+      - **11** `frame` @(270,395) 24×24
+        - **Rectangle 108** `rect` @(270,395) 24×24 · bg #272727 (Tertiary Color) · radius 6
+        - **11** `text` @(275,398) 14×18 — "11" Lato Bold 12px/auto · color #ffffffde
+      - **18** `frame` @(270,429) 24×24
+        - **Rectangle 108** `rect` @(270,429) 24×24 · bg #272727 (Tertiary Color) · radius 6
+        - **18** `text` @(275,432) 14×18 — "18" Lato Bold 12px/auto · color #ffffffde
+      - **25** `frame` @(270,463) 24×24
+        - **Rectangle 108** `rect` @(270,463) 24×24 · bg #272727 (Tertiary Color) · radius 6
+        - **25** `text` @(275,466) 14×18 — "25" Lato Bold 12px/auto · color #ffffffde
+      - **4** `frame` @(270,497) 24×24
+        - **Rectangle 111** `rect` @(270,497) 24×24 · radius 6
+        - **4** `text` @(279,500) 7×18 — "4" Lato Bold 12px/auto · color #afafaf (gray)
+      - **FRI** `text` @(274,336) 16×15 — "FRI" Lato Bold 10px/auto · color #ffffffde
+    - **Group 191** `frame` @(223,336) 24×185
+      - **3** `frame` @(223,361) 24×24
+        - **Rectangle 108** `rect` @(223,361) 24×24 · bg #272727 (Tertiary Color) · radius 6
+        - **3** `text` @(232,364) 7×18 — "3" Lato Bold 12px/auto · color #ffffffde
+      - **10** `frame` @(223,395) 24×24
+        - **Rectangle 108** `rect` @(223,395) 24×24 · bg #272727 (Tertiary Color) · radius 6
+        - **10** `text` @(228,398) 14×18 — "10" Lato Bold 12px/auto · color #ffffffde
+      - **17** `frame` @(223,429) 24×24
+        - **Rectangle 108** `rect` @(223,429) 24×24 · bg #272727 (Tertiary Color) · radius 6
+        - **17** `text` @(228,432) 14×18 — "17" Lato Bold 12px/auto · color #ffffffde
+      - **24** `frame` @(223,463) 24×24
+        - **Rectangle 108** `rect` @(223,463) 24×24 · bg #272727 (Tertiary Color) · radius 6
+        - **24** `text` @(228,466) 14×18 — "24" Lato Bold 12px/auto · color #ffffffde
+      - **3** `frame` @(223,497) 24×24
+        - **Rectangle 110** `rect` @(223,497) 24×24 · radius 6
+        - **3** `text` @(232,500) 7×18 — "3" Lato Bold 12px/auto · color #afafaf (gray)
+      - **THU** `text` @(225,336) 21×15 — "THU" Lato Bold 10px/auto · color #ffffffde
+    - **Group 190** `frame` @(176,336) 24×185
+      - **2** `frame` @(176,361) 24×24
+        - **Rectangle 108** `rect` @(176,361) 24×24 · bg #272727 (Tertiary Color) · radius 6
+        - **2** `text` @(185,364) 7×18 — "2" Lato Bold 12px/auto · color #ffffffde
+      - **9** `frame` @(176,395) 24×24
+        - **Rectangle 108** `rect` @(176,395) 24×24 · bg #8687e7 (Primary Color) · radius 6
+        - **9** `text` @(185,398) 7×18 — "9" Lato Bold 12px/auto · color #ffffffde
+      - **16** `frame` @(176,429) 24×24
+        - **Rectangle 108** `rect` @(176,429) 24×24 · bg #272727 (Tertiary Color) · radius 6
+        - **16** `text` @(181,432) 14×18 — "16" Lato Bold 12px/auto · color #ffffffde
+      - **23** `frame` @(176,463) 24×24
+        - **Rectangle 108** `rect` @(176,463) 24×24 · bg #272727 (Tertiary Color) · radius 6
+        - **23** `text` @(181,466) 14×18 — "23" Lato Bold 12px/auto · color #ffffffde
+      - **2** `frame` @(176,497) 24×24
+        - **Rectangle 109** `rect` @(176,497) 24×24 · radius 6
+        - **2** `text` @(185,500) 7×18 — "2" Lato Bold 12px/auto · color #afafaf (gray)
+      - **WED** `text` @(176,336) 24×15 — "WED" Lato Bold 10px/auto · color #ffffffde
+    - **Group 189** `frame` @(129,336) 24×185
+      - **1** `frame` @(129,361) 24×24
+        - **Rectangle 109** `rect` @(129,361) 24×24 · bg #272727 (Tertiary Color) · radius 6
+        - **1** `text` @(138,364) 7×18 — "1" Lato Bold 12px/auto · color #ffffffde
+      - **8** `frame` @(129,395) 24×24
+        - **Rectangle 108** `rect` @(129,395) 24×24 · bg #272727 (Tertiary Color) · radius 6
+        - **8** `text` @(138,398) 7×18 — "8" Lato Bold 12px/auto · color #ffffffde
+      - **15** `frame` @(129,429) 24×24
+        - **Rectangle 108** `rect` @(129,429) 24×24 · bg #272727 (Tertiary Color) · radius 6
+        - **15** `text` @(134,432) 14×18 — "15" Lato Bold 12px/auto · color #ffffffde
+      - **22** `frame` @(129,463) 24×24
+        - **Rectangle 108** `rect` @(129,463) 24×24 · bg #272727 (Tertiary Color) · radius 6
+        - **22** `text` @(134,466) 14×18 — "22" Lato Bold 12px/auto · color #ffffffde
+      - **1** `frame` @(129,497) 24×24
+        - **Rectangle 108** `rect` @(129,497) 24×24 · radius 6
+        - **1** `text` @(138,500) 7×18 — "1" Lato Bold 12px/auto · color #afafaf (gray)
+      - **TUE** `text` @(132,336) 19×15 — "TUE" Lato Bold 10px/auto · color #ffffffde
+    - **Group 188** `frame` @(81,336) 25×185
+      - **31** `frame` @(82,361) 24×24
+        - **Rectangle 108** `rect` @(82,361) 24×24 · radius 6
+        - **31** `text` @(87,364) 14×18 — "31" Lato Bold 12px/auto · color #afafaf (gray)
+      - **7** `frame` @(82,395) 24×24
+        - **Rectangle 108** `rect` @(82,395) 24×24 · bg #272727 (Tertiary Color) · radius 6
+        - **7** `text` @(91,398) 7×18 — "7" Lato Bold 12px/auto · color #ffffffde
+      - **14** `frame` @(82,429) 24×24
+        - **Rectangle 108** `rect` @(82,429) 24×24 · bg #272727 (Tertiary Color) · radius 6
+        - **14** `text` @(87,432) 14×18 — "14" Lato Bold 12px/auto · color #ffffffde
+      - **21** `frame` @(82,463) 24×24
+        - **Rectangle 108** `rect` @(82,463) 24×24 · bg #272727 (Tertiary Color) · radius 6
+        - **21** `text` @(87,466) 14×18 — "21" Lato Bold 12px/auto · color #ffffffde
+      - **28** `frame` @(82,497) 24×24
+        - **Rectangle 113** `rect` @(82,497) 24×24 · bg #272727 (Tertiary Color) · radius 6
+        - **28** `text` @(87,500) 14×18 — "28" Lato Bold 12px/auto · color #ffffffde
+      - **MON** `text` @(81,336) 25×15 — "MON" Lato Bold 10px/auto · color #ffffffde
+    - **Group 187** `frame` @(34,336) 24×185
+      - **30** `frame` @(34,361) 24×24
+        - **Rectangle 107** `rect` @(34,361) 24×24 · radius 6
+        - **30** `text` @(39,364) 14×18 — "30" Lato Bold 12px/auto · color #afafaf (gray)
+      - **6** `frame` @(34,395) 24×24
+        - **Rectangle 108** `rect` @(34,395) 24×24 · bg #272727 (Tertiary Color) · radius 6
+        - **6** `text` @(43,398) 7×18 — "6" Lato Bold 12px/auto · color #ffffffde
+      - **13** `frame` @(34,429) 24×24
+        - **Rectangle 108** `rect` @(34,429) 24×24 · bg #272727 (Tertiary Color) · radius 6
+        - **13** `text` @(39,432) 14×18 — "13" Lato Bold 12px/auto · color #ffffffde
+      - **20** `frame` @(34,463) 24×24
+        - **Rectangle 108** `rect` @(34,463) 24×24 · bg #272727 (Tertiary Color) · radius 6
+        - **20** `text` @(39,466) 14×18 — "20" Lato Bold 12px/auto · color #ffffffde
+      - **27** `frame` @(34,497) 24×24
+        - **Rectangle 106** `rect` @(34,497) 24×24 · bg #272727 (Tertiary Color) · radius 6
+        - **27** `text` @(39,500) 14×18 — "27" Lato Bold 12px/auto · color #ffffffde
+      - **SUN** `text` @(36,336) 21×15 — "SUN" Lato Bold 10px/auto · color #ff4949 (Error)
+  - **Rectangle 90** `rect` @(121,799) 134×5 · bg #ffffff (Label Color/Dark/Primary) · radius 36

@@ -1,0 +1,349 @@
+{
+ "name": "Categories screen / Create category",
+ "type": "FRAME",
+ "x": 0,
+ "y": 0,
+ "w": 375,
+ "h": 812,
+ "fill": "#121212",
+ "fillToken": "BG Color",
+ "children": [
+  {
+   "name": "StatusBar / iPhone X (or newer)",
+   "type": "INSTANCE",
+   "x": 0,
+   "y": 0,
+   "w": 375,
+   "h": 44,
+   "component": "StatusBar / iPhone X (or newer) [Dark Mode=True, Type=Default]"
+  },
+  {
+   "name": "Create new category",
+   "type": "TEXT",
+   "x": 24,
+   "y": 70,
+   "w": 177,
+   "h": 20,
+   "fill": "#ffffffde",
+   "text": "Create new category",
+   "font": {
+    "family": "Lato",
+    "weight": "Bold",
+    "size": 20,
+    "lineHeight": "20px",
+    "letterSpacing": "-0.5px"
+   }
+  },
+  {
+   "name": "Category name :",
+   "type": "TEXT",
+   "x": 24,
+   "y": 110,
+   "w": 107,
+   "h": 20,
+   "fill": "#ffffffde",
+   "text": "Category name :",
+   "font": {
+    "family": "Lato",
+    "weight": "Regular",
+    "size": 16,
+    "lineHeight": "20px",
+    "letterSpacing": "-0.5px"
+   }
+  },
+  {
+   "name": "Category icon :",
+   "type": "TEXT",
+   "x": 24,
+   "y": 214,
+   "w": 98,
+   "h": 20,
+   "fill": "#ffffffde",
+   "text": "Category icon :",
+   "font": {
+    "family": "Lato",
+    "weight": "Regular",
+    "size": 16,
+    "lineHeight": "20px",
+    "letterSpacing": "-0.5px"
+   }
+  },
+  {
+   "name": "Category color :",
+   "type": "TEXT",
+   "x": 24,
+   "y": 307,
+   "w": 104,
+   "h": 20,
+   "fill": "#ffffffde",
+   "text": "Category color :",
+   "font": {
+    "family": "Lato",
+    "weight": "Regular",
+    "size": 16,
+    "lineHeight": "20px",
+    "letterSpacing": "-0.5px"
+   }
+  },
+  {
+   "name": "Search Bar",
+   "type": "INSTANCE",
+   "x": 24,
+   "y": 146,
+   "w": 327,
+   "h": 48,
+   "fill": "#1d1d1d",
+   "stroke": {
+    "color": "#ffffff",
+    "width": 0.8,
+    "align": "inside"
+   },
+   "radius": 4,
+   "autoLayout": {
+    "direction": "row",
+    "gap": 12,
+    "padding": [
+     12,
+     12,
+     12,
+     12
+    ],
+    "align": "center"
+   },
+   "component": "Search Bar",
+   "children": [
+    {
+     "name": "Search for your task...",
+     "type": "TEXT",
+     "x": 36,
+     "y": 158,
+     "w": 47,
+     "h": 24,
+     "fill": "#ffffffde",
+     "text": "Family",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Frame 159",
+   "type": "FRAME",
+   "x": 24,
+   "y": 250,
+   "w": 154,
+   "h": 37,
+   "fill": "#ffffff36",
+   "radius": 6,
+   "autoLayout": {
+    "direction": "row",
+    "gap": 10,
+    "padding": [
+     8,
+     16,
+     8,
+     16
+    ],
+    "justify": "center",
+    "align": "center"
+   },
+   "children": [
+    {
+     "name": "Choose icon from library",
+     "type": "TEXT",
+     "x": 40,
+     "y": 258,
+     "w": 122,
+     "h": 21,
+     "fill": "#ffffffde",
+     "text": "Choose icon from library",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 12,
+      "lineHeight": "21px",
+      "letterSpacing": "-0.3px"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Ellipse 16",
+   "type": "ELLIPSE",
+   "x": 24,
+   "y": 343,
+   "w": 36,
+   "h": 36,
+   "fill": "#c9cc41",
+   "radius": "50%"
+  },
+  {
+   "name": "Ellipse 17",
+   "type": "ELLIPSE",
+   "x": 72,
+   "y": 343,
+   "w": 36,
+   "h": 36,
+   "fill": "#66cc41",
+   "radius": "50%"
+  },
+  {
+   "name": "Ellipse 18",
+   "type": "ELLIPSE",
+   "x": 120,
+   "y": 343,
+   "w": 36,
+   "h": 36,
+   "fill": "#41cca7",
+   "radius": "50%"
+  },
+  {
+   "name": "Ellipse 19",
+   "type": "ELLIPSE",
+   "x": 168,
+   "y": 343,
+   "w": 36,
+   "h": 36,
+   "fill": "#4181cc",
+   "radius": "50%"
+  },
+  {
+   "name": "Ellipse 20",
+   "type": "ELLIPSE",
+   "x": 216,
+   "y": 343,
+   "w": 36,
+   "h": 36,
+   "fill": "#41a2cc",
+   "radius": "50%"
+  },
+  {
+   "name": "Ellipse 21",
+   "type": "ELLIPSE",
+   "x": 264,
+   "y": 343,
+   "w": 36,
+   "h": 36,
+   "fill": "#cc8441",
+   "radius": "50%"
+  },
+  {
+   "name": "Ellipse 22",
+   "type": "ELLIPSE",
+   "x": 312,
+   "y": 343,
+   "w": 36,
+   "h": 36,
+   "fill": "#9741cc",
+   "radius": "50%"
+  },
+  {
+   "name": "Ellipse 23",
+   "type": "ELLIPSE",
+   "x": 360,
+   "y": 343,
+   "w": 36,
+   "h": 36,
+   "fill": "#cc4173",
+   "radius": "50%"
+  },
+  {
+   "name": "Rectangle 90",
+   "type": "ROUNDED_RECTANGLE",
+   "x": 121,
+   "y": 799,
+   "w": 134,
+   "h": 5,
+   "fill": "#ffffff",
+   "radius": 36
+  },
+  {
+   "name": "Create Category Button",
+   "type": "FRAME",
+   "x": 198,
+   "y": 704,
+   "w": 153,
+   "h": 48,
+   "fill": "#8687e7",
+   "fillToken": "Primary Color",
+   "radius": 4,
+   "autoLayout": {
+    "direction": "row",
+    "gap": 10,
+    "padding": [
+     12,
+     24,
+     12,
+     24
+    ],
+    "justify": "center",
+    "align": "center"
+   },
+   "children": [
+    {
+     "name": "Create Category",
+     "type": "TEXT",
+     "x": 216,
+     "y": 716,
+     "w": 117,
+     "h": 24,
+     "fill": "#ffffff",
+     "text": "Create Category",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Create Category Button",
+   "type": "FRAME",
+   "x": 24,
+   "y": 704,
+   "w": 154,
+   "h": 48,
+   "radius": 4,
+   "autoLayout": {
+    "direction": "row",
+    "gap": 10,
+    "padding": [
+     12,
+     24,
+     12,
+     24
+    ],
+    "justify": "center",
+    "align": "center"
+   },
+   "children": [
+    {
+     "name": "Cancel",
+     "type": "TEXT",
+     "x": 77,
+     "y": 716,
+     "w": 48,
+     "h": 24,
+     "fill": "#8687e7",
+     "fillToken": "Primary Color",
+     "text": "Cancel",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    }
+   ]
+  }
+ ]
+}

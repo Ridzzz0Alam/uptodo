@@ -1,0 +1,980 @@
+{
+ "name": "Profile",
+ "type": "FRAME",
+ "x": 0,
+ "y": 0,
+ "w": 375,
+ "h": 1096,
+ "fill": "#121212",
+ "fillToken": "BG Color",
+ "children": [
+  {
+   "name": "Profile",
+   "type": "TEXT",
+   "x": 159,
+   "y": 57,
+   "w": 56,
+   "h": 20,
+   "fill": "#ffffffde",
+   "text": "Profile",
+   "font": {
+    "family": "Lato",
+    "weight": "Regular",
+    "size": 20,
+    "lineHeight": "20px",
+    "letterSpacing": "-0.5px"
+   },
+   "align": "center"
+  },
+  {
+   "name": "StatusBar / iPhone X (or newer)",
+   "type": "INSTANCE",
+   "x": 0,
+   "y": 0,
+   "w": 375,
+   "h": 44,
+   "component": "StatusBar / iPhone X (or newer) [Dark Mode=True, Type=Default]"
+  },
+  {
+   "name": "Mask group",
+   "type": "FRAME",
+   "x": 145,
+   "y": 101,
+   "w": 85,
+   "h": 85,
+   "children": [
+    {
+     "name": "Ellipse 28",
+     "type": "ELLIPSE",
+     "x": 145,
+     "y": 101,
+     "w": 85,
+     "h": 85,
+     "fill": "#ffffff",
+     "radius": "50%"
+    },
+    {
+     "name": "ben-blennerhassett-ZXfUUM_LR0k-unsplash 1",
+     "type": "ROUNDED_RECTANGLE",
+     "x": 145,
+     "y": 79,
+     "w": 85,
+     "h": 130,
+     "fill": "image",
+     "image": "assets/images/avatar-profile.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Martha Hays",
+   "type": "TEXT",
+   "x": 131,
+   "y": 196,
+   "w": 113,
+   "h": 30,
+   "fill": "#ffffffde",
+   "text": "Martha Hays",
+   "font": {
+    "family": "Lato",
+    "weight": "Medium",
+    "size": 20,
+    "lineHeight": "auto",
+    "letterSpacing": "0"
+   }
+  },
+  {
+   "name": "Frame 202",
+   "type": "FRAME",
+   "x": 24,
+   "y": 246,
+   "w": 154,
+   "h": 58,
+   "fill": "#363636",
+   "fillToken": "Secondary Color",
+   "radius": 4,
+   "autoLayout": {
+    "direction": "row",
+    "gap": 10,
+    "padding": [
+     17,
+     35,
+     17,
+     35
+    ],
+    "justify": "center",
+    "align": "center"
+   },
+   "children": [
+    {
+     "name": "10 Task left",
+     "type": "TEXT",
+     "x": 61,
+     "y": 263,
+     "w": 80,
+     "h": 24,
+     "fill": "#ffffff",
+     "text": "10 Task left",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Frame 203",
+   "type": "FRAME",
+   "x": 198,
+   "y": 246,
+   "w": 153,
+   "h": 58,
+   "fill": "#363636",
+   "fillToken": "Secondary Color",
+   "radius": 4,
+   "autoLayout": {
+    "direction": "row",
+    "gap": 10,
+    "padding": [
+     17,
+     35,
+     17,
+     35
+    ]
+   },
+   "children": [
+    {
+     "name": "5 Task done",
+     "type": "TEXT",
+     "x": 233,
+     "y": 263,
+     "w": 82,
+     "h": 24,
+     "fill": "#ffffff",
+     "text": "5 Task done",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Settings",
+   "type": "TEXT",
+   "x": 24,
+   "y": 336,
+   "w": 50,
+   "h": 21,
+   "fill": "#afafaf",
+   "fillToken": "gray",
+   "text": "Settings",
+   "font": {
+    "family": "Lato",
+    "weight": "Regular",
+    "size": 14,
+    "lineHeight": "auto",
+    "letterSpacing": "0"
+   }
+  },
+  {
+   "name": "Account",
+   "type": "TEXT",
+   "x": 24,
+   "y": 425,
+   "w": 52,
+   "h": 21,
+   "fill": "#afafaf",
+   "fillToken": "gray",
+   "text": "Account",
+   "font": {
+    "family": "Lato",
+    "weight": "Regular",
+    "size": 14,
+    "lineHeight": "auto",
+    "letterSpacing": "0"
+   }
+  },
+  {
+   "name": "Uptodo",
+   "type": "TEXT",
+   "x": 24,
+   "y": 626,
+   "w": 47,
+   "h": 21,
+   "fill": "#afafaf",
+   "fillToken": "gray",
+   "text": "Uptodo",
+   "font": {
+    "family": "Lato",
+    "weight": "Regular",
+    "size": 14,
+    "lineHeight": "auto",
+    "letterSpacing": "0"
+   }
+  },
+  {
+   "name": "Group 333",
+   "type": "FRAME",
+   "x": 24,
+   "y": 361,
+   "w": 327,
+   "h": 48,
+   "children": [
+    {
+     "name": "Rectangle 135",
+     "type": "ROUNDED_RECTANGLE",
+     "x": 24,
+     "y": 361,
+     "w": 327,
+     "h": 48,
+     "radius": 4
+    },
+    {
+     "name": "App Settings",
+     "type": "TEXT",
+     "x": 58,
+     "y": 373,
+     "w": 89,
+     "h": 24,
+     "fill": "#ffffffde",
+     "text": "App Settings",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    },
+    {
+     "name": "vuesax/outline/arrow-left",
+     "type": "INSTANCE",
+     "x": 351,
+     "y": 397,
+     "w": 24,
+     "h": 24,
+     "component": "vuesax/outline/arrow-left"
+    },
+    {
+     "name": "vuesax/outline/setting-2",
+     "type": "INSTANCE",
+     "x": 24,
+     "y": 373,
+     "w": 24,
+     "h": 24,
+     "component": "vuesax/outline/setting-2"
+    }
+   ]
+  },
+  {
+   "name": "Group 316",
+   "type": "FRAME",
+   "x": 24,
+   "y": 450,
+   "w": 327,
+   "h": 48,
+   "children": [
+    {
+     "name": "Rectangle 136",
+     "type": "ROUNDED_RECTANGLE",
+     "x": 24,
+     "y": 450,
+     "w": 327,
+     "h": 48,
+     "radius": 4
+    },
+    {
+     "name": "Change account name",
+     "type": "TEXT",
+     "x": 58,
+     "y": 462,
+     "w": 154,
+     "h": 24,
+     "fill": "#ffffffde",
+     "text": "Change account name",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    },
+    {
+     "name": "vuesax/outline/arrow-left",
+     "type": "INSTANCE",
+     "x": 351,
+     "y": 486,
+     "w": 24,
+     "h": 24,
+     "component": "vuesax/outline/arrow-left"
+    },
+    {
+     "name": "vuesax/outline/user",
+     "type": "INSTANCE",
+     "x": 24,
+     "y": 462,
+     "w": 24,
+     "h": 24,
+     "component": "vuesax/outline/user"
+    }
+   ]
+  },
+  {
+   "name": "Group 317",
+   "type": "FRAME",
+   "x": 24,
+   "y": 506,
+   "w": 327,
+   "h": 48,
+   "children": [
+    {
+     "name": "Rectangle 137",
+     "type": "ROUNDED_RECTANGLE",
+     "x": 24,
+     "y": 506,
+     "w": 327,
+     "h": 48,
+     "radius": 4
+    },
+    {
+     "name": "Change account password",
+     "type": "TEXT",
+     "x": 58,
+     "y": 518,
+     "w": 183,
+     "h": 24,
+     "fill": "#ffffffde",
+     "text": "Change account password",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    },
+    {
+     "name": "vuesax/outline/arrow-left",
+     "type": "INSTANCE",
+     "x": 351,
+     "y": 542,
+     "w": 24,
+     "h": 24,
+     "component": "vuesax/outline/arrow-left"
+    },
+    {
+     "name": "vuesax/outline/key",
+     "type": "INSTANCE",
+     "x": 24,
+     "y": 518,
+     "w": 24,
+     "h": 24,
+     "component": "vuesax/outline/key"
+    }
+   ]
+  },
+  {
+   "name": "Group 318",
+   "type": "FRAME",
+   "x": 24,
+   "y": 562,
+   "w": 327,
+   "h": 48,
+   "children": [
+    {
+     "name": "Rectangle 138",
+     "type": "ROUNDED_RECTANGLE",
+     "x": 24,
+     "y": 562,
+     "w": 327,
+     "h": 48,
+     "radius": 4
+    },
+    {
+     "name": "Change account Image",
+     "type": "TEXT",
+     "x": 58,
+     "y": 574,
+     "w": 158,
+     "h": 24,
+     "fill": "#ffffffde",
+     "text": "Change account Image",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    },
+    {
+     "name": "vuesax/outline/arrow-left",
+     "type": "INSTANCE",
+     "x": 351,
+     "y": 598,
+     "w": 24,
+     "h": 24,
+     "component": "vuesax/outline/arrow-left"
+    },
+    {
+     "name": "vuesax/outline/camera",
+     "type": "INSTANCE",
+     "x": 24,
+     "y": 574,
+     "w": 24,
+     "h": 24,
+     "component": "vuesax/outline/camera"
+    }
+   ]
+  },
+  {
+   "name": "Group 314",
+   "type": "FRAME",
+   "x": 24,
+   "y": 884,
+   "w": 86,
+   "h": 24,
+   "children": [
+    {
+     "name": "Log out",
+     "type": "TEXT",
+     "x": 58,
+     "y": 884,
+     "w": 52,
+     "h": 24,
+     "fill": "#ff4949",
+     "fillToken": "Error",
+     "text": "Log out",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    },
+    {
+     "name": "vuesax/outline/logout",
+     "type": "INSTANCE",
+     "x": 24,
+     "y": 884,
+     "w": 24,
+     "h": 24,
+     "component": "vuesax/outline/logout"
+    }
+   ]
+  },
+  {
+   "name": "Group 325",
+   "type": "FRAME",
+   "x": 24,
+   "y": 651,
+   "w": 327,
+   "h": 48,
+   "children": [
+    {
+     "name": "Rectangle 138",
+     "type": "ROUNDED_RECTANGLE",
+     "x": 24,
+     "y": 651,
+     "w": 327,
+     "h": 48,
+     "radius": 4
+    },
+    {
+     "name": "About US",
+     "type": "TEXT",
+     "x": 58,
+     "y": 663,
+     "w": 67,
+     "h": 24,
+     "fill": "#ffffffde",
+     "text": "About US",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    },
+    {
+     "name": "vuesax/outline/arrow-left",
+     "type": "INSTANCE",
+     "x": 351,
+     "y": 687,
+     "w": 24,
+     "h": 24,
+     "component": "vuesax/outline/arrow-left"
+    },
+    {
+     "name": "vuesax/outline/menu",
+     "type": "SYMBOL",
+     "x": 24,
+     "y": 663,
+     "w": 24,
+     "h": 24
+    }
+   ]
+  },
+  {
+   "name": "Group 324",
+   "type": "FRAME",
+   "x": 24,
+   "y": 707,
+   "w": 327,
+   "h": 48,
+   "children": [
+    {
+     "name": "Rectangle 139",
+     "type": "ROUNDED_RECTANGLE",
+     "x": 24,
+     "y": 707,
+     "w": 327,
+     "h": 48,
+     "radius": 4
+    },
+    {
+     "name": "FAQ",
+     "type": "TEXT",
+     "x": 58,
+     "y": 719,
+     "w": 32,
+     "h": 24,
+     "fill": "#ffffffde",
+     "text": "FAQ",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    },
+    {
+     "name": "vuesax/outline/arrow-left",
+     "type": "INSTANCE",
+     "x": 351,
+     "y": 743,
+     "w": 24,
+     "h": 24,
+     "component": "vuesax/outline/arrow-left"
+    },
+    {
+     "name": "vuesax/outline/info-circle",
+     "type": "SYMBOL",
+     "x": 24,
+     "y": 719,
+     "w": 24,
+     "h": 24
+    }
+   ]
+  },
+  {
+   "name": "Group 323",
+   "type": "FRAME",
+   "x": 24,
+   "y": 763,
+   "w": 327,
+   "h": 48,
+   "children": [
+    {
+     "name": "Rectangle 140",
+     "type": "ROUNDED_RECTANGLE",
+     "x": 24,
+     "y": 763,
+     "w": 327,
+     "h": 48,
+     "radius": 4
+    },
+    {
+     "name": "Help & Feedback",
+     "type": "TEXT",
+     "x": 58,
+     "y": 775,
+     "w": 118,
+     "h": 24,
+     "fill": "#ffffffde",
+     "text": "Help & Feedback",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    },
+    {
+     "name": "vuesax/outline/arrow-left",
+     "type": "INSTANCE",
+     "x": 351,
+     "y": 799,
+     "w": 24,
+     "h": 24,
+     "component": "vuesax/outline/arrow-left"
+    },
+    {
+     "name": "vuesax/outline/flash",
+     "type": "SYMBOL",
+     "x": 24,
+     "y": 775,
+     "w": 24,
+     "h": 24
+    }
+   ]
+  },
+  {
+   "name": "Group 322",
+   "type": "FRAME",
+   "x": 24,
+   "y": 819,
+   "w": 327,
+   "h": 48,
+   "children": [
+    {
+     "name": "Rectangle 141",
+     "type": "ROUNDED_RECTANGLE",
+     "x": 24,
+     "y": 819,
+     "w": 327,
+     "h": 48,
+     "radius": 4
+    },
+    {
+     "name": "Support US",
+     "type": "TEXT",
+     "x": 58,
+     "y": 831,
+     "w": 80,
+     "h": 24,
+     "fill": "#ffffffde",
+     "text": "Support US",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    },
+    {
+     "name": "vuesax/outline/arrow-left",
+     "type": "INSTANCE",
+     "x": 351,
+     "y": 855,
+     "w": 24,
+     "h": 24,
+     "component": "vuesax/outline/arrow-left"
+    },
+    {
+     "name": "vuesax/outline/like",
+     "type": "SYMBOL",
+     "x": 24,
+     "y": 831,
+     "w": 24,
+     "h": 24
+    }
+   ]
+  },
+  {
+   "name": "Frame 204",
+   "type": "FRAME",
+   "x": 0,
+   "y": 964,
+   "w": 375,
+   "h": 132,
+   "children": [
+    {
+     "name": "Group 266",
+     "type": "FRAME",
+     "x": 0,
+     "y": 964,
+     "w": 375,
+     "h": 132,
+     "children": [
+      {
+       "name": "Rectangle 96",
+       "type": "ROUNDED_RECTANGLE",
+       "x": 0,
+       "y": 996,
+       "w": 375,
+       "h": 100,
+       "fill": "#363636"
+      },
+      {
+       "name": "Rectangle 98",
+       "type": "ROUNDED_RECTANGLE",
+       "x": 20,
+       "y": 1008,
+       "w": 48,
+       "h": 50
+      },
+      {
+       "name": "Group 265",
+       "type": "FRAME",
+       "x": 20,
+       "y": 1008,
+       "w": 48,
+       "h": 50,
+       "children": [
+        {
+         "name": "Rectangle 126",
+         "type": "ROUNDED_RECTANGLE",
+         "x": 20,
+         "y": 1008,
+         "w": 48,
+         "h": 50
+        },
+        {
+         "name": "Group 264",
+         "type": "FRAME",
+         "x": 29,
+         "y": 1008,
+         "w": 30,
+         "h": 50,
+         "children": [
+          {
+           "name": "Index",
+           "type": "TEXT",
+           "x": 29,
+           "y": 1040,
+           "w": 30,
+           "h": 18,
+           "fill": "#ffffffde",
+           "text": "Index",
+           "font": {
+            "family": "Lato",
+            "weight": "Regular",
+            "size": 12,
+            "lineHeight": "auto",
+            "letterSpacing": "0"
+           }
+          },
+          {
+           "name": "vuesax/outline/home-2",
+           "type": "INSTANCE",
+           "x": 32,
+           "y": 1008,
+           "w": 24,
+           "h": 24,
+           "component": "vuesax/outline/home-2"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Group 162",
+       "type": "FRAME",
+       "x": 156,
+       "y": 964,
+       "w": 64,
+       "h": 64,
+       "children": [
+        {
+         "name": "Ellipse 14",
+         "type": "ELLIPSE",
+         "x": 156,
+         "y": 964,
+         "w": 64,
+         "h": 64,
+         "fill": "#8687e7",
+         "fillToken": "Primary Color",
+         "radius": "50%"
+        },
+        {
+         "name": "vuesax/outline/add",
+         "type": "INSTANCE",
+         "x": 172,
+         "y": 980,
+         "w": 32,
+         "h": 32,
+         "component": "vuesax/outline/add"
+        }
+       ]
+      },
+      {
+       "name": "Group 169",
+       "type": "FRAME",
+       "x": 240,
+       "y": 1008,
+       "w": 48,
+       "h": 50,
+       "children": [
+        {
+         "name": "Rectangle 98",
+         "type": "ROUNDED_RECTANGLE",
+         "x": 240,
+         "y": 1008,
+         "w": 48,
+         "h": 50
+        },
+        {
+         "name": "Group 163",
+         "type": "FRAME",
+         "x": 246,
+         "y": 1008,
+         "w": 37,
+         "h": 50,
+         "children": [
+          {
+           "name": "vuesax/outline/clock",
+           "type": "INSTANCE",
+           "x": 253,
+           "y": 1008,
+           "w": 24,
+           "h": 24,
+           "component": "vuesax/outline/clock"
+          },
+          {
+           "name": "Focuse",
+           "type": "TEXT",
+           "x": 246,
+           "y": 1040,
+           "w": 37,
+           "h": 18,
+           "fill": "#ffffffde",
+           "text": "Focuse",
+           "font": {
+            "family": "Lato",
+            "weight": "Regular",
+            "size": 12,
+            "lineHeight": "auto",
+            "letterSpacing": "0"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Group 170",
+       "type": "FRAME",
+       "x": 308,
+       "y": 1008,
+       "w": 48,
+       "h": 50,
+       "children": [
+        {
+         "name": "Rectangle 99",
+         "type": "ROUNDED_RECTANGLE",
+         "x": 308,
+         "y": 1008,
+         "w": 48,
+         "h": 50
+        },
+        {
+         "name": "Group 164",
+         "type": "FRAME",
+         "x": 314,
+         "y": 1008,
+         "w": 36,
+         "h": 50,
+         "children": [
+          {
+           "name": "vuesax/outline/user",
+           "type": "INSTANCE",
+           "x": 320,
+           "y": 1008,
+           "w": 24,
+           "h": 24,
+           "component": "vuesax/outline/user"
+          },
+          {
+           "name": "Profile",
+           "type": "TEXT",
+           "x": 314,
+           "y": 1040,
+           "w": 36,
+           "h": 18,
+           "fill": "#ffffffde",
+           "text": "Profile",
+           "font": {
+            "family": "Lato",
+            "weight": "Regular",
+            "size": 12,
+            "lineHeight": "auto",
+            "letterSpacing": "0"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Group 168",
+       "type": "FRAME",
+       "x": 88,
+       "y": 1008,
+       "w": 48,
+       "h": 50,
+       "children": [
+        {
+         "name": "Rectangle 97",
+         "type": "ROUNDED_RECTANGLE",
+         "x": 88,
+         "y": 1008,
+         "w": 48,
+         "h": 50
+        },
+        {
+         "name": "Group 161",
+         "type": "FRAME",
+         "x": 88,
+         "y": 1008,
+         "w": 48,
+         "h": 50,
+         "children": [
+          {
+           "name": "vuesax/outline/calendar",
+           "type": "INSTANCE",
+           "x": 100,
+           "y": 1008,
+           "w": 24,
+           "h": 24,
+           "component": "vuesax/outline/calendar"
+          },
+          {
+           "name": "Calendar",
+           "type": "TEXT",
+           "x": 88,
+           "y": 1040,
+           "w": 48,
+           "h": 18,
+           "fill": "#ffffffde",
+           "text": "Calendar",
+           "font": {
+            "family": "Lato",
+            "weight": "Regular",
+            "size": 12,
+            "lineHeight": "auto",
+            "letterSpacing": "0"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Rectangle 90",
+     "type": "ROUNDED_RECTANGLE",
+     "x": 121,
+     "y": 1083,
+     "w": 134,
+     "h": 5,
+     "fill": "#ffffff",
+     "radius": 36
+    }
+   ]
+  }
+ ]
+}

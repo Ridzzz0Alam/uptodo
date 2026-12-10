@@ -1,0 +1,75 @@
+/* UpTodo design tokens — extracted from the Figma file.
+   Dark theme only (the design has no light mode). Units are px at 1x (iPhone 375×812). */
+:root {
+  /* Brand */
+  --color-primary: #8687e7;          /* "Primary Color" – buttons, active states, FAB, selected day */
+  --color-primary-50: #8687e780;     /* "Primary Color/50" – disabled primary button */
+  --color-error: #ff4949;            /* "Error" – delete, log out, error text */
+
+  /* Surfaces */
+  --color-bg: #121212;               /* "BG Color" – screen background */
+  --color-surface: #363636;          /* "Secondary Color" – cards, sheets, bottom nav, modals */
+  --color-surface-2: #272727;        /* "Tertiary Color" – tiles inside modals, flag buttons */
+  --color-input: #1d1d1d;            /* text field / search background */
+  --color-chip: #ffffff36;           /* "Today ▾" filter chip background (white @ 21%) */
+  --color-scrim: #000000bd;          /* dimmed overlay behind modals/sheets */
+
+  /* Text */
+  --color-text: #ffffffde;           /* primary text (white @ 87%) */
+  --color-text-strong: #ffffff;      /* titles on primary, chips */
+  --color-text-muted: #afafaf;       /* "gray" – secondary text, placeholders, timestamps */
+  --color-text-faint: #535353;       /* placeholder inside inputs, disabled */
+
+  /* Lines */
+  --color-border: #979797;           /* "Border" – inputs, dividers */
+  --color-divider: #979797;
+
+  /* Category colors (tile background) */
+  --cat-grocery: #ccff80;
+  --cat-work: #ff9680;
+  --cat-sport: #80ffff;
+  --cat-design: #80ffd9;
+  --cat-university: #809cff;
+  --cat-social: #ff80eb;
+  --cat-music: #fc80ff;
+  --cat-health: #80ffa3;
+  --cat-movie: #80d1ff;
+  --cat-home: #ffcc80;
+  --cat-create-new: #80ffd1;
+  /* Picker swatches on "Create new category" */
+  --swatch-1: #c9cc41; --swatch-2: #66cc41; --swatch-3: #41cca7; --swatch-4: #4181cc;
+  --swatch-5: #41a2cc; --swatch-6: #cc8441; --swatch-7: #9741cc; --swatch-8: #cc4173;
+
+  /* Typography – Lato everywhere (Google Fonts), weights 400/500/600/700 */
+  --font-family: "Lato", system-ui, sans-serif;
+  --text-display: 700 32px/1 var(--font-family);        /* onboarding titles, "Login", "Register" */
+  --text-title: 700 20px/1.2 var(--font-family);        /* "Add Task", sheet titles */
+  --text-header: 400 20px/20px var(--font-family);      /* top bar title ("Index", "Calendar") */
+  --text-subtitle: 700 16px/1.25 var(--font-family);    /* modal titles ("Task Priority") */
+  --text-body-lg: 400 18px/1.2 var(--font-family);      /* task title input */
+  --text-body: 400 16px/21px var(--font-family);        /* task titles, list rows, buttons */
+  --text-body-sm: 400 14px/21px var(--font-family);     /* timestamps, secondary */
+  --text-label: 500 14px/1.2 var(--font-family);        /* category tile labels */
+  --text-caption: 400 12px/21px var(--font-family);     /* chips, nav labels, helper text */
+  --text-micro: 700 10px/1.2 var(--font-family);        /* weekday labels */
+  --text-timer: 500 40px/1 var(--font-family);          /* focus timer "00:00" */
+  --letter-spacing-tight: -0.3px;                       /* used with the 21px line-height styles */
+
+  /* Radius */
+  --radius-sm: 4px;      /* buttons, inputs, cards, tiles – the default */
+  --radius-md: 6px;      /* chips */
+  --radius-pill: 999px;  /* FAB, avatar, swatches */
+
+  /* Spacing */
+  --space-screen-x: 24px;  /* horizontal screen padding (content width 327) */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px;
+  --gap-list: 16px;        /* between task cards (72px cards, 88px pitch) */
+
+  /* Sizes */
+  --button-height: 48px;
+  --input-height: 48px;
+  --task-card-height: 72px;
+  --bottom-nav-height: 124px;  /* incl. home indicator; FAB 64px centred, overlapping the top edge */
+  --fab-size: 64px;
+  --icon-size: 24px;
+}

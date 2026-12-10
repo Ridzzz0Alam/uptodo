@@ -1,0 +1,712 @@
+{
+ "name": "add project in task list",
+ "type": "FRAME",
+ "x": 0,
+ "y": 0,
+ "w": 375,
+ "h": 812,
+ "fill": "#ffffff",
+ "children": [
+  {
+   "name": "Group 1",
+   "type": "FRAME",
+   "x": -29,
+   "y": -14,
+   "w": 451,
+   "h": 839,
+   "opacity": 0.8,
+   "children": [
+    {
+     "name": "Ellipse 1",
+     "type": "ELLIPSE",
+     "x": 333,
+     "y": 232,
+     "w": 60,
+     "h": 60,
+     "fill": "linear-gradient(#7c46f0 0%, #7c46f0 100%)",
+     "radius": "50%",
+     "effects": [
+      "foreground_blur 150px"
+     ]
+    },
+    {
+     "name": "Ellipse 3",
+     "type": "ELLIPSE",
+     "x": -29,
+     "y": 540,
+     "w": 96,
+     "h": 96,
+     "fill": "linear-gradient(#46bdf0 0%, #46b3f0 100%)",
+     "radius": "50%",
+     "effects": [
+      "foreground_blur 150px"
+     ]
+    },
+    {
+     "name": "Ellipse 12",
+     "type": "ELLIPSE",
+     "x": 72,
+     "y": 210,
+     "w": 74,
+     "h": 74,
+     "fill": "linear-gradient(#5f27ff 0%, #cab8ff 100%)",
+     "radius": "50%",
+     "effects": [
+      "foreground_blur 150px"
+     ]
+    },
+    {
+     "name": "Ellipse 11",
+     "type": "ELLIPSE",
+     "x": 240,
+     "y": 767,
+     "w": 58,
+     "h": 58,
+     "fill": "linear-gradient(#f0b646 0%, #f0cb46 100%)",
+     "radius": "50%",
+     "effects": [
+      "foreground_blur 130px"
+     ]
+    },
+    {
+     "name": "Ellipse 2",
+     "type": "ELLIPSE",
+     "x": -16,
+     "y": -14,
+     "w": 70,
+     "h": 70,
+     "fill": "linear-gradient(#46f080 0%, #46f08a 100%)",
+     "radius": "50%",
+     "effects": [
+      "foreground_blur 150px"
+     ]
+    },
+    {
+     "name": "Ellipse 4",
+     "type": "ELLIPSE",
+     "x": 304,
+     "y": 331,
+     "w": 118,
+     "h": 118,
+     "fill": "linear-gradient(#edf046 0%, #f0e946 100%)",
+     "radius": "50%",
+     "effects": [
+      "foreground_blur 150px"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Iconly/Bold/Arrow - Left",
+   "type": "INSTANCE",
+   "x": 22,
+   "y": 28,
+   "w": 24,
+   "h": 24,
+   "component": "Iconly/Bold/Arrow - Left",
+   "children": [
+    {
+     "name": "Iconly/Bold/Arrow - Left",
+     "type": "INSTANCE",
+     "x": 22,
+     "y": 28,
+     "w": 24,
+     "h": 24,
+     "component": "Iconly/Bold/Arrow - Left",
+     "children": [
+      {
+       "name": "Arrow - Left",
+       "type": "FRAME",
+       "x": 25,
+       "y": 34,
+       "w": 18,
+       "h": 12,
+       "children": [
+        {
+         "name": "Arrow - Left",
+         "type": "BOOLEAN_OPERATION",
+         "x": 25,
+         "y": 34,
+         "w": 18,
+         "h": 12,
+         "fill": "#24252c",
+         "fillToken": "Color/Black"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Add Project",
+   "type": "TEXT",
+   "x": 132,
+   "y": 28,
+   "w": 111,
+   "h": 24,
+   "fill": "#24252c",
+   "fillToken": "Color/Black",
+   "text": "Add Project",
+   "font": {
+    "family": "Lexend Deca",
+    "weight": "SemiBold",
+    "size": 19,
+    "lineHeight": "100%",
+    "letterSpacing": "0"
+   }
+  },
+  {
+   "name": "vuesax/bold/notification",
+   "type": "INSTANCE",
+   "x": 329,
+   "y": 28,
+   "w": 24,
+   "h": 24,
+   "component": "vuesax/bold/notification"
+  },
+  {
+   "name": "Rectangle 1073",
+   "type": "ROUNDED_RECTANGLE",
+   "x": 22,
+   "y": 167,
+   "w": 331,
+   "h": 63,
+   "fill": "#ffffff",
+   "radius": 15,
+   "effects": [
+    "shadow 0px 4px 32px 0px #0000000a"
+   ]
+  },
+  {
+   "name": "Rectangle 1075",
+   "type": "ROUNDED_RECTANGLE",
+   "x": 22,
+   "y": 420,
+   "w": 331,
+   "h": 63,
+   "fill": "#ffffff",
+   "radius": 15,
+   "effects": [
+    "shadow 0px 4px 32px 0px #0000000a"
+   ]
+  },
+  {
+   "name": "Rectangle 1076",
+   "type": "ROUNDED_RECTANGLE",
+   "x": 22,
+   "y": 507,
+   "w": 331,
+   "h": 63,
+   "fill": "#ffffff",
+   "radius": 15,
+   "effects": [
+    "shadow 0px 4px 32px 0px #0000000a"
+   ]
+  },
+  {
+   "name": "Rectangle 1077",
+   "type": "ROUNDED_RECTANGLE",
+   "x": 22,
+   "y": 594,
+   "w": 331,
+   "h": 63,
+   "fill": "#ffffff",
+   "radius": 15,
+   "effects": [
+    "shadow 0px 4px 32px 0px #0000000a"
+   ]
+  },
+  {
+   "name": "Rectangle 1074",
+   "type": "ROUNDED_RECTANGLE",
+   "x": 22,
+   "y": 254,
+   "w": 331,
+   "h": 142,
+   "fill": "#ffffff",
+   "radius": 15,
+   "effects": [
+    "shadow 0px 4px 32px 0px #0000000a"
+   ]
+  },
+  {
+   "name": "Project Name",
+   "type": "TEXT",
+   "x": 38,
+   "y": 183,
+   "w": 60,
+   "h": 11,
+   "fill": "#6e6a7c",
+   "fillToken": "Color/Secondery",
+   "text": "Project Name",
+   "font": {
+    "family": "Lexend Deca",
+    "weight": "Regular",
+    "size": 9,
+    "lineHeight": "100%",
+    "letterSpacing": "0"
+   }
+  },
+  {
+   "name": "Star Date",
+   "type": "TEXT",
+   "x": 74,
+   "y": 436,
+   "w": 42,
+   "h": 11,
+   "fill": "#6e6a7c",
+   "fillToken": "Color/Secondery",
+   "text": "Star Date",
+   "font": {
+    "family": "Lexend Deca",
+    "weight": "Regular",
+    "size": 9,
+    "lineHeight": "100%",
+    "letterSpacing": "0"
+   }
+  },
+  {
+   "name": "End Date",
+   "type": "TEXT",
+   "x": 74,
+   "y": 523,
+   "w": 41,
+   "h": 11,
+   "fill": "#6e6a7c",
+   "fillToken": "Color/Secondery",
+   "text": "End Date",
+   "font": {
+    "family": "Lexend Deca",
+    "weight": "Regular",
+    "size": 9,
+    "lineHeight": "100%",
+    "letterSpacing": "0"
+   }
+  },
+  {
+   "name": "Description",
+   "type": "TEXT",
+   "x": 38,
+   "y": 270,
+   "w": 50,
+   "h": 11,
+   "fill": "#6e6a7c",
+   "fillToken": "Color/Secondery",
+   "text": "Description",
+   "font": {
+    "family": "Lexend Deca",
+    "weight": "Regular",
+    "size": 9,
+    "lineHeight": "100%",
+    "letterSpacing": "0"
+   }
+  },
+  {
+   "name": "Iconly/Bold/Arrow - Down 3",
+   "type": "INSTANCE",
+   "x": 313,
+   "y": 439,
+   "w": 24,
+   "h": 24,
+   "component": "Iconly/Bold/Arrow - Down 2",
+   "children": [
+    {
+     "name": "Iconly/Bold/Arrow - Down 2",
+     "type": "INSTANCE",
+     "x": 313,
+     "y": 439,
+     "w": 24,
+     "h": 24,
+     "component": "Iconly/Bold/Arrow - Down 2",
+     "children": [
+      {
+       "name": "Arrow - Down 2",
+       "type": "FRAME",
+       "x": 319,
+       "y": 446,
+       "w": 12,
+       "h": 10,
+       "children": [
+        {
+         "name": "Arrow - Down 2",
+         "type": "VECTOR",
+         "x": 319,
+         "y": 446,
+         "w": 12,
+         "h": 10,
+         "fill": "#24252c",
+         "fillToken": "Color/Black"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Iconly/Bold/Arrow - Down 4",
+   "type": "INSTANCE",
+   "x": 313,
+   "y": 526,
+   "w": 24,
+   "h": 24,
+   "component": "Iconly/Bold/Arrow - Down 2",
+   "children": [
+    {
+     "name": "Iconly/Bold/Arrow - Down 2",
+     "type": "INSTANCE",
+     "x": 313,
+     "y": 526,
+     "w": 24,
+     "h": 24,
+     "component": "Iconly/Bold/Arrow - Down 2",
+     "children": [
+      {
+       "name": "Arrow - Down 2",
+       "type": "FRAME",
+       "x": 319,
+       "y": 533,
+       "w": 12,
+       "h": 10,
+       "children": [
+        {
+         "name": "Arrow - Down 2",
+         "type": "VECTOR",
+         "x": 319,
+         "y": 533,
+         "w": 12,
+         "h": 10,
+         "fill": "#24252c",
+         "fillToken": "Color/Black"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Ellipse 17",
+   "type": "ELLIPSE",
+   "x": 34,
+   "y": 777,
+   "w": 310,
+   "h": 7,
+   "fill": "#5f33e1",
+   "fillToken": "Color/Primary",
+   "radius": "50%",
+   "effects": [
+    "foreground_blur 30px"
+   ]
+  },
+  {
+   "name": "Rectangle 1",
+   "type": "VECTOR",
+   "x": 22,
+   "y": 730,
+   "w": 331,
+   "h": 52,
+   "fill": "#5f33e1",
+   "fillToken": "Color/Primary"
+  },
+  {
+   "name": "Add Project",
+   "type": "TEXT",
+   "x": 132,
+   "y": 744,
+   "w": 111,
+   "h": 24,
+   "fill": "#ffffff",
+   "text": "Add Project",
+   "font": {
+    "family": "Lexend Deca",
+    "weight": "SemiBold",
+    "size": 19,
+    "lineHeight": "100%",
+    "letterSpacing": "0"
+   },
+   "align": "center"
+  },
+  {
+   "name": "Grocery Shopping App",
+   "type": "TEXT",
+   "x": 38,
+   "y": 196,
+   "w": 155,
+   "h": 18,
+   "fill": "#24252c",
+   "fillToken": "Color/Black",
+   "text": "Grocery Shopping App",
+   "font": {
+    "family": "Lexend Deca",
+    "weight": "Regular",
+    "size": 14,
+    "lineHeight": "100%",
+    "letterSpacing": "0"
+   }
+  },
+  {
+   "name": "01 May, 2022",
+   "type": "TEXT",
+   "x": 74,
+   "y": 449,
+   "w": 88,
+   "h": 18,
+   "fill": "#24252c",
+   "fillToken": "Color/Black",
+   "text": "01 May, 2022",
+   "font": {
+    "family": "Lexend Deca",
+    "weight": "Regular",
+    "size": 14,
+    "lineHeight": "100%",
+    "letterSpacing": "0"
+   }
+  },
+  {
+   "name": "30 June, 2022",
+   "type": "TEXT",
+   "x": 74,
+   "y": 536,
+   "w": 93,
+   "h": 18,
+   "fill": "#24252c",
+   "fillToken": "Color/Black",
+   "text": "30 June, 2022",
+   "font": {
+    "family": "Lexend Deca",
+    "weight": "Regular",
+    "size": 14,
+    "lineHeight": "100%",
+    "letterSpacing": "0"
+   }
+  },
+  {
+   "name": "This application is designed for super shops. By using this application they can enlist all their products in one place and can deliver. Customers will get a one-stop solution for their daily shopping.",
+   "type": "TEXT",
+   "x": 38,
+   "y": 293,
+   "w": 296,
+   "h": 56,
+   "fill": "#24252c",
+   "fillToken": "Color/Black",
+   "text": "This application is designed for super shops. By using \nthis application they can enlist all their products in one \nplace and can deliver. Customers will get a one-stop \nsolution for their daily shopping.",
+   "font": {
+    "family": "Lexend Deca",
+    "weight": "Regular",
+    "size": 11,
+    "lineHeight": "100%",
+    "letterSpacing": "0"
+   }
+  },
+  {
+   "name": "vuesax/bulk/calendar",
+   "type": "INSTANCE",
+   "x": 38,
+   "y": 439,
+   "w": 24,
+   "h": 24,
+   "component": "vuesax/bulk/calendar"
+  },
+  {
+   "name": "vuesax/bulk/calendar",
+   "type": "INSTANCE",
+   "x": 38,
+   "y": 526,
+   "w": 24,
+   "h": 24,
+   "component": "vuesax/bulk/calendar"
+  },
+  {
+   "name": "Rectangle 1071",
+   "type": "ROUNDED_RECTANGLE",
+   "x": 22,
+   "y": 80,
+   "w": 331,
+   "h": 63,
+   "fill": "#ffffff",
+   "radius": 15,
+   "effects": [
+    "shadow 0px 4px 32px 0px #0000000a"
+   ]
+  },
+  {
+   "name": "Group 7",
+   "type": "FRAME",
+   "x": 38,
+   "y": 99,
+   "w": 24,
+   "h": 24,
+   "children": [
+    {
+     "name": "Rectangle 1053",
+     "type": "ROUNDED_RECTANGLE",
+     "x": 38,
+     "y": 99,
+     "w": 24,
+     "h": 24,
+     "fill": "#ffe4f2",
+     "radius": 7
+    },
+    {
+     "name": "vuesax/bold/briefcase",
+     "type": "INSTANCE",
+     "x": 43,
+     "y": 104,
+     "w": 14,
+     "h": 14,
+     "component": "vuesax/bold/briefcase"
+    }
+   ]
+  },
+  {
+   "name": "Group 6",
+   "type": "FRAME",
+   "x": 70,
+   "y": 96,
+   "w": 49,
+   "h": 31,
+   "children": [
+    {
+     "name": "Task Group",
+     "type": "TEXT",
+     "x": 70,
+     "y": 96,
+     "w": 49,
+     "h": 11,
+     "fill": "#6e6a7c",
+     "fillToken": "Color/Secondery",
+     "text": "Task Group",
+     "font": {
+      "family": "Lexend Deca",
+      "weight": "Regular",
+      "size": 9,
+      "lineHeight": "100%",
+      "letterSpacing": "0"
+     }
+    },
+    {
+     "name": "Work",
+     "type": "TEXT",
+     "x": 70,
+     "y": 109,
+     "w": 38,
+     "h": 18,
+     "fill": "#24252c",
+     "fillToken": "Color/Black",
+     "text": "Work",
+     "font": {
+      "family": "Lexend Deca",
+      "weight": "SemiBold",
+      "size": 14,
+      "lineHeight": "100%",
+      "letterSpacing": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Iconly/Bold/Arrow - Down 3",
+   "type": "INSTANCE",
+   "x": 313,
+   "y": 99,
+   "w": 24,
+   "h": 24,
+   "component": "Iconly/Bold/Arrow - Down 2",
+   "children": [
+    {
+     "name": "Iconly/Bold/Arrow - Down 2",
+     "type": "INSTANCE",
+     "x": 313,
+     "y": 99,
+     "w": 24,
+     "h": 24,
+     "component": "Iconly/Bold/Arrow - Down 2",
+     "children": [
+      {
+       "name": "Arrow - Down 2",
+       "type": "FRAME",
+       "x": 319,
+       "y": 106,
+       "w": 12,
+       "h": 10,
+       "children": [
+        {
+         "name": "Arrow - Down 2",
+         "type": "VECTOR",
+         "x": 319,
+         "y": 106,
+         "w": 12,
+         "h": 10,
+         "fill": "#24252c",
+         "fillToken": "Color/Black"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Ellipse 29",
+   "type": "ELLIPSE",
+   "x": 38,
+   "y": 604,
+   "w": 44,
+   "h": 44,
+   "fill": [
+    "#d9d9d9",
+    "image",
+    "image"
+   ],
+   "image": "assets/images/grocery-shop-logo-1.png",
+   "radius": "50%"
+  },
+  {
+   "name": "Rectangle 1062",
+   "type": "ROUNDED_RECTANGLE",
+   "x": 233,
+   "y": 610,
+   "w": 104,
+   "h": 31,
+   "fill": "#ede8ff",
+   "radius": 7
+  },
+  {
+   "name": "Change Logo",
+   "type": "TEXT",
+   "x": 249,
+   "y": 618,
+   "w": 72,
+   "h": 14,
+   "fill": "#5f33e1",
+   "fillToken": "Color/Primary",
+   "text": "Change Logo",
+   "font": {
+    "family": "Lexend Deca",
+    "weight": "Regular",
+    "size": 11,
+    "lineHeight": "100%",
+    "letterSpacing": "0"
+   }
+  },
+  {
+   "name": "Grocery shop",
+   "type": "TEXT",
+   "x": 90,
+   "y": 609,
+   "w": 57,
+   "h": 34,
+   "fill": "#047c78",
+   "text": "Grocery\nshop",
+   "font": {
+    "family": "Poppins",
+    "weight": "SemiBold Italic",
+    "size": 14,
+    "lineHeight": "17px",
+    "letterSpacing": "0"
+   }
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "name": "Intro",
+ "type": "FRAME",
+ "x": 0,
+ "y": 0,
+ "w": 375,
+ "h": 812,
+ "fill": "#121212",
+ "fillToken": "BG Color",
+ "children": [
+  {
+   "name": "Group 173",
+   "type": "FRAME",
+   "x": 117,
+   "y": 316,
+   "w": 140,
+   "h": 180,
+   "children": [
+    {
+     "name": "Group 156",
+     "type": "FRAME",
+     "x": 117,
+     "y": 316,
+     "w": 140,
+     "h": 180,
+     "children": [
+      {
+       "name": "Group 151",
+       "type": "FRAME",
+       "x": 131,
+       "y": 316,
+       "w": 113,
+       "h": 113,
+       "children": [
+        {
+         "name": "Rectangle 89",
+         "type": "ROUNDED_RECTANGLE",
+         "x": 131,
+         "y": 316,
+         "w": 113,
+         "h": 113
+        },
+        {
+         "name": "Vector",
+         "type": "VECTOR",
+         "x": 139.8,
+         "y": 331.9,
+         "w": 95,
+         "h": 80.5,
+         "fill": "#8685e7"
+        }
+       ]
+      },
+      {
+       "name": "UpTodo",
+       "type": "TEXT",
+       "x": 117,
+       "y": 448,
+       "w": 140,
+       "h": 48,
+       "fill": "#ffffff",
+       "text": "UpTodo",
+       "font": {
+        "family": "Lato",
+        "weight": "Bold",
+        "size": 40,
+        "lineHeight": "100%",
+        "letterSpacing": "0"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "StatusBar / iPhone X (or newer)",
+   "type": "INSTANCE",
+   "x": 0,
+   "y": 0,
+   "w": 375,
+   "h": 44,
+   "component": "StatusBar / iPhone X (or newer) [Dark Mode=False, Type=Default]"
+  },
+  {
+   "name": "Rectangle 90",
+   "type": "ROUNDED_RECTANGLE",
+   "x": 121,
+   "y": 799,
+   "w": 134,
+   "h": 5,
+   "fill": "#ffffff",
+   "radius": 36
+  }
+ ]
+}

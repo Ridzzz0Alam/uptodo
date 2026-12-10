@@ -1,0 +1,1161 @@
+{
+  "colorStyles": {
+    "Default/SystemOrange/Light": "#ff9500",
+    "Default/SystemOrange/Dark": "#ff9f0a",
+    "Label Color/Light/Primary": "#000000",
+    "gray": "#afafaf",
+    "Primary Color/50": "#8687e780",
+    "Primary Color": "#8687e7",
+    "Border": "#979797",
+    "Secondary Color": "#363636",
+    "Error": "#ff4949",
+    "Label Color/Dark/Primary": "#ffffff",
+    "Default/SystemGray/02/Dark": "#636366",
+    "Dark Primary": "#646464",
+    "Dark Ink": "#ffffff",
+    "Dark Action": "#d3d3d3",
+    "Dark Secondary": "#3f3f3f",
+    "Tertiary Color": "#272727",
+    "Default/SystemGreen/Light": "#34c759",
+    "Default/SystemBlue/Light": "#007aff",
+    "Default/SystemGreen/Dark": "#32d74b",
+    "Default/SystemBlue/Dark": "#0a84ff",
+    "Default/SystemGray/02/Light": "#aeaeb2",
+    "Light Primary": "#ffffff",
+    "Light Ink": "#000000",
+    "Light Secondary": "#aeb3be",
+    "Light Action": "#0f77f0",
+    "BG Color": "#121212"
+  },
+  "colorsByUsage": [
+    {
+      "color": "#ffffffde",
+      "uses": 642,
+      "style": null
+    },
+    {
+      "color": "#ffffff",
+      "uses": 453,
+      "style": "Label Color/Dark/Primary"
+    },
+    {
+      "color": "#272727",
+      "uses": 237,
+      "style": "Tertiary Color"
+    },
+    {
+      "color": "#8687e7",
+      "uses": 143,
+      "style": "Primary Color"
+    },
+    {
+      "color": "#363636",
+      "uses": 126,
+      "style": "Secondary Color"
+    },
+    {
+      "color": "#afafaf",
+      "uses": 95,
+      "style": "gray"
+    },
+    {
+      "color": "#979797",
+      "uses": 87,
+      "style": "Border"
+    },
+    {
+      "color": "#535353",
+      "uses": 86,
+      "style": null
+    },
+    {
+      "color": "#425ac2",
+      "uses": 78,
+      "style": null
+    },
+    {
+      "color": "#ff4949",
+      "uses": 69,
+      "style": "Error"
+    },
+    {
+      "color": "#121212",
+      "uses": 50,
+      "style": "BG Color"
+    },
+    {
+      "color": "#ffc1c1",
+      "uses": 47,
+      "style": null
+    },
+    {
+      "color": "#e8e8e8",
+      "uses": 42,
+      "style": null
+    },
+    {
+      "color": "#ffffff36",
+      "uses": 40,
+      "style": null
+    },
+    {
+      "color": "#1d1d1d",
+      "uses": 39,
+      "style": null
+    },
+    {
+      "color": "#03053f",
+      "uses": 29,
+      "style": null
+    },
+    {
+      "color": "#0e24a5",
+      "uses": 24,
+      "style": null
+    },
+    {
+      "color": "#fe958e",
+      "uses": 23,
+      "style": null
+    },
+    {
+      "color": "#000000bd",
+      "uses": 23,
+      "style": null
+    },
+    {
+      "color": "#d7d7d7",
+      "uses": 21,
+      "style": null
+    },
+    {
+      "color": "#8875ff",
+      "uses": 18,
+      "style": null
+    },
+    {
+      "color": "#4c4c4c",
+      "uses": 18,
+      "style": null
+    },
+    {
+      "color": "#e0e0e0",
+      "uses": 15,
+      "style": null
+    },
+    {
+      "color": "#ffffff1a",
+      "uses": 15,
+      "style": null
+    },
+    {
+      "color": "#00a372",
+      "uses": 15,
+      "style": null
+    },
+    {
+      "color": "#f0f0f0",
+      "uses": 13,
+      "style": null
+    },
+    {
+      "color": "#54adff",
+      "uses": 13,
+      "style": null
+    },
+    {
+      "color": "#fffffffa",
+      "uses": 12,
+      "style": null
+    },
+    {
+      "color": "#f5f5f5",
+      "uses": 12,
+      "style": null
+    },
+    {
+      "color": "#a5a5a5",
+      "uses": 12,
+      "style": null
+    },
+    {
+      "color": "#ffb3b6",
+      "uses": 11,
+      "style": null
+    },
+    {
+      "color": "#ebebeb",
+      "uses": 11,
+      "style": null
+    },
+    {
+      "color": "#e98896",
+      "uses": 9,
+      "style": null
+    },
+    {
+      "color": "#4285f4",
+      "uses": 9,
+      "style": null
+    },
+    {
+      "color": "#34a853",
+      "uses": 9,
+      "style": null
+    },
+    {
+      "color": "#fbbc05",
+      "uses": 9,
+      "style": null
+    },
+    {
+      "color": "#000000",
+      "uses": 9,
+      "style": "Label Color/Light/Primary"
+    },
+    {
+      "color": "#ffc3bd",
+      "uses": 9,
+      "style": null
+    },
+    {
+      "color": "#a30089",
+      "uses": 9,
+      "style": null
+    },
+    {
+      "color": "#fee2e3",
+      "uses": 7,
+      "style": null
+    },
+    {
+      "color": "#cccccc",
+      "uses": 7,
+      "style": null
+    },
+    {
+      "color": "#eb4335",
+      "uses": 7,
+      "style": null
+    },
+    {
+      "color": "#283544",
+      "uses": 7,
+      "style": null
+    },
+    {
+      "color": "#263238",
+      "uses": 7,
+      "style": null
+    },
+    {
+      "color": "#ffffff70",
+      "uses": 6,
+      "style": null
+    },
+    {
+      "color": "#8ea8dd",
+      "uses": 6,
+      "style": null
+    },
+    {
+      "color": "#a4b8ea",
+      "uses": 6,
+      "style": null
+    },
+    {
+      "color": "#0055a3",
+      "uses": 6,
+      "style": null
+    },
+    {
+      "color": "#1a2033",
+      "uses": 6,
+      "style": null
+    },
+    {
+      "color": "#33331a",
+      "uses": 6,
+      "style": null
+    },
+    {
+      "color": "#fcff54",
+      "uses": 6,
+      "style": null
+    },
+    {
+      "color": "#331f1a",
+      "uses": 6,
+      "style": null
+    },
+    {
+      "color": "#ff7354",
+      "uses": 6,
+      "style": null
+    },
+    {
+      "color": "#c5221f",
+      "uses": 6,
+      "style": null
+    },
+    {
+      "color": "#231f20",
+      "uses": 5,
+      "style": null
+    },
+    {
+      "color": "#8687e780",
+      "uses": 5,
+      "style": "Primary Color/50"
+    },
+    {
+      "color": "#ffffff80",
+      "uses": 5,
+      "style": null
+    },
+    {
+      "color": "#809cff",
+      "uses": 5,
+      "style": null
+    },
+    {
+      "color": "#ff8080",
+      "uses": 4,
+      "style": null
+    },
+    {
+      "color": "#a30000",
+      "uses": 4,
+      "style": null
+    },
+    {
+      "color": "#c9cc41",
+      "uses": 4,
+      "style": null
+    },
+    {
+      "color": "#66cc41",
+      "uses": 4,
+      "style": null
+    },
+    {
+      "color": "#41cca7",
+      "uses": 4,
+      "style": null
+    },
+    {
+      "color": "#4181cc",
+      "uses": 4,
+      "style": null
+    },
+    {
+      "color": "#41a2cc",
+      "uses": 4,
+      "style": null
+    },
+    {
+      "color": "#cc8441",
+      "uses": 4,
+      "style": null
+    },
+    {
+      "color": "#9741cc",
+      "uses": 4,
+      "style": null
+    },
+    {
+      "color": "#cc4173",
+      "uses": 4,
+      "style": null
+    },
+    {
+      "color": "#7f4d4e",
+      "uses": 3,
+      "style": null
+    },
+    {
+      "color": "#ffcc80",
+      "uses": 3,
+      "style": null
+    },
+    {
+      "color": "#a36200",
+      "uses": 3,
+      "style": null
+    },
+    {
+      "color": "#ccff80",
+      "uses": 3,
+      "style": null
+    },
+    {
+      "color": "#21a300",
+      "uses": 3,
+      "style": null
+    },
+    {
+      "color": "#fc80ff",
+      "uses": 3,
+      "style": null
+    },
+    {
+      "color": "#a000a3",
+      "uses": 3,
+      "style": null
+    },
+    {
+      "color": "#ff9680",
+      "uses": 3,
+      "style": null
+    },
+    {
+      "color": "#a31d00",
+      "uses": 3,
+      "style": null
+    },
+    {
+      "color": "#80ffa3",
+      "uses": 3,
+      "style": null
+    },
+    {
+      "color": "#00a3a3",
+      "uses": 3,
+      "style": null
+    },
+    {
+      "color": "#ff80eb",
+      "uses": 3,
+      "style": null
+    },
+    {
+      "color": "#80d1ff",
+      "uses": 3,
+      "style": null
+    },
+    {
+      "color": "#0069a3",
+      "uses": 3,
+      "style": null
+    },
+    {
+      "color": "#80ffff",
+      "uses": 3,
+      "style": null
+    },
+    {
+      "color": "#00a32f",
+      "uses": 3,
+      "style": null
+    },
+    {
+      "color": "#80ffd9",
+      "uses": 3,
+      "style": null
+    },
+    {
+      "color": "#80ffd1",
+      "uses": 3,
+      "style": null
+    },
+    {
+      "color": "#00a369",
+      "uses": 3,
+      "style": null
+    },
+    {
+      "color": "#ffffff99",
+      "uses": 3,
+      "style": null
+    },
+    {
+      "color": "#112256",
+      "uses": 2,
+      "style": null
+    },
+    {
+      "color": "#bbbbbb",
+      "uses": 2,
+      "style": null
+    },
+    {
+      "color": "#fc6262",
+      "uses": 2,
+      "style": null
+    },
+    {
+      "color": "#b55b52",
+      "uses": 2,
+      "style": null
+    },
+    {
+      "color": "#313132",
+      "uses": 2,
+      "style": null
+    },
+    {
+      "color": "#636366",
+      "uses": 2,
+      "style": "Default/SystemGray/02/Dark"
+    },
+    {
+      "color": "#47acdf",
+      "uses": 2,
+      "style": null
+    },
+    {
+      "color": "#ea4335",
+      "uses": 2,
+      "style": null
+    },
+    {
+      "color": "#555555",
+      "uses": 2,
+      "style": null
+    },
+    {
+      "color": "#8685e7",
+      "uses": 1,
+      "style": null
+    },
+    {
+      "color": "#ffa6ad",
+      "uses": 1,
+      "style": null
+    },
+    {
+      "color": "#4e687f",
+      "uses": 1,
+      "style": null
+    },
+    {
+      "color": "#ffcace",
+      "uses": 1,
+      "style": null
+    },
+    {
+      "color": "#c4c4c4",
+      "uses": 1,
+      "style": null
+    },
+    {
+      "color": "#ffffffab",
+      "uses": 1,
+      "style": null
+    },
+    {
+      "color": "#8e7cff",
+      "uses": 1,
+      "style": null
+    },
+    {
+      "color": "#bcbdff",
+      "uses": 1,
+      "style": null
+    },
+    {
+      "color": "#ed847e",
+      "uses": 1,
+      "style": null
+    },
+    {
+      "color": "#ffffff66",
+      "uses": 1,
+      "style": null
+    },
+    {
+      "color": "#000000d1",
+      "uses": 1,
+      "style": null
+    }
+  ],
+  "typography": [
+    {
+      "family": "Lato",
+      "weight": "Bold",
+      "size": 12,
+      "lineHeight": "auto",
+      "letterSpacing": "0",
+      "uses": 233,
+      "samples": [
+        "5",
+        "12",
+        "19",
+        "26"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0",
+      "uses": 181,
+      "samples": [
+        "You can easily manage all of your daily ",
+        "Back",
+        "Skip",
+        "Next"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "Bold",
+      "size": 14,
+      "lineHeight": "auto",
+      "letterSpacing": "0",
+      "uses": 128,
+      "samples": [
+        "9",
+        "8",
+        "7",
+        "12"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 16,
+      "lineHeight": "21px",
+      "letterSpacing": "-0.3px",
+      "uses": 112,
+      "samples": [
+        "1",
+        "5",
+        "9",
+        "2"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 12,
+      "lineHeight": "auto",
+      "letterSpacing": "0",
+      "uses": 89,
+      "samples": [
+        "Don’t have an account? Register",
+        "Already have an account? Login",
+        "Index",
+        "Focuse"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 12,
+      "lineHeight": "21px",
+      "letterSpacing": "-0.3px",
+      "uses": 86,
+      "samples": [
+        "Today",
+        "Completed",
+        "University",
+        "1"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 14,
+      "lineHeight": "auto",
+      "letterSpacing": "0",
+      "uses": 37,
+      "samples": [
+        "FEBRUARY",
+        "Instagram",
+        "Twitter",
+        "Facebook"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "Medium",
+      "size": 14,
+      "lineHeight": "auto",
+      "letterSpacing": "0",
+      "uses": 33,
+      "samples": [
+        "Grocery",
+        "Music",
+        "Work",
+        "University"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 20,
+      "lineHeight": "20px",
+      "letterSpacing": "-0.5px",
+      "uses": 26,
+      "samples": [
+        "Index",
+        "Home Page",
+        "Calendar",
+        "Focus Mode"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 14,
+      "lineHeight": "21px",
+      "letterSpacing": "-0.3px",
+      "uses": 26,
+      "samples": [
+        "Today At 16:45",
+        "Today At 18:20",
+        "Today At 08:15"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 12,
+      "lineHeight": "20px",
+      "letterSpacing": "-0.5px",
+      "uses": 26,
+      "samples": [
+        "1h",
+        "2h",
+        "3h",
+        "4h"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 18,
+      "lineHeight": "auto",
+      "letterSpacing": "0",
+      "uses": 25,
+      "samples": [
+        "Do math homework",
+        "Description",
+        "Do chapter 2 to 5 for next week",
+        "FAQ"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "Bold",
+      "size": 10,
+      "lineHeight": "auto",
+      "letterSpacing": "0",
+      "uses": 21,
+      "samples": [
+        "SAT",
+        "FRI",
+        "THU",
+        "WED"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "SemiBold",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0",
+      "uses": 15,
+      "samples": [
+        "07",
+        "09",
+        "19",
+        "21"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 10,
+      "lineHeight": "20px",
+      "letterSpacing": "-0.5px",
+      "uses": 14,
+      "samples": [
+        "2h 30m",
+        "3h 30m",
+        "4h 30m",
+        "5H"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 16,
+      "lineHeight": "20px",
+      "letterSpacing": "-0.5px",
+      "uses": 12,
+      "samples": [
+        "Category name :",
+        "Category icon :",
+        "Category color :"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "Bold",
+      "size": 32,
+      "lineHeight": "100%",
+      "letterSpacing": "0",
+      "uses": 11,
+      "samples": [
+        "Manage your tasks",
+        "Create daily routine",
+        "Orgonaize your tasks",
+        "Welcome to UpTodo"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 10,
+      "lineHeight": "auto",
+      "letterSpacing": "0",
+      "uses": 11,
+      "samples": [
+        "2022"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "Bold",
+      "size": 20,
+      "lineHeight": "auto",
+      "letterSpacing": "0",
+      "uses": 9,
+      "samples": [
+        "Add Task"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "SemiBold",
+      "size": 24,
+      "lineHeight": "auto",
+      "letterSpacing": "0",
+      "uses": 9,
+      "samples": [
+        "08",
+        "20",
+        "AM"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 20,
+      "lineHeight": "21px",
+      "letterSpacing": "-0.3px",
+      "uses": 8,
+      "samples": [
+        "Do Math Homework"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "Bold",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0",
+      "uses": 6,
+      "samples": [
+        "Choose Category",
+        "Change account name",
+        "Change account Password",
+        "Change account Image"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "Bold",
+      "size": 16,
+      "lineHeight": "20px",
+      "letterSpacing": "-0.5px",
+      "uses": 4,
+      "samples": [
+        "Task Priority",
+        "Edit Task Priority",
+        "Delete Task"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "Bold",
+      "size": 20,
+      "lineHeight": "20px",
+      "letterSpacing": "-0.5px",
+      "uses": 4,
+      "samples": [
+        "Create new category"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "Medium",
+      "size": 20,
+      "lineHeight": "auto",
+      "letterSpacing": "0",
+      "uses": 4,
+      "samples": [
+        "Martha Hays"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 20,
+      "lineHeight": "auto",
+      "letterSpacing": "0",
+      "uses": 3,
+      "samples": [
+        "What do you want to do today?",
+        "Applications"
+      ]
+    },
+    {
+      "family": "SF Pro Display",
+      "weight": "Regular",
+      "size": 17,
+      "lineHeight": "22px",
+      "letterSpacing": "-0.4px",
+      "uses": 3,
+      "samples": [
+        "“Ios”",
+        "iOS",
+        "Ions"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "Medium",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0",
+      "uses": 3,
+      "samples": [
+        "Choose Time"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "SemiBold",
+      "size": 20,
+      "lineHeight": "auto",
+      "letterSpacing": "0",
+      "uses": 3,
+      "samples": [
+        ":"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 20,
+      "lineHeight": "116.25%",
+      "letterSpacing": "0",
+      "uses": 2,
+      "samples": [
+        "Please hold your finger at the fingerpri",
+        "Your fingerprint is not matched.Please t"
+      ]
+    },
+    {
+      "family": "SF Pro Display",
+      "weight": "Medium",
+      "size": 15,
+      "lineHeight": "20px",
+      "letterSpacing": "-0.5px",
+      "uses": 2,
+      "samples": [
+        "Edit Task title"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "Medium",
+      "size": 40,
+      "lineHeight": "auto",
+      "letterSpacing": "0",
+      "uses": 2,
+      "samples": [
+        "00:00",
+        "30:18"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "Bold",
+      "size": 40,
+      "lineHeight": "100%",
+      "letterSpacing": "0",
+      "uses": 1,
+      "samples": [
+        "UpTodo"
+      ]
+    },
+    {
+      "family": "Lato",
+      "weight": "Medium",
+      "size": 18,
+      "lineHeight": "30.5px",
+      "letterSpacing": "-0.5px",
+      "uses": 1,
+      "samples": [
+        "Are You sure you want to delete this tas"
+      ]
+    }
+  ],
+  "radii": [
+    {
+      "value": 4,
+      "uses": 512
+    },
+    {
+      "value": 6,
+      "uses": 151
+    },
+    {
+      "value": 36,
+      "uses": 47
+    },
+    {
+      "value": 56,
+      "uses": 9
+    },
+    {
+      "value": 1,
+      "uses": 2
+    }
+  ],
+  "spacing": {
+    "gaps": [
+      {
+        "value": 10,
+        "uses": 277
+      },
+      {
+        "value": 5,
+        "uses": 48
+      },
+      {
+        "value": 8,
+        "uses": 13
+      },
+      {
+        "value": 12,
+        "uses": 5
+      },
+      {
+        "value": 23,
+        "uses": 1
+      }
+    ],
+    "paddings": [
+      {
+        "value": 3,
+        "uses": 256
+      },
+      {
+        "value": 12,
+        "uses": 230
+      },
+      {
+        "value": 8,
+        "uses": 216
+      },
+      {
+        "value": 5,
+        "uses": 160
+      },
+      {
+        "value": 24,
+        "uses": 154
+      },
+      {
+        "value": 4,
+        "uses": 96
+      },
+      {
+        "value": 16,
+        "uses": 88
+      },
+      {
+        "value": 7,
+        "uses": 80
+      },
+      {
+        "value": 9,
+        "uses": 56
+      },
+      {
+        "value": 10,
+        "uses": 40
+      },
+      {
+        "value": 14,
+        "uses": 32
+      },
+      {
+        "value": 21,
+        "uses": 26
+      },
+      {
+        "value": 56,
+        "uses": 16
+      },
+      {
+        "value": 39,
+        "uses": 16
+      },
+      {
+        "value": 17,
+        "uses": 16
+      },
+      {
+        "value": 35,
+        "uses": 16
+      },
+      {
+        "value": 138,
+        "uses": 2
+      }
+    ]
+  },
+  "shadows": [
+    {
+      "value": "background_blur 108.7px",
+      "uses": 2
+    },
+    {
+      "value": "background_blur 70px",
+      "uses": 1
+    }
+  ],
+  "fonts": [
+    {
+      "font": "Lato Regular",
+      "uses": 658
+    },
+    {
+      "font": "Lato Bold",
+      "uses": 417
+    },
+    {
+      "font": "Lato Medium",
+      "uses": 43
+    },
+    {
+      "font": "Lato SemiBold",
+      "uses": 27
+    },
+    {
+      "font": "SF Pro Display Regular",
+      "uses": 3
+    },
+    {
+      "font": "SF Pro Display Medium",
+      "uses": 2
+    }
+  ]
+}

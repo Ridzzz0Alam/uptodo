@@ -1,0 +1,176 @@
+{
+ "name": "Finger Print Scanner Error",
+ "type": "FRAME",
+ "x": 0,
+ "y": 0,
+ "w": 375,
+ "h": 812,
+ "fill": "#121212",
+ "fillToken": "BG Color",
+ "children": [
+  {
+   "name": "Rectangle 94",
+   "type": "ROUNDED_RECTANGLE",
+   "x": 0,
+   "y": 462,
+   "w": 375,
+   "h": 350,
+   "fill": "#363636",
+   "radius": [
+    16,
+    16,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Cancel Button",
+   "type": "FRAME",
+   "x": 25,
+   "y": 731,
+   "w": 153,
+   "h": 48,
+   "radius": 4,
+   "autoLayout": {
+    "direction": "row",
+    "gap": 10,
+    "padding": [
+     12,
+     24,
+     12,
+     24
+    ],
+    "justify": "center",
+    "align": "center"
+   },
+   "children": [
+    {
+     "name": "Cancel",
+     "type": "TEXT",
+     "x": 77.5,
+     "y": 743,
+     "w": 48,
+     "h": 24,
+     "fill": "#8687e7",
+     "fillToken": "Primary Color",
+     "text": "Cancel",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Password Button",
+   "type": "FRAME",
+   "x": 198,
+   "y": 731,
+   "w": 153,
+   "h": 48,
+   "fill": "#8687e7",
+   "fillToken": "Primary Color",
+   "radius": 4,
+   "autoLayout": {
+    "direction": "row",
+    "gap": 10,
+    "padding": [
+     12,
+     24,
+     12,
+     24
+    ],
+    "justify": "center",
+    "align": "center"
+   },
+   "children": [
+    {
+     "name": "Use Password",
+     "type": "TEXT",
+     "x": 225.5,
+     "y": 743,
+     "w": 98,
+     "h": 24,
+     "fill": "#ffffff",
+     "text": "Use Password",
+     "font": {
+      "family": "Lato",
+      "weight": "Regular",
+      "size": 16,
+      "lineHeight": "auto",
+      "letterSpacing": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "fingerprint (1) 1",
+   "type": "FRAME",
+   "x": 149,
+   "y": 494,
+   "w": 78,
+   "h": 78,
+   "children": [
+    {
+     "name": "Vector",
+     "type": "VECTOR",
+     "x": 149,
+     "y": 494,
+     "w": 78,
+     "h": 78
+    },
+    {
+     "name": "Vector",
+     "type": "VECTOR",
+     "x": 158.7,
+     "y": 500.5,
+     "w": 58.5,
+     "h": 65,
+     "fill": "#ff4949",
+     "fillToken": "Error"
+    }
+   ]
+  },
+  {
+   "name": "Your fingerprint is not matched.Please try again later!!!",
+   "type": "TEXT",
+   "x": 30,
+   "y": 596,
+   "w": 315,
+   "h": 56,
+   "fill": "#ff4949",
+   "fillToken": "Error",
+   "text": "Your fingerprint is not matched.Please try again later!!!",
+   "font": {
+    "family": "Lato",
+    "weight": "Regular",
+    "size": 20,
+    "lineHeight": "116.25%",
+    "letterSpacing": "0"
+   },
+   "align": "center"
+  },
+  {
+   "name": "Rectangle 90",
+   "type": "ROUNDED_RECTANGLE",
+   "x": 121,
+   "y": 799,
+   "w": 134,
+   "h": 5,
+   "fill": "#ffffff",
+   "radius": 36
+  },
+  {
+   "name": "StatusBar / iPhone X (or newer)",
+   "type": "INSTANCE",
+   "x": 0,
+   "y": 0,
+   "w": 375,
+   "h": 44,
+   "component": "StatusBar / iPhone X (or newer) [Dark Mode=False, Type=Default]"
+  }
+ ]
+}

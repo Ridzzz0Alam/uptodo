@@ -1,0 +1,327 @@
+{
+ "name": "let's start",
+ "type": "FRAME",
+ "x": 0,
+ "y": 0,
+ "w": 375,
+ "h": 812,
+ "fill": "#ffffff",
+ "children": [
+  {
+   "name": "Ellipse 1",
+   "type": "ELLIPSE",
+   "x": 333,
+   "y": 232,
+   "w": 60,
+   "h": 60,
+   "fill": "linear-gradient(#2555ff 0%, #2555ff 100%)",
+   "radius": "50%",
+   "effects": [
+    "foreground_blur 100px"
+   ]
+  },
+  {
+   "name": "Ellipse 3",
+   "type": "ELLIPSE",
+   "x": 76,
+   "y": 424,
+   "w": 58,
+   "h": 58,
+   "fill": "linear-gradient(#46bdf0 0%, #46b3f0 100%)",
+   "radius": "50%",
+   "effects": [
+    "foreground_blur 100px"
+   ]
+  },
+  {
+   "name": "Ellipse 11",
+   "type": "ELLIPSE",
+   "x": 240,
+   "y": 767,
+   "w": 58,
+   "h": 58,
+   "fill": "linear-gradient(#f0b646 0%, #f0cb46 100%)",
+   "radius": "50%",
+   "effects": [
+    "foreground_blur 100px"
+   ]
+  },
+  {
+   "name": "Ellipse 2",
+   "type": "ELLIPSE",
+   "x": -15,
+   "y": 126,
+   "w": 70,
+   "h": 70,
+   "fill": "linear-gradient(#46f080 0%, #46f08a 100%)",
+   "radius": "50%",
+   "effects": [
+    "foreground_blur 100px"
+   ]
+  },
+  {
+   "name": "Ellipse 4",
+   "type": "ELLIPSE",
+   "x": 263,
+   "y": 0,
+   "w": 70,
+   "h": 70,
+   "fill": "linear-gradient(#edf046 0%, #f0e946 100%)",
+   "radius": "50%",
+   "effects": [
+    "foreground_blur 100px"
+   ]
+  },
+  {
+   "name": "Ellipse 17",
+   "type": "ELLIPSE",
+   "x": 34,
+   "y": 734,
+   "w": 310,
+   "h": 7,
+   "fill": "#5f33e1",
+   "fillToken": "Color/Primary",
+   "radius": "50%",
+   "effects": [
+    "foreground_blur 30px"
+   ]
+  },
+  {
+   "name": "Rectangle 1",
+   "type": "VECTOR",
+   "x": 22,
+   "y": 687,
+   "w": 331,
+   "h": 52,
+   "fill": "#5f33e1",
+   "fillToken": "Color/Primary"
+  },
+  {
+   "name": "Task Management & To-Do List",
+   "type": "TEXT",
+   "x": 64,
+   "y": 513,
+   "w": 247,
+   "h": 60,
+   "fill": "#24252c",
+   "fillToken": "Color/Black",
+   "text": "Task Management &\nTo-Do List",
+   "font": {
+    "family": "Lexend Deca",
+    "weight": "SemiBold",
+    "size": 24,
+    "lineHeight": "100%",
+    "letterSpacing": "0"
+   },
+   "align": "center"
+  },
+  {
+   "name": "Let’s Start",
+   "type": "TEXT",
+   "x": 138,
+   "y": 701,
+   "w": 98,
+   "h": 24,
+   "fill": "#ffffff",
+   "text": "Let’s Start",
+   "font": {
+    "family": "Lexend Deca",
+    "weight": "SemiBold",
+    "size": 19,
+    "lineHeight": "100%",
+    "letterSpacing": "0"
+   },
+   "align": "center"
+  },
+  {
+   "name": "This productive tool is designed to help you better manage your task project-wise conveniently!",
+   "type": "TEXT",
+   "x": 54,
+   "y": 593,
+   "w": 266,
+   "h": 54,
+   "fill": "#6e6a7c",
+   "fillToken": "Color/Secondery",
+   "text": "This productive tool is designed to help\nyou better manage your task \nproject-wise conveniently!",
+   "font": {
+    "family": "Lexend Deca",
+    "weight": "Regular",
+    "size": 14,
+    "lineHeight": "100%",
+    "letterSpacing": "0"
+   },
+   "align": "center"
+  },
+  {
+   "name": "female sitting on the floor with cup in hand and laptop on leg",
+   "type": "ROUNDED_RECTANGLE",
+   "x": 131,
+   "y": 147,
+   "w": 159,
+   "h": 184,
+   "fill": "image",
+   "image": "assets/images/girl-with-laptop-3d.png"
+  },
+  {
+   "name": "vase with tulips, glasses and pencil",
+   "type": "ROUNDED_RECTANGLE",
+   "x": 79,
+   "y": 279,
+   "w": 36,
+   "h": 52,
+   "fill": "image",
+   "image": "assets/images/vase-with-tulips-glasses-and-pencil.png"
+  },
+  {
+   "name": "Blue stopwatch with pink arrow",
+   "type": "ROUNDED_RECTANGLE",
+   "x": 104,
+   "y": 69,
+   "w": 40,
+   "h": 50,
+   "fill": "image",
+   "image": "assets/images/blue-stopwatch-with-pink-arrow.png"
+  },
+  {
+   "name": "multicolored smartphone notifications",
+   "type": "ROUNDED_RECTANGLE",
+   "x": 307,
+   "y": 225,
+   "w": 62,
+   "h": 42,
+   "fill": "image",
+   "image": "assets/images/multicolored-smartphone-notifications.png"
+  },
+  {
+   "name": "pie chart",
+   "type": "ROUNDED_RECTANGLE",
+   "x": 84,
+   "y": 180,
+   "w": 26,
+   "h": 26,
+   "fill": "image",
+   "image": "assets/images/pie-chart.png"
+  },
+  {
+   "name": "close up of pink coffee cup",
+   "type": "ROUNDED_RECTANGLE",
+   "x": 85,
+   "y": 310,
+   "w": 18,
+   "h": 22,
+   "fill": "image",
+   "image": "assets/images/close-up-of-pink-coffee-cup.png"
+  },
+  {
+   "name": "Blue desk calendar",
+   "type": "ROUNDED_RECTANGLE",
+   "x": 281.9,
+   "y": 136,
+   "w": 31.3,
+   "h": 26.6,
+   "fill": "image",
+   "image": "assets/images/blue-desk-calendar.png"
+  },
+  {
+   "name": "Ellipse 5",
+   "type": "ELLIPSE",
+   "x": 250,
+   "y": 383,
+   "w": 8,
+   "h": 8,
+   "fill": "#eaed2a",
+   "radius": "50%"
+  },
+  {
+   "name": "Ellipse 9",
+   "type": "ELLIPSE",
+   "x": 138,
+   "y": 391,
+   "w": 8,
+   "h": 8,
+   "fill": "#ffd7e4",
+   "radius": "50%"
+  },
+  {
+   "name": "Ellipse 7",
+   "type": "ELLIPSE",
+   "x": 252,
+   "y": 73,
+   "w": 8,
+   "h": 8,
+   "fill": "#92deff",
+   "radius": "50%"
+  },
+  {
+   "name": "Ellipse 8",
+   "type": "ELLIPSE",
+   "x": 202,
+   "y": 92,
+   "w": 4,
+   "h": 4,
+   "fill": "#be9fff",
+   "radius": "50%"
+  },
+  {
+   "name": "Ellipse 6",
+   "type": "ELLIPSE",
+   "x": 281,
+   "y": 362,
+   "w": 4,
+   "h": 4,
+   "fill": "#7ffcaa",
+   "radius": "50%"
+  },
+  {
+   "name": "Ellipse 10",
+   "type": "ELLIPSE",
+   "x": 176,
+   "y": 405,
+   "w": 4,
+   "h": 4,
+   "fill": "#a4e7f9",
+   "radius": "50%"
+  },
+  {
+   "name": "Iconly/Bold/Arrow - Left",
+   "type": "INSTANCE",
+   "x": 331,
+   "y": 725,
+   "w": 24,
+   "h": 24,
+   "component": "Iconly/Bold/Arrow - Left",
+   "children": [
+    {
+     "name": "Iconly/Bold/Arrow - Left",
+     "type": "INSTANCE",
+     "x": 331,
+     "y": 725,
+     "w": 24,
+     "h": 24,
+     "component": "Iconly/Bold/Arrow - Left",
+     "children": [
+      {
+       "name": "Arrow - Left",
+       "type": "FRAME",
+       "x": 334,
+       "y": 731,
+       "w": 18,
+       "h": 12,
+       "children": [
+        {
+         "name": "Arrow - Left",
+         "type": "BOOLEAN_OPERATION",
+         "x": 334,
+         "y": 731,
+         "w": 18,
+         "h": 12,
+         "fill": "#ffffff"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

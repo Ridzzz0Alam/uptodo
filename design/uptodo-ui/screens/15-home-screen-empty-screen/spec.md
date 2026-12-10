@@ -1,0 +1,166 @@
+# Home Screen / Empty Screen
+
+Section: **Index** · Frame 375×812 · Background #121212
+
+![screen](screen.png)
+
+Coordinates are absolute within the screen (top-left = 0,0) in points (1x). Colors are hex; names in parentheses are the design's color styles.
+Status bar, keyboard and icon internals are summarised as components.
+
+## Layer tree
+
+- **Home Screen / Empty Screen** `frame` @(0,0) 375×812 · bg #121212 (BG Color)
+  - **Botton Navigation Bar** `frame` @(0,688) 375×124
+    - **Rectangle 96** `rect` @(0,712) 375×100 · bg #363636 (Secondary Color)
+    - **Group 167** `frame` @(20,724) 48×50
+      - **Rectangle 98** `rect` @(20,724) 48×50
+      - **Group 160** `frame` @(28,724) 30×50
+        - **vuesax/bold/home-2** (component) `instance` @(31,724) 24×24
+        - **Index** `text` @(28,756) 30×18 — "Index" Lato Regular 12px/auto · color #ffffffde
+    - **Group 162** `frame` @(156,680) 64×64
+      - **Ellipse 14** `ellipse` @(156,680) 64×64 · bg #8687e7 (Primary Color) · radius 50%
+      - **vuesax/outline/add** (component) `instance` @(172,696) 32×32
+    - **Group 169** `frame` @(240,724) 48×50
+      - **Rectangle 98** `rect` @(240,724) 48×50
+      - **Group 163** `frame` @(246,724) 37×50
+        - **vuesax/outline/clock** (component) `instance` @(253,724) 24×24
+        - **Focuse** `text` @(246,756) 37×18 — "Focuse" Lato Regular 12px/auto · color #fffffffa
+    - **Group 170** `frame` @(308,724) 48×50
+      - **Rectangle 99** `rect` @(308,724) 48×50
+      - **Group 164** `frame` @(314,724) 36×50
+        - **vuesax/outline/user** (component) `instance` @(320,724) 24×24
+        - **Profile** `text` @(314,756) 36×18 — "Profile" Lato Regular 12px/auto · color #fffffffa
+    - **Group 168** `frame` @(88,724) 48×50
+      - **Rectangle 97** `rect` @(88,724) 48×50
+      - **Group 161** `frame` @(88,724) 48×50
+        - **vuesax/outline/calendar** (component) `instance` @(100,724) 24×24
+        - **Calendar** `text` @(88,756) 48×18 — "Calendar" Lato Regular 12px/auto · color #fffffffa
+  - **Rectangle 90** `rect` @(121,799) 134×5 · bg #ffffff (Label Color/Dark/Primary) · radius 36
+  - **Group 172** `frame` @(24,57) 327×42
+    - **Group 158** `frame` @(24,57) 42×42
+      - **Rectangle 95** `rect` @(24,57) 42×42
+      - **vuesax/outline/sort** `symbol` @(33,66) 24×24
+    - **Group 159** `frame` @(309,57) 42×42
+      - **Rectangle 95** `rect` @(309,57) 42×42
+      - **Ellipse 13** `ellipse` @(309,57) 42×42 · bg image · radius 50%
+    - **Index** `text` @(165,68) 47×20 — "Index" Lato Regular 20px/20px · color #ffffffde · align center
+  - **StatusBar / iPhone X (or newer)** (component: StatusBar / iPhone X (or newer) [Dark Mode=True, Type=Default]) `instance` @(0,0) 375×44
+  - **Checklist-rafiki 1** `frame` @(74,174) 227×227
+    - **freepik--background-complete--inject-1** `frame` @(74,199) 227×157.3
+      - **Vector** `vector` @(74,347.6) 227×0.1 · bg #ebebeb
+      - **Vector** `vector` @(237,351.9) 41.3×0.1 · bg #ebebeb
+      - **Vector** `vector` @(213.1,350.7) 11.3×0.1 · bg #ebebeb
+      - **Vector** `vector` @(232.7,356.1) 17.5×0.1 · bg #ebebeb
+      - **Vector** `vector` @(97.8,355.4) 10.3×0.1 · bg #ebebeb
+      - **Vector** `vector` @(112.1,355.4) 12.2×0.1 · bg #ebebeb
+      - **Vector** `vector` @(155,353.5) 21.3×0.1 · bg #ebebeb
+      - **Vector** `vector` @(91.3,199) 92.8×128.4 · bg #ebebeb
+      - **Vector** `vector` @(189.5,199) 92.8×128.4 · bg #ebebeb
+      - **Vector** `vector` @(152.1,347.6) 54.3×120 · bg #f0f0f0
+      - **Vector** `vector` @(149.5,347.6) 51.7×120 · bg #f5f5f5
+      - **Vector** `vector` @(146.8,230.3) 114.6×46.3 · bg #f0f0f0
+      - **Vector** `vector` @(104.8,281.9) 11.9×2.4 · bg #ffffff (Label Color/Dark/Primary)
+      - **Vector** `vector` @(101.2,230.3) 114.6×0.7 · bg #f0f0f0
+      - **Vector** `vector` @(185.6,345.3) 8.1×35 · bg #f0f0f0
+      - **Vector** `vector` @(184.1,347.6) 39.9×2.2 · bg #f0f0f0
+      - **Vector** `vector` @(142.6,310.3) 34.9×35 · bg #f5f5f5
+      - **Vector** `vector` @(145.8,314.6) 28.5×11.5 · bg #f0f0f0
+      - **Vector** `vector` @(145.8,329.5) 28.5×11.5 · bg #f0f0f0
+      - **Vector** `vector` @(156.1,314) 8×1.6 · bg #f5f5f5
+      - **Vector** `vector` @(156.1,328.9) 8×1.6 · bg #f5f5f5
+      - **Vector** `vector` @(162.1,290.2) 1.2×19.4 · bg #f5f5f5
+      - **Vector** `vector` @(157.1,308.9) 11.2×1.4 · bg #f0f0f0
+      - **Vector** `vector` @(165.5,289) 0.6×9.7 · bg #f0f0f0
+      - **Vector** `vector` @(154,283.9) 17.4×8.6 · bg #f0f0f0
+      - **Vector** `vector` @(192,304.6) 46×41.8 · bg #f0f0f0
+      - **Vector** `vector` @(181.6,304.6) 20.8×41.7 · bg #f5f5f5
+      - **Vector** `vector` @(244.3,346.3) 38×25.4 · bg #f0f0f0
+      - **Vector** `vector` @(275.7,326.7) 50.8×46.8 · bg #e0e0e0
+      - **Vector** `vector` @(265.7,326.7) 50.8×46.8 · bg #f5f5f5
+      - **Vector** `vector` @(242.5,329) 37.9×10.3 · bg #e0e0e0
+      - **Vector** `vector` @(243.8,304.6) 46×41.8 · bg #f0f0f0
+      - **Vector** `vector` @(233.4,304.5) 20.8×41.8 · bg #f5f5f5
+      - **Vector** `vector` @(191.5,346.3) 88.5×1.3 · bg #e0e0e0
+      - **Vector** `vector` @(271.3,250.2) 27.6×30.2 · bg #e0e0e0
+      - **Vector** `vector` @(270.3,250.2) 28.4×30.2 · bg #f5f5f5
+      - **Vector** `vector` @(268,222.4) 25.4×23.6 · bg #ffffff (Label Color/Dark/Primary)
+      - **Vector** `vector` @(249.7,228.7) 12.9×11.2 · bg #f5f5f5
+      - **Vector** `vector` @(232.5,267.8) 27.6×30.2 · bg #e0e0e0
+      - **Vector** `vector` @(231.6,267.8) 28.4×30.2 · bg #f5f5f5
+      - **Vector** `vector` @(229.2,240) 25.4×23.6 · bg #ffffff (Label Color/Dark/Primary)
+      - **Vector** `vector` @(211.2,247.4) 12.3×11.5 · bg #f5f5f5
+    - **freepik--Checklist--inject-1** `frame` @(113,209.6) 112.5×152
+      - **Vector** `vector` @(113,219.1) 111.5×142.5 · bg #d7d7d7
+      - **Vector** `vector` @(113,219.1) 111.5×142.5 · bg #000000 (Label Color/Light/Primary) · opacity 0.2
+      - **Vector** `vector` @(114,219.1) 111.5×142.5 · bg #d7d7d7
+      - **Vector** `vector` @(118.8,223.9) 102.3×131.3 · bg #000000 (Label Color/Light/Primary) · opacity 0.2
+      - **Vector** `vector` @(118.8,223.9) 104.6×133 · bg #ffffff (Label Color/Dark/Primary)
+      - **Vector** `vector` @(201.1,336.4) 22.3×20.4 · bg #ebebeb
+      - **Vector** `vector` @(128.4,234.4) 18.2×17.5 · bg #d7d7d7
+      - **Vector** `vector` @(153.8,238) 49.5×3.3 · bg #e0e0e0
+      - **Vector** `vector` @(154.1,244.9) 38.8×3.3 · bg #e0e0e0
+      - **Vector** `vector` @(129.7,262.6) 18.7×17.5 · bg #d7d7d7
+      - **Vector** `vector` @(155.2,266.3) 18.4×3.3 · bg #e0e0e0
+      - **Vector** `vector` @(177.2,266.3) 13.6×3.3 · bg #e0e0e0
+      - **Vector** `vector` @(155.7,273.2) 43.5×3.3 · bg #e0e0e0
+      - **Vector** `vector` @(131.9,290.9) 19.2×17.5 · bg #d7d7d7
+      - **Vector** `vector` @(158.1,301.4) 49.7×3.3 · bg #e0e0e0
+      - **Vector** `vector` @(157.5,294.6) 39×3.3 · bg #e0e0e0
+      - **Vector** `vector` @(134.7,319.2) 19.6×17.5 · bg #d7d7d7
+      - **Vector** `vector` @(160.4,322.8) 49.8×3.3 · bg #e0e0e0
+      - **Vector** `vector` @(161.3,329.7) 22.9×3.3 · bg #e0e0e0
+      - **Vector** `vector` @(187.5,329.7) 10.1×3.3 · bg #e0e0e0
+      - **Vector** `vector` @(132.1,236.1) 16.7×12.1 · bg #d7d7d7
+      - **Vector** `vector` @(133.7,264.4) 16.5×12.1 · bg #d7d7d7
+      - **Vector** `vector` @(136.1,292.7) 16.4×12.1 · bg #d7d7d7
+      - **Vector** `vector` @(137.9,344.2) 50.1×4.8 · bg #ebebeb
+      - **Vector** `vector` @(140.7,209.6) 51.8×14.7 · bg #8687e7 (Primary Color)
+      - **Vector** `vector` @(139.5,222.6) 54.1×3.2 · bg #bcbdff
+      - **Vector** `vector` @(139.5,222.6) 54.1×3.2 · bg #000000 (Label Color/Light/Primary) · opacity 0.2
+    - **freepik--Character--inject-1** `frame` @(190.6,227.7) 76.6×135.9
+      - **Vector** `vector` @(234.2,352.5) 3.7×7.7 · bg #ffc3bd
+      - **Vector** `vector` @(252.8,352.5) 5×7.7 · bg #ffc3bd
+      - **Vector** `vector` @(249.1,359.9) 9.9×3.8 · bg #263238
+      - **Vector** `vector` @(226.5,359.9) 12.6×3.8 · bg #263238
+      - **Vector** `vector` @(234,238.9) 8.1×9.5 · bg #ffc3bd
+      - **Vector** `vector` @(233.2,244.2) 10.2×2.6 · bg #d7d7d7
+      - **Vector** `vector` @(233.2,244.2) 10.2×2.6 · bg #ffffff (Label Color/Dark/Primary) · opacity 0.4
+      - **Vector** `vector` @(234.2,352.5) 3.5×4 · bg #000000 (Label Color/Light/Primary) · opacity 0.2
+      - **Vector** `vector` @(252.8,352.5) 4.2×4 · bg #000000 (Label Color/Light/Primary) · opacity 0.2
+      - **Vector** `vector` @(244.9,249) 10.2×26.1 · bg #ffc3bd
+      - **Vector** `vector` @(244.2,272.9) 4.9×3.5 · bg #b55b52
+      - **Vector** `vector` @(197.2,256.4) 65.9×37.7 · bg #d7d7d7
+      - **Vector** `vector` @(201.3,248.6) 65.9×37.7 · bg #d7d7d7
+      - **Vector** `vector` @(199.3,256.4) 4.4×72.2 · bg #d7d7d7
+      - **Vector** `vector` @(199.3,256.4) 4.4×72.2 · bg #000000 (Label Color/Light/Primary) · opacity 0.2
+      - **Vector** `vector` @(192.6,248.6) 10.8×11.7 · bg #d7d7d7
+      - **Vector** `vector` @(192.6,248.6) 10.8×11.7 · bg #ffffff (Label Color/Dark/Primary) · opacity 0.8
+      - **Vector** `vector` @(190.6,249.2) 3.8×3.5 · bg #d7d7d7
+      - **Vector** `vector` @(241.7,272.9) 4.2×4.7 · bg #b55b52
+      - **Vector** `vector` @(243.3,246.7) 11.4×15.1 · bg #8687e7 (Primary Color)
+      - **Vector** `vector` @(245.4,250.3) 2.7×9.9 · bg #000000 (Label Color/Light/Primary) · opacity 0.2
+      - **Vector** `vector` @(227.6,245.8) 20.5×29.8 · bg #8687e7 (Primary Color)
+      - **Vector** `vector` @(210.5,249.8) 21.6×16.9 · bg #ffc3bd
+      - **Vector** `vector` @(227.6,248.1) 5.2×14.2 · bg #000000 (Label Color/Light/Primary) · opacity 0.2
+      - **Vector** `vector` @(222.1,246.8) 11.3×14.1 · bg #8687e7 (Primary Color)
+      - **Vector** `vector` @(207.5,264) 5×4.5 · bg #ffc3bd
+      - **Vector** `vector` @(205.6,264.8) 3.9×3.7 · bg #ffc3bd
+      - **Vector** `vector` @(232.9,234.9) 0.6×1 · bg #263238
+      - **Vector** `vector` @(232.4,235.4) 1.4×2.6 · bg #ed847e
+      - **Vector** `vector` @(233,233.5) 1.4×1 · bg #263238
+      - **Vector** `vector` @(233,230.1) 9.6×13 · bg #ffc3bd
+      - **Vector** `vector` @(230.1,227.7) 16×11.8 · bg #263238
+      - **Vector** `vector` @(234.8,234.8) 3×3.3 · bg #ffc3bd
+      - **Vector** `vector` @(235.5,275.6) 22.8×80.1 · bg #d7d7d7
+      - **Vector** `vector` @(235.5,275.6) 22.8×80.1 · bg #ffffff (Label Color/Dark/Primary) · opacity 0.2
+      - **Vector** `vector` @(237.5,284) 4.2×23.7 · bg #000000 (Label Color/Light/Primary) · opacity 0.2
+      - **Vector** `vector` @(228.9,275.6) 11.9×80.1 · bg #d7d7d7
+      - **Vector** `vector` @(228.9,275.6) 11.9×80.1 · bg #ffffff (Label Color/Dark/Primary) · opacity 0.2
+      - **Vector** `vector` @(232.4,353.8) 6.8×2.1 · bg #263238
+      - **Vector** `vector` @(251.3,353.9) 7.3×2 · bg #263238
+      - **Vector** `vector` @(252.4,359.6) 1.7×0.8 · bg #d7d7d7
+      - **Vector** `vector` @(253,358.8) 1×1.5 · bg #d7d7d7
+      - **Vector** `vector` @(232.2,359.6) 2.1×0.8 · bg #d7d7d7
+      - **Vector** `vector` @(233,358.8) 1.3×1.5 · bg #d7d7d7
+  - **What do you want to do today?** `text` @(53,411) 270×30 — "What do you want to do today?" Lato Regular 20px/auto · color #ffffffde
+  - **Tap + to add your tasks** `text` @(108,451) 159×24 — "Tap + to add your tasks" Lato Regular 16px/auto · color #ffffffde
