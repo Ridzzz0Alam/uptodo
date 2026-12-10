@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">UpTodo</string>
+    <string name="widget_name">Today\'s tasks</string>
+    <string name="widget_description">Today\'s tasks: tick them off or add a new one</string>
 </resources>

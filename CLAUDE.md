@@ -23,7 +23,8 @@ For screens the new kit lacks (task detail, focus, profile, settings…), keep U
 - `notifications/Reminders.kt` – AlarmManager reminders at a task's time, boot re-scheduling.
 - `ui/theme/Theme.kt` – tokens (`UpColors`, `UpType`, `UpDimens`); `LightPalette`/`DarkPalette`. Primary colour, font and theme are user settings.
 - `ui/components/` – reusable pieces (`upBackground`, `upCard`, buttons, fields, `TopBar`, pills, `IconTile`, `ProgressRing`, modal `UpDialog`, priority/category/calendar/time dialogs, task card, bottom nav, Add Task sheet).
-- `ui/screens/` – one file per section; `MainActivity.kt` holds navigation and the tab shell.
+- `ui/screens/` – one file per section; `MainActivity.kt` holds navigation and the tab shell (also opens a task or the Add Task sheet from reminder/widget intents).
+- `widget/TasksWidget.kt` – Glance home screen widget (today's tasks); `UpTodoApp` refreshes it when data changes.
 
 ## Assets
 - `ic_nav_*`, `ic_kit_*`: from `task-management-ui/task-ui/assets/icons` (two-tone "bulk" icons keep per-path alpha).

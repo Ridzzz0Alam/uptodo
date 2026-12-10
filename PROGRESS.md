@@ -6,7 +6,16 @@ Last updated: 2026-12-10
 The whole app from the design kit (`design/uptodo-ui/`, 50 screens) is built and running on the test phone
 (OnePlus 7, Android 12, wireless debugging). Debug build only; no release signing yet.
 
-## Reskin (branch `reskin`, 2026-12-10)
+## Home screen widget (2026-12-10)
+- [x] `widget/TasksWidget.kt` (Jetpack Glance 1.2): "Today" with count, today's pending tasks (overdue and undated too),
+      ring completes a task, row opens it, "+" opens the Add Task sheet; hidden behind a message when logged out
+- [x] Follows the phone's light/dark mode with the app's colour (OxygenOS recolours light widgets in dark mode anyway)
+- [x] Refreshed whenever tasks/login/colour change (`UpTodoApp.keepWidgetsUpdated`) and every 30 min
+- [x] Settings > Widget > "Add widget to home screen" (pin request); picker preview layout `layout/widget_preview.xml`
+- Tested on the phone: shows tasks, live update on add, "+" opens Add Task, row opens task, ring completes
+- Not tested: widget in light mode (phone is in dark mode), logged-out state, midnight rollover
+
+## Reskin (2026-12-10, merged into `main`)
 The UI now follows the task-management kit (`task-management-ui/task-ui/`) instead of the UpTodo kit,
 with every UpTodo feature kept. Changes from the kit, at the user's request:
 - Primary colour is blue `#2563EB`, not the kit's purple; all tints are derived from the app colour.
@@ -71,7 +80,7 @@ sub-tasks, complete task, calendar, focus timer, profile, settings colour dialog
 - Avatar shows initials until a photo is picked (kit sample photos not used)
 - App language is English only; strings are hard-coded in Kotlin, not in `strings.xml`
 - Text fields use Compose's older value-based `BasicTextField` (deprecation warnings only)
-- Git: github.com/Ridzzz0Alam/uptodo (`main` = first build, `reskin` = this UI)
+- Git: github.com/Ridzzz0Alam/uptodo (`main`)
 
 ## Next ideas
 - Test the untested flows above on the phone

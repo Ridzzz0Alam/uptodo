@@ -22,6 +22,8 @@ class TaskRepository(
 
     fun observeTask(id: Long): Flow<TaskWithDetails?> = tasks.observe(id)
 
+    suspend fun getTask(id: Long): TaskEntity? = tasks.get(id)
+
     suspend fun addTask(task: TaskEntity, subtasks: List<String> = emptyList()): Long {
         val id = tasks.insert(task)
         subtasks.forEach { tasks.insertSubTask(SubTaskEntity(taskId = id, title = it)) }

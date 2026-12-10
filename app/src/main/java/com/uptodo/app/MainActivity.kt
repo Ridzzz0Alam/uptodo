@@ -49,6 +49,7 @@ import com.uptodo.app.ui.components.BottomNavHeight
 import com.uptodo.app.ui.components.upBackground
 import com.uptodo.app.ui.theme.ThemeMode
 import com.uptodo.app.ui.theme.isDarkMode
+import com.uptodo.app.widget.EXTRA_ADD_TASK
 import com.uptodo.app.ui.components.Tab
 import com.uptodo.app.ui.screens.CalendarScreen
 import com.uptodo.app.ui.screens.CreateCategoryScreen
@@ -73,6 +74,8 @@ import java.time.LocalDate
 class MainActivity : FragmentActivity() {
     /** Task to open, from a reminder notification. */
     private val pendingTaskId = MutableStateFlow<Long?>(null)
+    /** Set when the widget's "+" opened the app: show the Add Task sheet. */
+    private val pendingAddTask = MutableStateFlow(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         val splash = installSplashScreen()
@@ -99,7 +102,11 @@ class MainActivity : FragmentActivity() {
             ) {
                 if (user.loaded) {
                     val openTask by pendingTaskId.collectAsStateWithLifecycle()
-                    AppNavigation(session, openTask, onTaskOpened = { pendingTaskId.value = null })
+                    val openAdd by pendingAddTask.collectAsStateWithLifecycle()
+                    AppNavigation(
+                        session, openTask, onTaskOpened = { pendingTaskId.value = null },
+                        openAdd = openAdd, onAddOpened = { pendingAddTask.value = false },
+                    )
                 } else {
                     Box(Modifier.fillMaxSize().upBackground())
                 }
@@ -115,6 +122,7 @@ class MainActivity : FragmentActivity() {
     private fun handleIntent(intent: Intent?) {
         val id = intent?.getLongExtra(Reminders.EXTRA_TASK_ID, -1) ?: -1
         if (id >= 0) pendingTaskId.value = id
+        if (intent?.getBooleanExtra(EXTRA_ADD_TASK, false) == true) pendingAddTask.value = true
     }
 }
 
@@ -139,7 +147,13 @@ private fun NavHostController.goClearing(route: String) = navigate(route) {
 }
 
 @Composable
-private fun AppNavigation(session: SessionViewModel, openTask: Long?, onTaskOpened: () -> Unit) {
+private fun AppNavigation(
+    session: SessionViewModel,
+    openTask: Long?,
+    onTaskOpened: () -> Unit,
+    openAdd: Boolean,
+    onAddOpened: () -> Unit,
+) {
     val nav = rememberNavController()
     val user by session.user.collectAsStateWithLifecycle()
     val tasksVm: TasksViewModel = viewModel()
@@ -157,6 +171,14 @@ private fun AppNavigation(session: SessionViewModel, openTask: Long?, onTaskOpen
         if (openTask != null && user.loggedIn && currentRoute != null && currentRoute != Routes.INTRO) {
             nav.navigate(Routes.task(openTask))
             onTaskOpened()
+        }
+    }
+    // The widget's "+": go back to the tabs and open the Add Task sheet.
+    LaunchedEffect(openAdd, user.loggedIn, currentRoute) {
+        if (openAdd && user.loggedIn && currentRoute != null && currentRoute != Routes.INTRO) {
+            if (currentRoute != Routes.MAIN) nav.popBackStack(Routes.MAIN, inclusive = false)
+            tasksVm.openAddTask()
+            onAddOpened()
         }
     }
 

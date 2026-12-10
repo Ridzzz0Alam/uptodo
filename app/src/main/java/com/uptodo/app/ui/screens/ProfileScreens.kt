@@ -296,6 +296,18 @@ fun SettingsScreen(
                 SettingsRow(R.drawable.ic_outline_text, "Change app typography", { modal = "font" }, value = font.label.substringBefore(" ("))
                 SettingsRow(R.drawable.ic_outline_language_square, "Change app language", { modal = "language" }, value = "English")
             }
+            SectionLabel("Widget")
+            SettingsGroup {
+                SettingsRow(R.drawable.ic_outline_home_2, "Add widget to home screen", {
+                    val manager = android.appwidget.AppWidgetManager.getInstance(context)
+                    val provider = android.content.ComponentName(context, com.uptodo.app.widget.TasksWidgetReceiver::class.java)
+                    if (manager.isRequestPinAppWidgetSupported) {
+                        manager.requestPinAppWidget(provider, null, null)
+                    } else {
+                        Toast.makeText(context, "Long-press your home screen, tap Widgets and pick UpTodo.", Toast.LENGTH_LONG).show()
+                    }
+                })
+            }
             SectionLabel("Import")
             SettingsGroup {
                 SettingsRow(R.drawable.ic_outline_import, "Import from Google calendar", { calendarPermission.launch(Manifest.permission.READ_CALENDAR) })
