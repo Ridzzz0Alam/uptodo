@@ -6,6 +6,13 @@ Last updated: 2026-12-10
 The whole app from the design kit (`design/uptodo-ui/`, 50 screens) is built and running on the test phone
 (OnePlus 7, Android 12, wireless debugging). Debug build only; no release signing yet.
 
+## Later on 2026-12-10
+- [x] Blue launcher icon (white check on `@color/primary`), blue splash icon background
+- [x] Polish pass: priority "None", "Clear date" in the date picker, clearable search, Calendar defaults to All
+      with a "Today" pill, settings dividers, reworked focus chart (checked on the phone)
+- [x] README.md for the portfolio: features, 23 screenshots (`docs/screenshots/`, taken from a demo account),
+      tech stack, 6 Mermaid diagrams (architecture, navigation, data model, two flows, focus states)
+
 ## Home screen widget (2026-12-10)
 - [x] `widget/TasksWidget.kt` (Jetpack Glance 1.2): "Today" with count, today's pending tasks (overdue and undated too),
       ring completes a task, row opens it, "+" opens the Add Task sheet; hidden behind a message when logged out
@@ -83,6 +90,8 @@ sub-tasks, complete task, calendar, focus timer, profile, settings colour dialog
 - Git: github.com/Ridzzz0Alam/uptodo (`main`)
 
 ## Next ideas
+- Fix the stale comment in `UserPrefs.kt` (~line 40): says "salted SHA-256", code uses PBKDF2
+- Check the splash screen and the widget in light mode on the phone
 - Test the untested flows above on the phone
 - Move strings to `strings.xml` (needed for translations)
 - Release build with signing
