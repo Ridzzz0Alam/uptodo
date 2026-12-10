@@ -1,6 +1,7 @@
 package com.uptodo.app.ui.screens
 
 import android.widget.Toast
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -52,7 +53,6 @@ import com.uptodo.app.ui.components.IconTile
 import com.uptodo.app.ui.components.PrimaryButton
 import com.uptodo.app.ui.components.PriorityDialog
 import com.uptodo.app.ui.components.SectionTitle
-import com.uptodo.app.ui.components.ShapeCard
 import com.uptodo.app.ui.components.SquareIconButton
 import com.uptodo.app.ui.components.TaskStatusPill
 import com.uptodo.app.ui.components.TextInputDialog
@@ -62,7 +62,6 @@ import com.uptodo.app.ui.components.UpIcon
 import com.uptodo.app.ui.components.UpTextField
 import com.uptodo.app.ui.components.ValuePill
 import com.uptodo.app.ui.components.formatDue
-import com.uptodo.app.ui.components.upBackground
 import com.uptodo.app.ui.components.upCard
 import com.uptodo.app.ui.theme.UpColors
 import com.uptodo.app.ui.theme.UpDimens
@@ -89,7 +88,7 @@ fun TaskDetailScreen(
     onDeleteCategory: (CategoryEntity) -> Unit,
 ) {
     if (details == null) {
-        Box(Modifier.fillMaxSize().upBackground())
+        Box(Modifier.fillMaxSize())
         return
     }
     val context = LocalContext.current
@@ -106,9 +105,11 @@ fun TaskDetailScreen(
     }
     val category = categories.firstOrNull { it.id == draft.categoryId }
     val changed = draft != details.task
+    val tryClose = { if (changed) modal = "discard" else onClose() }
+    BackHandler(enabled = changed) { modal = "discard" }
 
-    Column(Modifier.fillMaxSize().upBackground().statusBarsPadding().navigationBarsPadding()) {
-        TopBar("Task Details", onBack = onClose) {
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
+        TopBar("Task Details", onBack = tryClose) {
             SquareIconButton(R.drawable.ic_outline_repeat, {
                 onDuplicate()
                 Toast.makeText(context, "Task duplicated", Toast.LENGTH_SHORT).show()
@@ -141,7 +142,7 @@ fun TaskDetailScreen(
                 Box(
                     Modifier.size(40.dp).clip(CircleShape).clickable { modal = "title" }.semantics { contentDescription = "Edit title" },
                     contentAlignment = Alignment.Center,
-                ) { UpIcon(R.drawable.ic_outline_edit_2, tint = primary, size = 20.dp) }
+                ) { UpIcon(R.drawable.ic_outline_edit_2, tint = UpColors.OnPrimarySoft, size = 20.dp) }
             }
 
             FieldRow(R.drawable.ic_kit_time, primary, "Task Time", formatDue(draft.dueAt)) { modal = "time" }
@@ -205,7 +206,13 @@ fun TaskDetailScreen(
         "title" -> EditTitleDialog(draft, onDismiss = { modal = null }) { t, d ->
             draft = draft.copy(title = t, description = d); modal = null
         }
-        "time" -> DateTimeFlow(draft.dueAt, onDismiss = { modal = null }, onPicked = { draft = draft.copy(dueAt = it); modal = null }, finalText = "Edit")
+        "time" -> DateTimeFlow(
+            draft.dueAt,
+            onDismiss = { modal = null },
+            onPicked = { draft = draft.copy(dueAt = it); modal = null },
+            finalText = "Edit",
+            onClear = { draft = draft.copy(dueAt = null); modal = null },
+        )
         "category" -> CategoryDialog(
             categories, draft.categoryId,
             onDismiss = { modal = null },
@@ -222,6 +229,12 @@ fun TaskDetailScreen(
             "Delete Task", "Are you sure you want to delete this task?\nTask title: ${draft.title}", "Delete",
             onDismiss = { modal = null },
             onConfirm = { modal = null; onDelete() },
+        )
+        "discard" -> ConfirmDialog(
+            "Discard changes?", "You have unsaved changes to this task.", "Discard",
+            cancelText = "Keep editing",
+            onDismiss = { modal = null },
+            onConfirm = { modal = null; onClose() },
         )
     }
 }
@@ -252,7 +265,7 @@ private fun EditTitleDialog(task: TaskEntity, onDismiss: () -> Unit, onSave: (St
     UpDialog("Edit Task title", onDismiss, "Edit", onConfirm = { onSave(title.trim(), description.trim()) }, confirmEnabled = title.isNotBlank()) {
         Column(Modifier.padding(horizontal = 6.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             UpTextField(title, { title = it }, "Task title", background = Color.Transparent)
-            UpTextField(description, { description = it }, "Description", background = Color.Transparent, singleLine = false,
+            UpTextField(description, { description = it }, "Description", background = Color.Transparent, maxHeight = 160.dp, singleLine = false,
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp))
         }
     }

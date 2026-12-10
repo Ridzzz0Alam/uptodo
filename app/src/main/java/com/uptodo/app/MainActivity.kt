@@ -11,10 +11,12 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -80,10 +82,9 @@ class MainActivity : FragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         val splash = installSplashScreen()
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
-        )
+        val transparent = android.graphics.Color.TRANSPARENT
+        val defaultStyle = SystemBarStyle.light(transparent, transparent)
+        enableEdgeToEdge(statusBarStyle = defaultStyle, navigationBarStyle = defaultStyle)
         handleIntent(intent)
         setContent {
             val session: SessionViewModel = viewModel()
@@ -316,8 +317,9 @@ private fun MainShell(nav: NavHostController, session: SessionViewModel, tasksVm
         )
     }
 
-    val bottomPadding = PaddingValues(bottom = BottomNavHeight + 16.dp)
-    Box(Modifier.fillMaxSize().upBackground()) {
+    val navBarBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val bottomPadding = PaddingValues(bottom = BottomNavHeight + navBarBottom + 16.dp)
+    Box(Modifier.fillMaxSize()) {
         Box(Modifier.fillMaxSize().statusBarsPadding()) {
             val list = tasks
             when (tab) {

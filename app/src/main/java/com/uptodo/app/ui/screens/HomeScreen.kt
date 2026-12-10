@@ -105,7 +105,6 @@ fun HomeScreen(
     val today = LocalDate.now()
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()
-    val primary = MaterialTheme.colorScheme.primary
 
     Column(Modifier.fillMaxSize()) {
         // Header: avatar, greeting and name, sort menu.
@@ -124,10 +123,11 @@ fun HomeScreen(
                     Modifier.size(40.dp).clip(CircleShape).clickable { sortMenu = true }.semantics { contentDescription = "Sort tasks" },
                     contentAlignment = Alignment.Center,
                 ) { UpIcon(R.drawable.ic_outline_sort) }
+                val primaryFg = UpColors.OnPrimarySoft
                 DropdownMenu(sortMenu, onDismissRequest = { sortMenu = false }, containerColor = UpColors.Surface) {
                     SortMode.entries.forEach { m ->
                         DropdownMenuItem(
-                            text = { Text(m.label, style = UpType.body, color = if (m == sort) primary else UpColors.Text) },
+                            text = { Text(m.label, style = UpType.body, color = if (m == sort) primaryFg else UpColors.Text) },
                             onClick = { onSort(m); sortMenu = false },
                         )
                     }
@@ -164,24 +164,26 @@ fun HomeScreen(
                 ProgressHeroCard(todayDone, todayTasks.size) {
                     pendingFilter = PendingFilter.Today
                     query = ""
-                    scope.launch { listState.animateScrollToItem(3) }
+                    scope.launch { listState.animateScrollToItem(2) }
                 }
             }
             item {
                 UpTextField(
                     query, { query = it }, "Search for your task...",
                     leadingIcon = R.drawable.ic_outline_search_normal,
+                    clearable = true,
                     imeAction = androidx.compose.ui.text.input.ImeAction.Search,
                 )
             }
             item {
                 SectionTitle("Tasks", pending.size, Modifier.padding(top = 8.dp)) {
                     Box {
+                        val primaryFg = UpColors.OnPrimarySoft
                         DropdownChip(pendingFilter.label, { pendingMenu = true })
                         DropdownMenu(pendingMenu, { pendingMenu = false }, containerColor = UpColors.Surface) {
                             PendingFilter.entries.forEach { f ->
                                 DropdownMenuItem(
-                                    text = { Text(f.label, style = UpType.body, color = if (f == pendingFilter) primary else UpColors.Text) },
+                                    text = { Text(f.label, style = UpType.body, color = if (f == pendingFilter) primaryFg else UpColors.Text) },
                                     onClick = { pendingFilter = f; pendingMenu = false },
                                 )
                             }
@@ -196,7 +198,7 @@ fun HomeScreen(
                         q.isNotEmpty() && others == 0 -> Text("No matching tasks.", style = UpType.bodySm, color = UpColors.TextMuted)
                         others > 0 -> Text(
                             "Nothing ${pendingFilter.label.lowercase()}. Show all $others pending task${if (others == 1) "" else "s"}",
-                            style = UpType.bodySm, color = primary,
+                            style = UpType.bodySm, color = UpColors.OnPrimarySoft,
                             modifier = Modifier.plainClickable { pendingFilter = PendingFilter.All },
                         )
                         else -> Text("Nothing to do here. Tap + to add a task.", style = UpType.bodySm, color = UpColors.TextMuted)
@@ -209,11 +211,12 @@ fun HomeScreen(
             item {
                 SectionTitle("Completed", done.size, Modifier.padding(top = 8.dp)) {
                     Box {
+                        val primaryFg = UpColors.OnPrimarySoft
                         DropdownChip(if (doneFilter == DoneFilter.Today) "Today" else "All", { doneMenu = true })
                         DropdownMenu(doneMenu, { doneMenu = false }, containerColor = UpColors.Surface) {
                             DoneFilter.entries.forEach { f ->
                                 DropdownMenuItem(
-                                    text = { Text(f.label, style = UpType.body, color = if (f == doneFilter) primary else UpColors.Text) },
+                                    text = { Text(f.label, style = UpType.body, color = if (f == doneFilter) primaryFg else UpColors.Text) },
                                     onClick = { doneFilter = f; doneMenu = false },
                                 )
                             }
@@ -239,8 +242,11 @@ private fun ProgressHeroCard(done: Int, total: Int, onView: () -> Unit) {
     val message = when {
         total == 0 -> "No tasks for today.\nEnjoy your day!"
         done == total -> "All of today’s tasks\nare done!"
-        progress >= 0.5f -> "Your today’s task\nalmost done!"
-        else -> "${total - done} of $total tasks\nleft for today"
+        progress >= 0.5f -> "Today’s tasks are\nalmost done!"
+        else -> {
+            val left = total - done
+            "$left of $total task${if (total == 1) "" else "s"}\nleft for today"
+        }
     }
     val shape = RoundedCornerShape(24.dp)
     Row(

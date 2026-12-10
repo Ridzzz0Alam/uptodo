@@ -58,6 +58,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -209,7 +211,6 @@ fun PrimaryButton(
  */
 @Composable
 fun OutlineButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, @DrawableRes icon: Int? = null) {
-    val primary = MaterialTheme.colorScheme.primary
     Row(
         modifier
             .height(UpDimens.ButtonHeight)
@@ -230,7 +231,7 @@ fun OutlineButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifi
 }
 
 @Composable
-fun TextAction(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, color: Color = MaterialTheme.colorScheme.primary) {
+fun TextAction(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, color: Color = UpColors.OnPrimarySoft) {
     Box(
         modifier.height(UpDimens.ButtonHeight).clip(ShapeCard).clickable(onClick = onClick).padding(horizontal = 16.dp),
         contentAlignment = Alignment.Center,
@@ -262,11 +263,13 @@ fun UpTextField(
     textStyle: TextStyle = UpType.body,
     background: Color = UpColors.Input,
     height: Dp? = UpDimens.ButtonHeight,
+    maxHeight: Dp? = null,
     contentPadding: PaddingValues = PaddingValues(horizontal = 16.dp),
     focusRequester: FocusRequester? = null,
     imeAction: ImeAction = ImeAction.Next,
     onImeAction: () -> Unit = {},
     @DrawableRes leadingIcon: Int? = null,
+    clearable: Boolean = false,
     bordered: Boolean = true,
     label: String? = null,
 ) {
@@ -298,14 +301,21 @@ fun UpTextField(
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .let { if (height != null) it.heightIn(min = height) else it }
+                    .let {
+                        when {
+                            height != null && maxHeight != null -> it.heightIn(min = height, max = maxHeight)
+                            height != null -> it.heightIn(min = height)
+                            maxHeight != null -> it.heightIn(max = maxHeight)
+                            else -> it
+                        }
+                    }
                     .let { if (isCard) it.upCard(color = background) else it.clip(ShapeCard) }
                     .let { if (bordered) it.border(1.dp, border, ShapeCard) else it }
                     .padding(contentPadding),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (leadingIcon != null) {
-                    UpIcon(leadingIcon, tint = if (focused) primary else UpColors.TextMuted, size = 20.dp)
+                    UpIcon(leadingIcon, tint = if (focused) UpColors.OnPrimarySoft else UpColors.TextMuted, size = 20.dp)
                     Spacer(Modifier.width(12.dp))
                 }
                 Column(Modifier.weight(1f)) {
@@ -319,6 +329,17 @@ fun UpTextField(
                         }
                         inner()
                     }
+                }
+                if (clearable && value.isNotEmpty()) {
+                    Spacer(Modifier.width(4.dp))
+                    Box(
+                        Modifier
+                            .size(28.dp)
+                            .clip(CircleShape)
+                            .clickable { onValueChange("") }
+                            .semantics { contentDescription = "Clear" },
+                        contentAlignment = Alignment.Center,
+                    ) { UpIcon(R.drawable.ic_close, tint = UpColors.TextMuted, size = 16.dp) }
                 }
             }
         },
@@ -385,7 +406,7 @@ fun SectionTitle(text: String, count: Int? = null, modifier: Modifier = Modifier
         if (count != null) {
             Spacer(Modifier.width(8.dp))
             Box(
-                Modifier.heightIn(min = 16.dp).widthIn(min = 16.dp).clip(CircleShape).background(UpColors.PrimarySoft).padding(horizontal = 4.dp),
+                Modifier.heightIn(min = 20.dp).widthIn(min = 20.dp).clip(CircleShape).background(UpColors.PrimarySoft).padding(horizontal = 6.dp),
                 contentAlignment = Alignment.Center,
             ) { Text("$count", style = UpType.micro, color = UpColors.OnPrimarySoft) }
         }

@@ -72,7 +72,7 @@ fun CalendarScreen(
     onOpen: (Long) -> Unit,
     contentPadding: PaddingValues,
 ) {
-    var filter by rememberSaveable { mutableStateOf(DayFilter.Todo) }
+    var filter by rememberSaveable { mutableStateOf(DayFilter.All) }
     var pickMonth by remember { mutableStateOf(false) }
     val today = LocalDate.now()
     val origin = remember { today.minusDays(DAYS_BACK) }
@@ -116,6 +116,9 @@ fun CalendarScreen(
             modifier = Modifier.padding(top = 8.dp),
         ) {
             items(DayFilter.entries) { f -> FilterPill(f.label, f == filter, { filter = f }) }
+            if (selected != today) {
+                item { FilterPill("Today", false, { onSelect(today) }) }
+            }
         }
 
         val dayTasks = tasks.filter { t ->
@@ -164,6 +167,7 @@ private fun HeaderArrow(icon: Int, label: String, onClick: () -> Unit) {
 @Composable
 private fun DateChip(day: LocalDate, selected: Boolean, isToday: Boolean, hasTasks: Boolean, onClick: () -> Unit) {
     val primary = MaterialTheme.colorScheme.primary
+    val primaryFg = UpColors.OnPrimarySoft
     val fg = if (selected) Color.White else UpColors.Text
     Column(
         Modifier
@@ -179,12 +183,12 @@ private fun DateChip(day: LocalDate, selected: Boolean, isToday: Boolean, hasTas
         verticalArrangement = Arrangement.Center,
     ) {
         Text(day.month.getDisplayName(TextStyle.SHORT, Locale.ENGLISH), style = UpType.caption, color = fg)
-        Text("${day.dayOfMonth}", style = UpType.title, color = if (isToday && !selected) primary else fg)
+        Text("${day.dayOfMonth}", style = UpType.title, color = if (isToday && !selected) primaryFg else fg)
         Text(day.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.ENGLISH), style = UpType.caption, color = fg)
         Spacer(Modifier.height(3.dp))
         Box(
             Modifier.size(4.dp).clip(CircleShape)
-                .background(if (hasTasks) (if (selected) Color.White else primary) else Color.Transparent),
+                .background(if (hasTasks) (if (selected) Color.White else primaryFg) else Color.Transparent),
         )
     }
 }

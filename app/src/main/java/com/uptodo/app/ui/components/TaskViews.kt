@@ -171,6 +171,17 @@ fun TaskCard(item: TaskWithDetails, onToggle: () -> Unit, onClick: () -> Unit, m
                     formatDue(t.dueAt), style = UpType.caption, color = UpColors.TimeAccent,
                     maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
                 )
+                if (item.subtasks.isNotEmpty()) {
+                    val doneSub = item.subtasks.count { it.done }
+                    Row(
+                        Modifier.padding(start = 6.dp).clip(ShapePill).background(UpColors.Surface2).padding(horizontal = 6.dp, vertical = 2.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(3.dp),
+                    ) {
+                        UpIcon(R.drawable.ic_outline_hierarchy, size = 11.dp, tint = UpColors.TextMuted)
+                        Text("$doneSub/${item.subtasks.size}", style = UpType.micro, color = UpColors.TextMuted)
+                    }
+                }
                 t.priority?.let { PriorityChip(it, Modifier.padding(start = 6.dp)) }
                 TaskStatusPill(item, Modifier.padding(start = 6.dp))
             }
@@ -230,7 +241,7 @@ fun BottomNav(current: Tab, onSelect: (Tab) -> Unit, onAdd: () -> Unit, modifier
 @Composable
 private fun NavItem(tab: Tab, current: Tab, onSelect: (Tab) -> Unit, modifier: Modifier) {
     val selected = tab == current
-    val primary = MaterialTheme.colorScheme.primary
+    val fg = UpColors.OnPrimarySoft
     Column(
         modifier
             .clip(RoundedCornerShape(12.dp))
@@ -241,11 +252,11 @@ private fun NavItem(tab: Tab, current: Tab, onSelect: (Tab) -> Unit, modifier: M
     ) {
         UpIcon(
             if (selected) tab.selectedIcon else tab.icon,
-            tint = primary,
-            modifier = if (selected) Modifier.dropShadow(CircleShape, Shadow(radius = 8.dp, color = primary.copy(alpha = 0.25f), offset = DpOffset(0.dp, 5.dp))) else Modifier,
+            tint = fg,
+            modifier = if (selected) Modifier.dropShadow(CircleShape, Shadow(radius = 8.dp, color = fg.copy(alpha = 0.25f), offset = DpOffset(0.dp, 5.dp))) else Modifier,
         )
         Spacer(Modifier.height(3.dp))
-        Box(Modifier.size(width = 14.dp, height = 3.dp).clip(CircleShape).background(if (selected) primary else Color.Transparent))
+        Box(Modifier.size(width = 14.dp, height = 3.dp).clip(CircleShape).background(if (selected) fg else Color.Transparent))
     }
 }
 
@@ -296,7 +307,7 @@ fun AddTaskSheet(
             Spacer(Modifier.height(10.dp))
             UpTextField(
                 draft.description, { v -> onChange { it.copy(description = v) } }, "Description",
-                background = Color.Transparent, height = 52.dp, singleLine = false,
+                background = Color.Transparent, height = 52.dp, maxHeight = 140.dp, singleLine = false,
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
                 imeAction = ImeAction.Default,
             )
@@ -333,7 +344,12 @@ fun AddTaskSheet(
     }
 
     when (modal) {
-        "time" -> DateTimeFlow(draft.dueAt, onDismiss = { modal = null }, onPicked = { v -> onChange { it.copy(dueAt = v) }; modal = null })
+        "time" -> DateTimeFlow(
+            draft.dueAt,
+            onDismiss = { modal = null },
+            onPicked = { v -> onChange { it.copy(dueAt = v) }; modal = null },
+            onClear = { onChange { it.copy(dueAt = null) }; modal = null },
+        )
         "category" -> CategoryDialog(
             categories, draft.categoryId,
             onDismiss = { modal = null },

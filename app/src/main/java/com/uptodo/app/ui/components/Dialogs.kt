@@ -81,7 +81,8 @@ fun UpDialog(
 ) {
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         val view = LocalView.current
-        SideEffect { (view.parent as? DialogWindowProvider)?.window?.setDimAmount(0.74f) }
+        val dim = if (UpColors.IsDark) 0.74f else 0.45f
+        SideEffect { (view.parent as? DialogWindowProvider)?.window?.setDimAmount(dim) }
         Column(
             Modifier
                 .padding(horizontal = 22.dp)
@@ -166,32 +167,47 @@ fun ChoiceDialog(title: String, options: List<String>, selected: Int, onDismiss:
     }
 }
 
-/** "Task Priority" modal: a 4-column grid of 1–10 flags, selected tile in primary. */
+/** "Task Priority" modal: a 4-column grid of 1–10 flags plus "None", selected tile in primary. */
 @Composable
-fun PriorityDialog(initial: Int?, onDismiss: () -> Unit, onSave: (Int) -> Unit, confirmText: String = "Save", title: String = "Task Priority") {
-    var selected by remember { mutableStateOf(initial ?: 1) }
+fun PriorityDialog(initial: Int?, onDismiss: () -> Unit, onSave: (Int?) -> Unit, confirmText: String = "Save", title: String = "Task Priority") {
+    var selected by remember { mutableStateOf(initial) }
     UpDialog(title, onDismiss, confirmText, onConfirm = { onSave(selected) }) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 3.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            (1..10).chunked(4).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(16.dp), modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 3.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            (1..10).chunked(4).forEachIndexed { rowIdx, row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
                     row.forEach { p ->
+                        val isSel = p == selected
                         Column(
                             Modifier
                                 .weight(1f)
-                                .height(64.dp)
+                                .height(60.dp)
                                 .clip(ShapeCard)
-                                .background(if (p == selected) MaterialTheme.colorScheme.primary else UpColors.PrimarySoft)
-                                .clickable { selected = p },
+                                .background(if (isSel) MaterialTheme.colorScheme.primary else UpColors.PrimarySoft)
+                                .clickable { selected = if (isSel) null else p },
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Center,
                         ) {
-                            val fg = if (p == selected) Color.White else UpColors.OnPrimarySoft
-                            UpIcon(R.drawable.ic_outline_flag, tint = fg)
+                            val fg = if (isSel) Color.White else UpColors.OnPrimarySoft
+                            UpIcon(R.drawable.ic_outline_flag, tint = fg, size = 20.dp)
                             Spacer(Modifier.height(4.dp))
                             Text("$p", style = UpType.label, color = fg)
                         }
                     }
-                    repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
+                    if (rowIdx == 2) {
+                        val isNone = selected == null
+                        Row(
+                            Modifier
+                                .weight(2f)
+                                .height(60.dp)
+                                .clip(ShapeCard)
+                                .background(if (isNone) MaterialTheme.colorScheme.primary else UpColors.PrimarySoft)
+                                .clickable { selected = null },
+                            horizontalArrangement = Arrangement.Center,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text("None", style = UpType.label, color = if (isNone) Color.White else UpColors.OnPrimarySoft)
+                        }
+                    }
                 }
             }
         }
@@ -249,8 +265,9 @@ fun CategoryDialog(
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                     row.forEach { c ->
                         if (c == null) {
+                            val addAccent = Color(0xFF1FAF8A)
                             CategoryTile(
-                                "Create New", R.drawable.cat_add, Color(0xFF80FFD1), Color(0xFF00A369),
+                                "Create New", R.drawable.cat_add, UpColors.tint(addAccent), UpColors.onTint(addAccent),
                                 selected = false, onClick = onCreateNew, modifier = Modifier.width(80.dp),
                             )
                         } else {
@@ -287,7 +304,13 @@ fun DayOfWeek.isWeekend() = this == DayOfWeek.SATURDAY || this == DayOfWeek.SUND
 
 /** Month calendar modal. */
 @Composable
-fun CalendarDialog(initial: LocalDate, confirmText: String, onDismiss: () -> Unit, onConfirm: (LocalDate) -> Unit) {
+fun CalendarDialog(
+    initial: LocalDate,
+    confirmText: String,
+    onDismiss: () -> Unit,
+    onClear: (() -> Unit)? = null,
+    onConfirm: (LocalDate) -> Unit,
+) {
     var selected by remember { mutableStateOf(initial) }
     var month by remember { mutableStateOf(YearMonth.from(initial)) }
     UpDialog(title = "", onDismiss = onDismiss, confirmText = confirmText, onConfirm = { onConfirm(selected) }, showDivider = false) {
@@ -341,11 +364,22 @@ fun CalendarDialog(initial: LocalDate, confirmText: String, onDismiss: () -> Uni
                                     },
                                 )
                                 if (day == today && !isSel) {
-                                    Box(Modifier.align(Alignment.BottomCenter).padding(bottom = 2.dp).size(3.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary))
+                                    Box(Modifier.align(Alignment.BottomCenter).padding(bottom = 2.dp).size(3.dp).clip(CircleShape).background(UpColors.OnPrimarySoft))
                                 }
                             }
                         }
                     }
+                }
+            }
+            if (onClear != null) {
+                Spacer(Modifier.height(8.dp))
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    Text(
+                        "Clear date",
+                        style = UpType.bodySm,
+                        color = UpColors.Error,
+                        modifier = Modifier.clip(ShapePill).clickable(onClick = onClear).padding(horizontal = 12.dp, vertical = 6.dp),
+                    )
                 }
             }
         }
@@ -429,13 +463,19 @@ fun TimeDialog(initial: LocalTime, confirmText: String, onDismiss: () -> Unit, o
 
 /** Date then time, as in the design: Calendar → "Choose Time" → time wheels → Save. */
 @Composable
-fun DateTimeFlow(initial: Long?, onDismiss: () -> Unit, onPicked: (Long) -> Unit, finalText: String = "Save") {
+fun DateTimeFlow(
+    initial: Long?,
+    onDismiss: () -> Unit,
+    onPicked: (Long) -> Unit,
+    finalText: String = "Save",
+    onClear: (() -> Unit)? = null,
+) {
     val zone = java.time.ZoneId.systemDefault()
     val start = initial?.let { java.time.Instant.ofEpochMilli(it).atZone(zone).toLocalDateTime() }
         ?: java.time.LocalDateTime.now().plusHours(1).withMinute(0)
     var date by remember { mutableStateOf<LocalDate?>(null) }
     if (date == null) {
-        CalendarDialog(start.toLocalDate(), "Choose Time", onDismiss) { date = it }
+        CalendarDialog(start.toLocalDate(), "Choose Time", onDismiss, onClear = if (initial != null) onClear else null) { date = it }
     } else {
         TimeDialog(start.toLocalTime(), finalText, onDismiss = { date = null }) { t ->
             onPicked(date!!.atTime(t).atZone(zone).toInstant().toEpochMilli())

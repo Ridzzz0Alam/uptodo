@@ -59,7 +59,6 @@ import com.uptodo.app.R
 import com.uptodo.app.data.FocusSessionEntity
 import com.uptodo.app.ui.components.ConfirmDialog
 import com.uptodo.app.ui.components.DropdownChip
-import com.uptodo.app.ui.components.PageTitle
 import com.uptodo.app.ui.components.PrimaryButton
 import com.uptodo.app.ui.components.ShapeCard
 import com.uptodo.app.ui.components.ShapePill
@@ -69,7 +68,6 @@ import com.uptodo.app.ui.components.upCard
 import com.uptodo.app.ui.theme.UpDimens
 import androidx.compose.foundation.shape.CircleShape
 import com.uptodo.app.ui.components.UpIcon
-import com.uptodo.app.ui.components.isWeekend
 import com.uptodo.app.ui.components.short
 import com.uptodo.app.ui.theme.UpColors
 import com.uptodo.app.ui.theme.UpType
@@ -207,34 +205,55 @@ private fun WeeklyOverview(sessions: List<FocusSessionEntity>, runningSince: Lon
                 }
             }
         }
-        Spacer(Modifier.height(24.dp))
-        val chartHeight = 190.dp
+        Spacer(Modifier.height(20.dp))
+        val barAreaHeight = 172.dp
+        val labelHeight = 18.dp
+        val primaryFg = UpColors.OnPrimarySoft
         Row(Modifier.fillMaxWidth()) {
-            Column(Modifier.height(chartHeight), verticalArrangement = Arrangement.SpaceBetween) {
+            Column(
+                Modifier.padding(top = labelHeight).height(barAreaHeight),
+                verticalArrangement = Arrangement.SpaceBetween,
+            ) {
                 (maxHours downTo 1).forEach { Text("${it}h", style = UpType.caption, color = UpColors.TextMuted) }
                 Spacer(Modifier.height(1.dp))
             }
-            Spacer(Modifier.width(10.dp))
-            Row(Modifier.weight(1f).height(chartHeight), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.Bottom) {
+            Spacer(Modifier.width(8.dp))
+            Row(Modifier.weight(1f).height(barAreaHeight + labelHeight), verticalAlignment = Alignment.Bottom) {
                 days.forEachIndexed { i, d ->
                     val fraction = (totals[i] / (maxHours * 3_600_000f)).coerceIn(0f, 1f)
-                    Column(Modifier.width(28.dp).fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Bottom) {
-                        if (totals[i] >= 60_000) Text(formatDuration(totals[i]), style = UpType.caption.copy(fontSize = 10.sp), maxLines = 1, softWrap = false)
-                        Box(
-                            Modifier.width(22.dp).fillMaxHeight(fraction * 0.88f).clip(ShapePill)
-                                .background(if (d == today) primary else UpColors.ChartBar),
-                        )
+                    Column(
+                        Modifier.weight(1f).fillMaxHeight(),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Bottom,
+                    ) {
+                        Box(Modifier.height(labelHeight), contentAlignment = Alignment.BottomCenter) {
+                            if (totals[i] >= 60_000) {
+                                Text(
+                                    formatDuration(totals[i]),
+                                    style = UpType.caption.copy(fontSize = 9.sp, lineHeight = 12.sp),
+                                    color = if (d == today) primaryFg else UpColors.TextMuted,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                )
+                            }
+                        }
+                        Box(Modifier.height(barAreaHeight), contentAlignment = Alignment.BottomCenter) {
+                            Box(
+                                Modifier.width(22.dp).fillMaxHeight(fraction).clip(ShapePill)
+                                    .background(if (d == today) primary else UpColors.ChartBar),
+                            )
+                        }
                     }
                 }
             }
         }
         Box(Modifier.padding(start = 24.dp).fillMaxWidth().height(1.dp).background(UpColors.Border))
         Spacer(Modifier.height(6.dp))
-        Row(Modifier.fillMaxWidth().padding(start = 24.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
+        Row(Modifier.fillMaxWidth().padding(start = 24.dp)) {
             days.forEach { d ->
                 Text(
-                    d.dayOfWeek.short(), style = UpType.caption, color = if (d == today) MaterialTheme.colorScheme.primary else UpColors.TextMuted,
-                    textAlign = TextAlign.Center, modifier = Modifier.width(32.dp),
+                    d.dayOfWeek.short(), style = UpType.caption, color = if (d == today) primaryFg else UpColors.TextMuted,
+                    textAlign = TextAlign.Center, modifier = Modifier.weight(1f),
                 )
             }
         }
@@ -311,7 +330,7 @@ private fun AppUsage() {
                         context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${app.packageName}")))
                     },
                     contentAlignment = Alignment.Center,
-                ) { UpIcon(R.drawable.ic_outline_info_circle, tint = MaterialTheme.colorScheme.primary) }
+                ) { UpIcon(R.drawable.ic_outline_info_circle, tint = UpColors.OnPrimarySoft) }
             }
         }
     }

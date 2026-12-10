@@ -206,7 +206,7 @@ object UpType {
     val bodySm @Composable @ReadOnlyComposable get() = s(13.sp, FontWeight.Normal, 18.sp)
     val label @Composable @ReadOnlyComposable get() = s(14.sp, FontWeight.SemiBold, 18.sp)
     val caption @Composable @ReadOnlyComposable get() = s(11.sp, FontWeight.Normal, 14.sp)
-    val micro @Composable @ReadOnlyComposable get() = s(9.sp, FontWeight.Normal, 11.sp)
+    val micro @Composable @ReadOnlyComposable get() = s(11.sp, FontWeight.Medium, 14.sp)
     val button @Composable @ReadOnlyComposable get() = s(17.sp, FontWeight.SemiBold)
     val timer @Composable @ReadOnlyComposable get() = s(36.sp, FontWeight.SemiBold)
 }

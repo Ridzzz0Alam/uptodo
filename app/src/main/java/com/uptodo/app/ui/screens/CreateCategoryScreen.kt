@@ -50,15 +50,16 @@ import com.uptodo.app.ui.theme.UpColors
 import com.uptodo.app.ui.theme.UpDimens
 import com.uptodo.app.ui.components.ShapeTile
 import com.uptodo.app.ui.components.TopBar
-import com.uptodo.app.ui.components.upBackground
 import com.uptodo.app.ui.components.upCard
 import androidx.compose.foundation.border
 import com.uptodo.app.ui.theme.UpType
 
-/** Dark tint for a category's icon, like the design's (e.g. #21a300 on #ccff80). */
+/** High-contrast tint for a category's icon: dark saturated tint on light pastels, white on darker swatches. */
 fun iconColorFor(bg: Color): Color {
+    val argb = bg.toArgb()
+    if (ColorUtils.calculateLuminance(argb) <= 0.45) return Color.White
     val hsl = FloatArray(3)
-    ColorUtils.colorToHSL(bg.toArgb(), hsl)
+    ColorUtils.colorToHSL(argb, hsl)
     hsl[1] = 1f
     hsl[2] = 0.30f
     return Color(ColorUtils.HSLToColor(hsl))
@@ -73,7 +74,7 @@ fun CreateCategoryScreen(onCancel: () -> Unit, onCreate: (name: String, icon: St
     var pickIcon by remember { mutableStateOf(false) }
     val color = UpColors.CategorySwatches[colorIndex]
 
-    Column(Modifier.fillMaxSize().upBackground().statusBarsPadding().navigationBarsPadding().imePadding()) {
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding()) {
         TopBar("New Category", onBack = onCancel)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
             Column(Modifier.padding(horizontal = UpDimens.ScreenX)) {

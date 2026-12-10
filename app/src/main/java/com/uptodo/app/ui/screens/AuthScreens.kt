@@ -21,8 +21,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -60,10 +58,10 @@ import com.uptodo.app.ui.components.OrDivider
 import com.uptodo.app.ui.components.OutlineButton
 import com.uptodo.app.ui.components.PrimaryButton
 import com.uptodo.app.ui.components.plainClickable
-import com.uptodo.app.ui.components.upBackground
 import com.uptodo.app.ui.theme.UpColors
 import com.uptodo.app.ui.theme.UpDimens
 import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.text.font.FontWeight
 import com.uptodo.app.ui.theme.UpType
 import kotlinx.coroutines.delay
@@ -80,14 +78,14 @@ fun IntroScreen(onDone: () -> Unit) {
         onDone()
     }
     Column(
-        Modifier.fillMaxSize().upBackground().alpha(alpha),
+        Modifier.fillMaxSize().alpha(alpha),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
         Box(
             Modifier.size(96.dp).clip(RoundedCornerShape(28.dp)).background(MaterialTheme.colorScheme.primary),
             contentAlignment = Alignment.Center,
-        ) { Image(painterResource(R.drawable.img_app_logo), null, Modifier.size(width = 60.dp, height = 50.dp), colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(Color.White)) }
+        ) { Image(painterResource(R.drawable.img_app_logo), null, Modifier.size(width = 60.dp, height = 50.dp), colorFilter = ColorFilter.tint(Color.White)) }
         Spacer(Modifier.height(20.dp))
         Text("UpTodo", style = UpType.logo)
     }
@@ -97,7 +95,7 @@ fun IntroScreen(onDone: () -> Unit) {
 @Composable
 fun OnboardingScreen(onFinish: () -> Unit) {
     Column(
-        Modifier.fillMaxSize().upBackground().statusBarsPadding().navigationBarsPadding().padding(horizontal = UpDimens.ScreenX),
+        Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(horizontal = UpDimens.ScreenX),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(Modifier.weight(1f).fillMaxWidth().padding(top = 24.dp), contentAlignment = Alignment.Center) {
@@ -121,19 +119,19 @@ fun OnboardingScreen(onFinish: () -> Unit) {
 @Composable
 fun StartScreen(onLogin: () -> Unit, onRegister: () -> Unit) {
     Column(
-        Modifier.fillMaxSize().upBackground().statusBarsPadding().navigationBarsPadding().padding(horizontal = UpDimens.ScreenX),
+        Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(horizontal = UpDimens.ScreenX),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Spacer(Modifier.weight(1f))
         Box(
             Modifier.size(80.dp).clip(RoundedCornerShape(24.dp)).background(MaterialTheme.colorScheme.primary),
             contentAlignment = Alignment.Center,
-        ) { Image(painterResource(R.drawable.img_app_logo), null, Modifier.size(width = 50.dp, height = 42.dp), colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(Color.White)) }
+        ) { Image(painterResource(R.drawable.img_app_logo), null, Modifier.size(width = 50.dp, height = 42.dp), colorFilter = ColorFilter.tint(Color.White)) }
         Spacer(Modifier.height(28.dp))
         Text("Welcome to UpTodo", style = UpType.display, textAlign = TextAlign.Center)
         Spacer(Modifier.height(14.dp))
         Text(
-            "Please login to your account or create new account to continue",
+            "Sign in or create an account to continue",
             style = UpType.body.copy(lineHeight = 20.sp), color = UpColors.TextMuted, textAlign = TextAlign.Center,
             modifier = Modifier.padding(horizontal = 20.dp),
         )
@@ -171,7 +169,6 @@ private fun AuthScaffold(title: String, onBack: () -> Unit, content: @Composable
     Column(
         Modifier
             .fillMaxSize()
-            .upBackground()
             .statusBarsPadding()
             .navigationBarsPadding()
             .imePadding()
@@ -208,7 +205,7 @@ private fun FooterLink(prefix: String, link: String, onClick: () -> Unit) {
     Text(
         buildAnnotatedString {
             withStyle(SpanStyle(color = UpColors.TextMuted)) { append("$prefix ") }
-            withStyle(SpanStyle(color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)) { append(link) }
+            withStyle(SpanStyle(color = UpColors.OnPrimarySoft, fontWeight = FontWeight.SemiBold)) { append(link) }
         },
         style = UpType.bodySm,
         textAlign = TextAlign.Center,
@@ -251,9 +248,10 @@ fun LoginScreen(
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Image(painterResource(R.drawable.img_fingerprint), null, Modifier.size(28.dp))
+                val fg = UpColors.OnPrimarySoft
+                Image(painterResource(R.drawable.img_fingerprint), null, Modifier.size(28.dp), colorFilter = ColorFilter.tint(fg))
                 Spacer(Modifier.width(10.dp))
-                Text("Login with fingerprint", style = UpType.body, color = MaterialTheme.colorScheme.primary)
+                Text("Login with fingerprint", style = UpType.body, color = fg)
             }
         }
         SocialButtons("Login")
