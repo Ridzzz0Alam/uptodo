@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Converted from task-management-ui/task-ui/assets/icons/bold-user-octagon.svg -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="20" android:viewportHeight="20">
+    <group android:translateX="2.433" android:translateY="1.667">
+        <path android:fillColor="#FF000000" android:pathData="M13.825 3.208L8.875 0.35C8.067 -0.117 7.067 -0.117 6.25 0.35L1.308 3.208C0.5 3.675 0 4.542 0 5.483L0 11.183C0 12.117 0.5 12.983 1.308 13.458L6.258 16.317C7.067 16.783 8.067 16.783 8.883 16.317L13.833 13.458C14.642 12.992 15.142 12.125 15.142 11.183L15.142 5.483C15.133 4.542 14.633 3.683 13.825 3.208Z" android:fillAlpha="0.40"/>
+        <path android:fillColor="#FF000000" android:pathData="M7.567 4.45C8.642 4.45 9.508 5.317 9.508 6.392C9.508 7.467 8.642 8.333 7.567 8.333C6.492 8.333 5.625 7.467 5.625 6.392C5.625 5.325 6.492 4.45 7.567 4.45Z"/>
+        <path android:fillColor="#FF000000" android:pathData="M9.8 12.217L5.333 12.217C4.658 12.217 4.267 11.467 4.642 10.908C5.208 10.067 6.308 9.5 7.567 9.5C8.825 9.5 9.925 10.067 10.492 10.908C10.867 11.458 10.467 12.217 9.8 12.217Z"/>
+    </group>
+</vector>

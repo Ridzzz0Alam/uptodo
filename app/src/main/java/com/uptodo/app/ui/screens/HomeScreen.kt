@@ -2,47 +2,63 @@ package com.uptodo.app.ui.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.dropShadow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import com.uptodo.app.R
 import com.uptodo.app.data.TaskWithDetails
 import com.uptodo.app.data.UserState
 import com.uptodo.app.ui.components.Avatar
 import com.uptodo.app.ui.components.DropdownChip
-import com.uptodo.app.ui.components.PageTitle
+import com.uptodo.app.ui.components.ProgressRing
+import com.uptodo.app.ui.components.SectionTitle
 import com.uptodo.app.ui.components.TaskCard
 import com.uptodo.app.ui.components.UpIcon
 import com.uptodo.app.ui.components.UpTextField
 import com.uptodo.app.ui.components.plainClickable
 import com.uptodo.app.ui.components.toLocalDate
 import com.uptodo.app.ui.theme.UpColors
+import com.uptodo.app.ui.theme.UpDimens
 import com.uptodo.app.ui.theme.UpType
+import kotlinx.coroutines.launch
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.temporal.TemporalAdjusters
@@ -68,7 +84,7 @@ private fun TaskWithDetails.matchesPending(f: PendingFilter, today: LocalDate): 
     }
 }
 
-/** 15 & 22 Home ("Index"): search, pending and completed task lists, or the empty state. */
+/** Home: greeting, today's progress card, search, pending and completed task lists. */
 @Composable
 fun HomeScreen(
     user: UserState,
@@ -87,24 +103,36 @@ fun HomeScreen(
     var doneMenu by remember { mutableStateOf(false) }
     val sort = SortMode.entries.firstOrNull { it.key == user.sort } ?: SortMode.Time
     val today = LocalDate.now()
+    val listState = rememberLazyListState()
+    val scope = rememberCoroutineScope()
+    val primary = MaterialTheme.colorScheme.primary
 
-    Column(Modifier.fillMaxSize().background(UpColors.Bg)) {
-        Box(Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(top = 13.dp, bottom = 15.dp), contentAlignment = Alignment.Center) {
-            PageTitle("Index")
-            Box(Modifier.align(Alignment.CenterStart)) {
-                Box(Modifier.size(42.dp).clip(CircleShape).plainClickable { sortMenu = true }, contentAlignment = Alignment.Center) {
-                    UpIcon(R.drawable.ic_outline_sort)
-                }
+    Column(Modifier.fillMaxSize()) {
+        // Header: avatar, greeting and name, sort menu.
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = UpDimens.ScreenX).padding(top = 16.dp, bottom = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Avatar(user.avatarPath, user.avatarVersion, user.displayName, 46.dp, Modifier.plainClickable(onClick = onProfile))
+            Spacer(Modifier.width(16.dp))
+            Column(Modifier.weight(1f)) {
+                Text("Hello!", style = UpType.body)
+                Text(user.displayName.ifBlank { "there" }, style = UpType.title, maxLines = 1)
+            }
+            Box {
+                Box(
+                    Modifier.size(40.dp).clip(CircleShape).clickable { sortMenu = true }.semantics { contentDescription = "Sort tasks" },
+                    contentAlignment = Alignment.Center,
+                ) { UpIcon(R.drawable.ic_outline_sort) }
                 DropdownMenu(sortMenu, onDismissRequest = { sortMenu = false }, containerColor = UpColors.Surface) {
                     SortMode.entries.forEach { m ->
                         DropdownMenuItem(
-                            text = { Text(m.label, style = UpType.body, color = if (m == sort) androidx.compose.material3.MaterialTheme.colorScheme.primary else UpColors.Text) },
+                            text = { Text(m.label, style = UpType.body, color = if (m == sort) primary else UpColors.Text) },
                             onClick = { onSort(m); sortMenu = false },
                         )
                     }
                 }
             }
-            Avatar(user.avatarPath, user.avatarVersion, user.displayName, 42.dp, Modifier.align(Alignment.CenterEnd).plainClickable(onClick = onProfile))
         }
 
         if (tasks == null) return@Column
@@ -119,20 +147,44 @@ fun HomeScreen(
         val done = visible.filter { it.task.completed && (doneFilter == DoneFilter.All || it.task.completedAt?.toLocalDate() == today) }
             .sortedByDescending { it.task.completedAt }
 
+        // Today's progress: tasks due today (or overdue) plus those completed today.
+        val todayTasks = tasks.filter {
+            val due = it.task.dueAt?.toLocalDate()
+            if (it.task.completed) it.task.completedAt?.toLocalDate() == today || due == today else due == null || due <= today
+        }
+        val todayDone = todayTasks.count { it.task.completed }
+
         LazyColumn(
             Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 24.dp, end = 24.dp, bottom = contentPadding.calculateBottomPadding() + 16.dp),
+            state = listState,
+            contentPadding = PaddingValues(start = UpDimens.ScreenX, end = UpDimens.ScreenX, top = 8.dp, bottom = contentPadding.calculateBottomPadding() + 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             item {
-                UpTextField(query, { query = it }, "Search for your task...", leadingIcon = R.drawable.ic_outline_search_normal, imeAction = androidx.compose.ui.text.input.ImeAction.Search)
+                ProgressHeroCard(todayDone, todayTasks.size) {
+                    pendingFilter = PendingFilter.Today
+                    query = ""
+                    scope.launch { listState.animateScrollToItem(3) }
+                }
             }
             item {
-                Box(Modifier.padding(top = 4.dp)) {
-                    DropdownChip(pendingFilter.label, { pendingMenu = true })
-                    DropdownMenu(pendingMenu, { pendingMenu = false }, containerColor = UpColors.Surface) {
-                        PendingFilter.entries.forEach { f ->
-                            DropdownMenuItem(text = { Text(f.label, style = UpType.body) }, onClick = { pendingFilter = f; pendingMenu = false })
+                UpTextField(
+                    query, { query = it }, "Search for your task...",
+                    leadingIcon = R.drawable.ic_outline_search_normal,
+                    imeAction = androidx.compose.ui.text.input.ImeAction.Search,
+                )
+            }
+            item {
+                SectionTitle("Tasks", pending.size, Modifier.padding(top = 8.dp)) {
+                    Box {
+                        DropdownChip(pendingFilter.label, { pendingMenu = true })
+                        DropdownMenu(pendingMenu, { pendingMenu = false }, containerColor = UpColors.Surface) {
+                            PendingFilter.entries.forEach { f ->
+                                DropdownMenuItem(
+                                    text = { Text(f.label, style = UpType.body, color = if (f == pendingFilter) primary else UpColors.Text) },
+                                    onClick = { pendingFilter = f; pendingMenu = false },
+                                )
+                            }
                         }
                     }
                 }
@@ -144,7 +196,7 @@ fun HomeScreen(
                         q.isNotEmpty() && others == 0 -> Text("No matching tasks.", style = UpType.bodySm, color = UpColors.TextMuted)
                         others > 0 -> Text(
                             "Nothing ${pendingFilter.label.lowercase()}. Show all $others pending task${if (others == 1) "" else "s"}",
-                            style = UpType.bodySm, color = androidx.compose.material3.MaterialTheme.colorScheme.primary,
+                            style = UpType.bodySm, color = primary,
                             modifier = Modifier.plainClickable { pendingFilter = PendingFilter.All },
                         )
                         else -> Text("Nothing to do here. Tap + to add a task.", style = UpType.bodySm, color = UpColors.TextMuted)
@@ -155,11 +207,16 @@ fun HomeScreen(
                 TaskCard(t, onToggle = { onToggle(t) }, onClick = { onOpen(t.task.id) }, modifier = Modifier.animateItem())
             }
             item {
-                Box(Modifier.padding(top = 4.dp)) {
-                    DropdownChip(doneFilter.label, { doneMenu = true })
-                    DropdownMenu(doneMenu, { doneMenu = false }, containerColor = UpColors.Surface) {
-                        DoneFilter.entries.forEach { f ->
-                            DropdownMenuItem(text = { Text(f.label, style = UpType.body) }, onClick = { doneFilter = f; doneMenu = false })
+                SectionTitle("Completed", done.size, Modifier.padding(top = 8.dp)) {
+                    Box {
+                        DropdownChip(if (doneFilter == DoneFilter.Today) "Today" else "All", { doneMenu = true })
+                        DropdownMenu(doneMenu, { doneMenu = false }, containerColor = UpColors.Surface) {
+                            DoneFilter.entries.forEach { f ->
+                                DropdownMenuItem(
+                                    text = { Text(f.label, style = UpType.body, color = if (f == doneFilter) primary else UpColors.Text) },
+                                    onClick = { doneFilter = f; doneMenu = false },
+                                )
+                            }
                         }
                     }
                 }
@@ -174,13 +231,56 @@ fun HomeScreen(
     }
 }
 
+/** The kit's purple hero card: a message about today, "View Task" and a progress ring. */
+@Composable
+private fun ProgressHeroCard(done: Int, total: Int, onView: () -> Unit) {
+    val primary = MaterialTheme.colorScheme.primary
+    val progress = if (total == 0) 0f else done.toFloat() / total
+    val message = when {
+        total == 0 -> "No tasks for today.\nEnjoy your day!"
+        done == total -> "All of today’s tasks\nare done!"
+        progress >= 0.5f -> "Your today’s task\nalmost done!"
+        else -> "${total - done} of $total tasks\nleft for today"
+    }
+    val shape = RoundedCornerShape(24.dp)
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .dropShadow(shape, Shadow(radius = 20.dp, color = primary.copy(alpha = 0.25f), offset = DpOffset(0.dp, 8.dp), spread = (-4).dp))
+            .clip(shape)
+            .background(primary)
+            .padding(horizontal = 22.dp, vertical = 22.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(message, style = UpType.body, color = Color.White)
+            Spacer(Modifier.height(20.dp))
+            Box(
+                Modifier.clip(RoundedCornerShape(12.dp)).background(UpColors.PrimaryPale).clickable(onClick = onView)
+                    .padding(horizontal = 20.dp, vertical = 10.dp),
+            ) { Text("View Task", style = UpType.label, color = primary) }
+        }
+        Spacer(Modifier.width(12.dp))
+        ProgressRing(
+            progress, color = UpColors.PrimaryPale, size = 76.dp, stroke = 7.dp,
+            track = Color.White.copy(alpha = 0.22f),
+            label = if (total == 0) "–" else "${(progress * 100).toInt()}%",
+            labelColor = Color.White, labelStyle = UpType.body,
+        )
+    }
+}
+
 @Composable
 private fun EmptyState(modifier: Modifier) {
-    Column(modifier.fillMaxWidth().padding(horizontal = 24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-        Image(painterResource(R.drawable.img_empty_state_home), null, Modifier.size(227.dp))
-        Spacer(Modifier.height(10.dp))
-        Text("What do you want to do today?", style = UpType.header, textAlign = TextAlign.Center)
-        Spacer(Modifier.height(10.dp))
-        Text("Tap + to add your tasks", style = UpType.body, textAlign = TextAlign.Center)
+    Column(
+        modifier.fillMaxWidth().padding(horizontal = UpDimens.ScreenX),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Image(painterResource(R.drawable.img_kit_onboarding), null, Modifier.height(260.dp))
+        Spacer(Modifier.height(16.dp))
+        Text("What do you want to do today?", style = UpType.title, textAlign = TextAlign.Center)
+        Spacer(Modifier.height(8.dp))
+        Text("Tap + to add your tasks", style = UpType.body, color = UpColors.TextMuted, textAlign = TextAlign.Center)
     }
 }

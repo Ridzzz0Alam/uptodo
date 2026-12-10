@@ -60,7 +60,11 @@ import com.uptodo.app.ui.components.OrDivider
 import com.uptodo.app.ui.components.OutlineButton
 import com.uptodo.app.ui.components.PrimaryButton
 import com.uptodo.app.ui.components.plainClickable
+import com.uptodo.app.ui.components.upBackground
 import com.uptodo.app.ui.theme.UpColors
+import com.uptodo.app.ui.theme.UpDimens
+import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.text.font.FontWeight
 import com.uptodo.app.ui.theme.UpType
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -76,71 +80,40 @@ fun IntroScreen(onDone: () -> Unit) {
         onDone()
     }
     Column(
-        Modifier.fillMaxSize().background(UpColors.Bg).alpha(alpha),
+        Modifier.fillMaxSize().upBackground().alpha(alpha),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Image(painterResource(R.drawable.img_app_logo), null, Modifier.size(width = 95.dp, height = 80.dp))
+        Box(
+            Modifier.size(96.dp).clip(RoundedCornerShape(28.dp)).background(MaterialTheme.colorScheme.primary),
+            contentAlignment = Alignment.Center,
+        ) { Image(painterResource(R.drawable.img_app_logo), null, Modifier.size(width = 60.dp, height = 50.dp), colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(Color.White)) }
         Spacer(Modifier.height(20.dp))
-        Text("UpTodo", style = UpType.logo, color = Color.White)
+        Text("UpTodo", style = UpType.logo)
     }
 }
 
-private data class OnboardingPage(val image: Int, val title: String, val body: String)
-
-private val pages = listOf(
-    OnboardingPage(R.drawable.img_onboarding_1_manage_tasks, "Manage your tasks", "You can easily manage all of your daily tasks in UpTodo for free"),
-    OnboardingPage(R.drawable.img_onboarding_2_daily_routine, "Create daily routine", "In UpTodo you can create your personalized routine to stay productive"),
-    OnboardingPage(R.drawable.img_onboarding_3_organize_tasks, "Organize your tasks", "You can organize your daily tasks by adding your tasks into separate categories"),
-)
-
-/** 02–04 Onboarding pager with Skip, Back and Next / Get Started. */
+/** Onboarding: the kit's "Let's Start" screen. */
 @Composable
 fun OnboardingScreen(onFinish: () -> Unit) {
-    val pager = rememberPagerState { pages.size }
-    val scope = rememberCoroutineScope()
-    Column(Modifier.fillMaxSize().background(UpColors.Bg).statusBarsPadding().navigationBarsPadding()) {
+    Column(
+        Modifier.fillMaxSize().upBackground().statusBarsPadding().navigationBarsPadding().padding(horizontal = UpDimens.ScreenX),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(Modifier.weight(1f).fillMaxWidth().padding(top = 24.dp), contentAlignment = Alignment.Center) {
+            Image(painterResource(R.drawable.img_kit_onboarding), null, Modifier.fillMaxWidth(0.82f))
+        }
+        Spacer(Modifier.height(24.dp))
+        Text("Task Management &\nTo-Do List", style = UpType.display, textAlign = TextAlign.Center)
+        Spacer(Modifier.height(20.dp))
         Text(
-            "SKIP", style = UpType.body, color = UpColors.TextDim,
-            modifier = Modifier.padding(start = 24.dp, top = 14.dp).plainClickable(onClick = onFinish).padding(vertical = 8.dp),
+            "This productive tool is designed to help you better manage your tasks conveniently!",
+            style = UpType.body.copy(lineHeight = 20.sp), color = UpColors.TextMuted, textAlign = TextAlign.Center,
+            modifier = Modifier.padding(horizontal = 18.dp),
         )
-        HorizontalPager(pager, Modifier.weight(1f)) { i ->
-            val p = pages[i]
-            Column(Modifier.fillMaxSize().padding(horizontal = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                    Image(painterResource(p.image), null, Modifier.fillMaxWidth(0.72f))
-                }
-                Spacer(Modifier.height(16.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    pages.indices.forEach { d ->
-                        Box(
-                            Modifier.size(width = 26.dp, height = 4.dp).clip(RoundedCornerShape(56.dp))
-                                .background(if (d == pager.currentPage) UpColors.Text else UpColors.TextMuted),
-                        )
-                    }
-                }
-                Spacer(Modifier.height(50.dp))
-                Text(p.title, style = UpType.display, textAlign = TextAlign.Center)
-                Spacer(Modifier.height(42.dp))
-                Text(p.body, style = UpType.body.copy(lineHeight = 24.sp), textAlign = TextAlign.Center, modifier = Modifier.padding(horizontal = 14.dp).height(72.dp))
-            }
-        }
-        Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 24.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                "BACK", style = UpType.body, color = UpColors.TextDim,
-                modifier = Modifier
-                    .alpha(if (pager.currentPage == 0) 0f else 1f)
-                    .plainClickable(enabled = pager.currentPage > 0) { scope.launch { pager.animateScrollToPage(pager.currentPage - 1) } }
-                    .padding(vertical = 12.dp),
-            )
-            Spacer(Modifier.weight(1f))
-            val last = pager.currentPage == pages.lastIndex
-            PrimaryButton(
-                if (last) "GET STARTED" else "NEXT",
-                onClick = { if (last) onFinish() else scope.launch { pager.animateScrollToPage(pager.currentPage + 1) } },
-                modifier = Modifier.width(if (last) 151.dp else 90.dp),
-            )
-        }
+        Spacer(Modifier.height(36.dp))
+        PrimaryButton("Let’s Start", onFinish, Modifier.fillMaxWidth(), trailingIcon = R.drawable.ic_kit_arrow_right)
+        Spacer(Modifier.height(32.dp))
     }
 }
 
@@ -148,21 +121,27 @@ fun OnboardingScreen(onFinish: () -> Unit) {
 @Composable
 fun StartScreen(onLogin: () -> Unit, onRegister: () -> Unit) {
     Column(
-        Modifier.fillMaxSize().background(UpColors.Bg).statusBarsPadding().navigationBarsPadding().padding(horizontal = 24.dp),
+        Modifier.fillMaxSize().upBackground().statusBarsPadding().navigationBarsPadding().padding(horizontal = UpDimens.ScreenX),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Spacer(Modifier.height(90.dp))
+        Spacer(Modifier.weight(1f))
+        Box(
+            Modifier.size(80.dp).clip(RoundedCornerShape(24.dp)).background(MaterialTheme.colorScheme.primary),
+            contentAlignment = Alignment.Center,
+        ) { Image(painterResource(R.drawable.img_app_logo), null, Modifier.size(width = 50.dp, height = 42.dp), colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(Color.White)) }
+        Spacer(Modifier.height(28.dp))
         Text("Welcome to UpTodo", style = UpType.display, textAlign = TextAlign.Center)
-        Spacer(Modifier.height(26.dp))
+        Spacer(Modifier.height(14.dp))
         Text(
             "Please login to your account or create new account to continue",
-            style = UpType.body.copy(lineHeight = 24.sp), textAlign = TextAlign.Center, modifier = Modifier.padding(horizontal = 20.dp),
+            style = UpType.body.copy(lineHeight = 20.sp), color = UpColors.TextMuted, textAlign = TextAlign.Center,
+            modifier = Modifier.padding(horizontal = 20.dp),
         )
-        Spacer(Modifier.weight(1f))
-        PrimaryButton("LOGIN", onLogin, Modifier.fillMaxWidth())
-        Spacer(Modifier.height(28.dp))
-        OutlineButton("CREATE ACCOUNT", onRegister, Modifier.fillMaxWidth())
-        Spacer(Modifier.height(40.dp))
+        Spacer(Modifier.weight(1.2f))
+        PrimaryButton("Login", onLogin, Modifier.fillMaxWidth())
+        Spacer(Modifier.height(16.dp))
+        OutlineButton("Create Account", onRegister, Modifier.fillMaxWidth())
+        Spacer(Modifier.height(32.dp))
     }
 }
 
@@ -192,18 +171,23 @@ private fun AuthScaffold(title: String, onBack: () -> Unit, content: @Composable
     Column(
         Modifier
             .fillMaxSize()
-            .background(UpColors.Bg)
+            .upBackground()
             .statusBarsPadding()
             .navigationBarsPadding()
             .imePadding()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 24.dp),
+            .padding(horizontal = UpDimens.ScreenX),
     ) {
-        Spacer(Modifier.height(4.dp))
-        BackButton(onBack)
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(8.dp))
+        BackButton(onBack, Modifier.offset(x = (-8).dp))
+        Spacer(Modifier.height(20.dp))
         Text(title, style = UpType.display)
-        Spacer(Modifier.height(40.dp))
+        Spacer(Modifier.height(8.dp))
+        Text(
+            if (title == "Login") "Welcome back! Sign in to see your tasks." else "Create an account to start organising your day.",
+            style = UpType.body, color = UpColors.TextMuted,
+        )
+        Spacer(Modifier.height(32.dp))
         content()
     }
 }
@@ -212,9 +196,9 @@ private fun AuthScaffold(title: String, onBack: () -> Unit, content: @Composable
 private fun SocialButtons(verb: String) {
     val context = LocalContext.current
     val notAvailable = { Toast.makeText(context, "$verb with a Google or Apple account isn't available yet. Use a username and password.", Toast.LENGTH_LONG).show() }
-    OrDivider(Modifier.padding(vertical = 28.dp))
+    OrDivider(Modifier.padding(vertical = 24.dp))
     OutlineButton("$verb with Google", notAvailable, Modifier.fillMaxWidth(), icon = R.drawable.brand_google)
-    Spacer(Modifier.height(20.dp))
+    Spacer(Modifier.height(16.dp))
     OutlineButton("$verb with Apple", notAvailable, Modifier.fillMaxWidth(), icon = R.drawable.brand_apple)
 }
 
@@ -224,9 +208,9 @@ private fun FooterLink(prefix: String, link: String, onClick: () -> Unit) {
     Text(
         buildAnnotatedString {
             withStyle(SpanStyle(color = UpColors.TextMuted)) { append("$prefix ") }
-            withStyle(SpanStyle(color = UpColors.Text)) { append(link) }
+            withStyle(SpanStyle(color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)) { append(link) }
         },
-        style = UpType.caption,
+        style = UpType.bodySm,
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth().plainClickable(onClick = onClick).padding(vertical = 8.dp),
     )
@@ -255,15 +239,15 @@ fun LoginScreen(
 
     AuthScaffold("Login", onBack) {
         LabeledField("Username", username, { username = it; error = null }, "Enter your Username")
-        Spacer(Modifier.height(25.dp))
+        Spacer(Modifier.height(16.dp))
         LabeledField("Password", password, { password = it; error = null }, "Enter your Password", password = true, imeAction = ImeAction.Done, onImeAction = submit)
         error?.let { Text(it, style = UpType.bodySm, color = UpColors.Error, modifier = Modifier.padding(top = 12.dp)) }
-        Spacer(Modifier.height(if (error == null) 69.dp else 36.dp))
+        Spacer(Modifier.height(if (error == null) 40.dp else 24.dp))
         PrimaryButton("Login", submit, Modifier.fillMaxWidth(), enabled = canSubmit)
         if (biometrics) {
             Spacer(Modifier.height(16.dp))
             Row(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(4.dp)).clickable { showBiometricPrompt(activity, onBiometricLogin) }.padding(vertical = 8.dp),
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(15.dp)).clickable { showBiometricPrompt(activity, onBiometricLogin) }.padding(vertical = 8.dp),
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -301,12 +285,12 @@ fun RegisterScreen(hasAccount: Boolean, onBack: () -> Unit, onRegister: (String,
 
     AuthScaffold("Register", onBack) {
         LabeledField("Username", username, { username = it; error = null }, "Enter your Username")
-        Spacer(Modifier.height(25.dp))
+        Spacer(Modifier.height(16.dp))
         LabeledField("Password", password, { password = it; error = null }, "Enter your Password", password = true)
-        Spacer(Modifier.height(25.dp))
+        Spacer(Modifier.height(16.dp))
         LabeledField("Confirm Password", confirm, { confirm = it; error = null }, "Confirm your Password", password = true, imeAction = ImeAction.Done, onImeAction = submit)
         error?.let { Text(it, style = UpType.bodySm, color = UpColors.Error, modifier = Modifier.padding(top = 12.dp)) }
-        Spacer(Modifier.height(if (error == null) 40.dp else 16.dp))
+        Spacer(Modifier.height(if (error == null) 32.dp else 16.dp))
         PrimaryButton("Register", submit, Modifier.fillMaxWidth(), enabled = canSubmit)
         SocialButtons("Register")
         FooterLink("Already have an account?", "Login", onLogin)

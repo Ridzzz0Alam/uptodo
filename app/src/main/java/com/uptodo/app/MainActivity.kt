@@ -45,6 +45,10 @@ import com.uptodo.app.ui.SessionViewModel
 import com.uptodo.app.ui.TasksViewModel
 import com.uptodo.app.ui.components.AddTaskSheet
 import com.uptodo.app.ui.components.BottomNav
+import com.uptodo.app.ui.components.BottomNavHeight
+import com.uptodo.app.ui.components.upBackground
+import com.uptodo.app.ui.theme.ThemeMode
+import com.uptodo.app.ui.theme.isDarkMode
 import com.uptodo.app.ui.components.Tab
 import com.uptodo.app.ui.screens.CalendarScreen
 import com.uptodo.app.ui.screens.CreateCategoryScreen
@@ -82,15 +86,22 @@ class MainActivity : FragmentActivity() {
             val session: SessionViewModel = viewModel()
             val user by session.user.collectAsStateWithLifecycle()
             splash.setKeepOnScreenCondition { !user.loaded }
+            val dark = isDarkMode(ThemeMode.entries.firstOrNull { it.name == user.themeMode } ?: ThemeMode.Light)
+            LaunchedEffect(dark) {
+                val t = android.graphics.Color.TRANSPARENT
+                val style = if (dark) SystemBarStyle.dark(t) else SystemBarStyle.light(t, t)
+                enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+            }
             UpTodoTheme(
                 primary = user.primaryColor?.let { Color(it) } ?: UpColors.DefaultPrimary,
-                font = AppFont.entries.firstOrNull { it.name == user.font } ?: AppFont.Lato,
+                font = AppFont.entries.firstOrNull { it.name == user.font } ?: AppFont.Lexend,
+                dark = dark,
             ) {
                 if (user.loaded) {
                     val openTask by pendingTaskId.collectAsStateWithLifecycle()
                     AppNavigation(session, openTask, onTaskOpened = { pendingTaskId.value = null })
                 } else {
-                    Box(Modifier.fillMaxSize().background(UpColors.Bg))
+                    Box(Modifier.fillMaxSize().upBackground())
                 }
             }
         }
@@ -151,7 +162,7 @@ private fun AppNavigation(session: SessionViewModel, openTask: Long?, onTaskOpen
 
     NavHost(
         nav, startDestination = Routes.INTRO,
-        modifier = Modifier.fillMaxSize().background(UpColors.Bg),
+        modifier = Modifier.fillMaxSize().upBackground(),
         enterTransition = { fadeIn() }, exitTransition = { fadeOut() },
         popEnterTransition = { fadeIn() }, popExitTransition = { fadeOut() },
     ) {
@@ -233,6 +244,7 @@ private fun AppNavigation(session: SessionViewModel, openTask: Long?, onTaskOpen
                 onBack = { nav.popBackStack() },
                 onPrimaryColor = session::setPrimaryColor,
                 onFont = { session.setFont(it.name) },
+                onThemeMode = { session.setThemeMode(it.name) },
                 onImportCalendar = tasksVm::importFromCalendar,
             )
         }
@@ -282,8 +294,8 @@ private fun MainShell(nav: NavHostController, session: SessionViewModel, tasksVm
         )
     }
 
-    val bottomPadding = PaddingValues(bottom = 116.dp)
-    Box(Modifier.fillMaxSize().background(UpColors.Bg)) {
+    val bottomPadding = PaddingValues(bottom = BottomNavHeight + 16.dp)
+    Box(Modifier.fillMaxSize().upBackground()) {
         Box(Modifier.fillMaxSize().statusBarsPadding()) {
             val list = tasks
             when (tab) {

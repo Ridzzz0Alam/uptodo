@@ -1,12 +1,33 @@
 # UpTodo — Progress
 
-Last updated: 2026-12-09
+Last updated: 2026-12-10
 
 ## Status
 The whole app from the design kit (`design/uptodo-ui/`, 50 screens) is built and running on the test phone
 (OnePlus 7, Android 12, wireless debugging). Debug build only; no release signing yet.
 
-## Done
+## Reskin (branch `reskin`, 2026-12-10)
+The UI now follows the task-management kit (`task-management-ui/task-ui/`) instead of the UpTodo kit,
+with every UpTodo feature kept. Changes from the kit, at the user's request:
+- Primary colour is blue `#2563EB`, not the kit's purple; all tints are derived from the app colour.
+- Light theme (the kit) is the default; a matching dark theme is kept. Settings > Theme: Light / Dark / Same as phone.
+
+Done:
+- [x] Tokens: palettes for light/dark, Lexend Deca (static Regular/SemiBold made from the Google Fonts variable font), kit type scale, radii, shadows
+- [x] Blurred colour-blob background, white cards with soft shadows, buttons with a coloured glow
+- [x] Kit icons converted (`ic_nav_*`, `ic_kit_*`); transparent onboarding illustration composed from the kit's 3D parts (`img_kit_onboarding`)
+- [x] Onboarding = kit "Let's Start"; Start, Login, Register restyled (labelled field cards)
+- [x] Home: greeting header, today's progress card, search, Tasks/Completed sections with count badges and filters, sort
+- [x] Task card: category + icon tile, title, time, priority pill, status pill (To-do / Overdue / Done), completion ring
+- [x] Calendar = kit Today's Tasks: 64×84 date chips, All / To do / Completed pills, month picker
+- [x] Task screen built from kit field rows; Add Task sheet, dialogs, Focus, Profile, Settings, About/FAQ, New Category restyled
+- [x] Bottom nav: tinted bar, two-tone/solid icons, raised "+" with glow
+
+Checked on the phone (light and dark): Home, Calendar, Focus, Profile, Settings, Task screen, Add Task sheet,
+priority/category/calendar dialogs; Onboarding, Start and Login via a temporary copy with its own data.
+Not checked on the phone: Register, New Category, change-password and image dialogs, About/FAQ.
+
+## Done (first build, UpTodo kit)
 
 ### Setup
 - [x] Design kit moved to `design/uptodo-ui/`; root `CLAUDE.md` points to it
@@ -50,7 +71,7 @@ sub-tasks, complete task, calendar, focus timer, profile, settings colour dialog
 - Avatar shows initials until a photo is picked (kit sample photos not used)
 - App language is English only; strings are hard-coded in Kotlin, not in `strings.xml`
 - Text fields use Compose's older value-based `BasicTextField` (deprecation warnings only)
-- Not a git repository yet
+- Git: github.com/Ridzzz0Alam/uptodo (`main` = first build, `reskin` = this UI)
 
 ## Next ideas
 - Test the untested flows above on the phone

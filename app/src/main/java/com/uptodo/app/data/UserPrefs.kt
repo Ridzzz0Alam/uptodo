@@ -28,6 +28,8 @@ data class UserState(
     val avatarVersion: Long = 0,
     val primaryColor: Long? = null,
     val font: String? = null,
+    /** ThemeMode name: Light, Dark or System. */
+    val themeMode: String? = null,
     /** Start of the running focus session (epoch millis), or null when focus mode is off. */
     val focusStartedAt: Long? = null,
     val sort: String = "time",
@@ -49,6 +51,7 @@ class UserPrefs(private val context: Context) {
         val avatarVersion = longPreferencesKey("avatar_version")
         val primary = longPreferencesKey("primary_color")
         val font = stringPreferencesKey("font")
+        val themeMode = stringPreferencesKey("theme_mode")
         val focusStartedAt = longPreferencesKey("focus_started_at")
         val dndPrevFilter = longPreferencesKey("dnd_prev_filter")
         val sort = stringPreferencesKey("sort")
@@ -66,6 +69,7 @@ class UserPrefs(private val context: Context) {
             avatarVersion = p[K.avatarVersion] ?: 0,
             primaryColor = p[K.primary],
             font = p[K.font],
+            themeMode = p[K.themeMode],
             focusStartedAt = p[K.focusStartedAt],
             sort = p[K.sort] ?: "time",
         )
@@ -126,6 +130,7 @@ class UserPrefs(private val context: Context) {
 
     suspend fun setPrimaryColor(argb: Long) = edit { it[K.primary] = argb }
     suspend fun setFont(name: String) = edit { it[K.font] = name }
+    suspend fun setThemeMode(name: String) = edit { it[K.themeMode] = name }
     suspend fun setSort(sort: String) = edit { it[K.sort] = sort }
 
     suspend fun setFocusStartedAt(at: Long?) = edit {

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Converted from task-management-ui/task-ui/assets/icons/bold-home.svg -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <group android:translateX="1.83" android:translateY="2">
+        <path android:fillColor="#FF000000" android:pathData="M19 6.01L12.45 0.77C11.17 -0.25 9.17 -0.26 7.9 0.76L1.35 6.01C0.41 6.76 -0.16 8.26 0.04 9.44L1.3 16.98C1.59 18.67 3.16 20 4.87 20L15.47 20C17.16 20 18.76 18.64 19.05 16.97L20.31 9.43C20.49 8.26 19.92 6.76 19 6.01ZM10.92 16C10.92 16.41 10.58 16.75 10.17 16.75C9.76 16.75 9.42 16.41 9.42 16L9.42 13C9.42 12.59 9.76 12.25 10.17 12.25C10.58 12.25 10.92 12.59 10.92 13L10.92 16Z"/>
+    </group>
+</vector>

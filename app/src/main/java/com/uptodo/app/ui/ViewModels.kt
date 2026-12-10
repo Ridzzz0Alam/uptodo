@@ -43,6 +43,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     suspend fun changePassword(old: String, new: String): String? = prefs.changePassword(old, new)
     fun setPrimaryColor(argb: Long) = viewModelScope.launch { prefs.setPrimaryColor(argb) }
     fun setFont(name: String) = viewModelScope.launch { prefs.setFont(name) }
+    fun setThemeMode(name: String) = viewModelScope.launch { prefs.setThemeMode(name) }
     fun setSort(sort: String) = viewModelScope.launch { prefs.setSort(sort) }
 
     /** Copies the picked picture into app storage, scaled down, and makes it the avatar. */

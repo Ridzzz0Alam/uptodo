@@ -24,6 +24,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -83,17 +84,17 @@ fun UpDialog(
         SideEffect { (view.parent as? DialogWindowProvider)?.window?.setDimAmount(0.74f) }
         Column(
             Modifier
-                .padding(horizontal = 24.dp)
+                .padding(horizontal = 22.dp)
                 .fillMaxWidth()
                 .imePadding()
-                .clip(Shape4)
+                .clip(RoundedCornerShape(24.dp))
                 .background(UpColors.Surface)
-                .padding(8.dp),
+                .padding(horizontal = 12.dp, vertical = 14.dp),
         ) {
             if (title.isNotEmpty()) {
-                Text(title, style = UpType.subtitle, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 2.dp, bottom = 10.dp))
+                Text(title, style = UpType.title, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 12.dp))
             }
-            if (showDivider) Box(Modifier.fillMaxWidth().padding(horizontal = 0.dp).height(1.dp).background(UpColors.Border))
+            if (showDivider) Box(Modifier.fillMaxWidth().padding(horizontal = 8.dp).height(1.dp).background(UpColors.Border))
             Column(Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 8.dp)) { content() }
             if (cancelText != null || confirmText != null) {
                 Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -118,7 +119,7 @@ fun ConfirmDialog(
     onCancel: () -> Unit = onDismiss,
 ) {
     UpDialog(title = title, onDismiss = onDismiss, confirmText = confirmText, onConfirm = onConfirm, cancelText = cancelText, onCancel = onCancel) {
-        Text(message, style = UpType.body.copy(lineHeight = 24.sp), textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp))
+        Text(message, style = UpType.body.copy(lineHeight = 22.sp), color = UpColors.TextMuted, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp))
     }
 }
 
@@ -154,7 +155,7 @@ fun ChoiceDialog(title: String, options: List<String>, selected: Int, onDismiss:
     UpDialog(title, onDismiss, "Save", onConfirm = { onSelect(current) }) {
         options.forEachIndexed { i, label ->
             Row(
-                Modifier.fillMaxWidth().clip(Shape4).clickable { current = i }.padding(horizontal = 8.dp, vertical = 12.dp),
+                Modifier.fillMaxWidth().clip(ShapeCard).clickable { current = i }.padding(horizontal = 8.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 CheckCircle(checked = i == current)
@@ -178,15 +179,16 @@ fun PriorityDialog(initial: Int?, onDismiss: () -> Unit, onSave: (Int) -> Unit, 
                             Modifier
                                 .weight(1f)
                                 .height(64.dp)
-                                .clip(Shape4)
-                                .background(if (p == selected) MaterialTheme.colorScheme.primary else UpColors.Surface2)
+                                .clip(ShapeCard)
+                                .background(if (p == selected) MaterialTheme.colorScheme.primary else UpColors.PrimarySoft)
                                 .clickable { selected = p },
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Center,
                         ) {
-                            UpIcon(R.drawable.ic_outline_flag)
+                            val fg = if (p == selected) Color.White else UpColors.OnPrimarySoft
+                            UpIcon(R.drawable.ic_outline_flag, tint = fg)
                             Spacer(Modifier.height(4.dp))
-                            Text("$p", style = UpType.body)
+                            Text("$p", style = UpType.label, color = fg)
                         }
                     }
                     repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
@@ -213,14 +215,14 @@ fun CategoryTile(
         Box(
             Modifier
                 .size(64.dp)
-                .clip(Shape4)
+                .clip(ShapeCard)
                 .background(color)
-                .let { if (selected) it.border(3.dp, Color.White, Shape4) else it }
+                .let { if (selected) it.border(3.dp, MaterialTheme.colorScheme.primary, ShapeCard) else it }
                 .combinedClickable(onClick = onClick, onLongClick = onLongClick),
             contentAlignment = Alignment.Center,
         ) { UpIcon(icon, tint = iconColor, size = 32.dp) }
         Spacer(Modifier.height(5.dp))
-        Text(name, style = UpType.label, maxLines = 1, textAlign = TextAlign.Center)
+        Text(name, style = UpType.bodySm, maxLines = 1, textAlign = TextAlign.Center)
     }
 }
 
@@ -317,12 +319,12 @@ fun CalendarDialog(initial: LocalDate, confirmText: String, onDismiss: () -> Uni
                         Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
                             Box(
                                 Modifier
-                                    .size(28.dp)
-                                    .clip(Shape6)
+                                    .size(32.dp)
+                                    .clip(ShapeTile)
                                     .background(
                                         when {
                                             isSel -> MaterialTheme.colorScheme.primary
-                                            inMonth -> UpColors.Surface2
+                                            inMonth -> UpColors.PrimarySoft
                                             else -> Color.Transparent
                                         },
                                     )
@@ -331,8 +333,12 @@ fun CalendarDialog(initial: LocalDate, confirmText: String, onDismiss: () -> Uni
                             ) {
                                 Text(
                                     "${day.dayOfMonth}",
-                                    style = UpType.caption.copy(fontWeight = FontWeight.Bold),
-                                    color = if (inMonth) UpColors.Text else UpColors.TextFaint,
+                                    style = UpType.caption.copy(fontWeight = FontWeight.SemiBold),
+                                    color = when {
+                                        isSel -> Color.White
+                                        inMonth -> UpColors.Text
+                                        else -> UpColors.TextFaint
+                                    },
                                 )
                                 if (day == today && !isSel) {
                                     Box(Modifier.align(Alignment.BottomCenter).padding(bottom = 2.dp).size(3.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary))
@@ -349,18 +355,18 @@ fun CalendarDialog(initial: LocalDate, confirmText: String, onDismiss: () -> Uni
 @Composable
 fun MonthHeader(month: YearMonth, onPrev: () -> Unit, onNext: () -> Unit, modifier: Modifier = Modifier, onTitleClick: (() -> Unit)? = null) {
     Row(modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(36.dp).clip(Shape4).clickable(onClick = onPrev), contentAlignment = Alignment.Center) {
-            UpIcon(R.drawable.ic_outline_arrow_left, size = 16.dp)
+        Box(Modifier.size(36.dp).clip(ShapeCard).clickable(onClick = onPrev), contentAlignment = Alignment.Center) {
+            UpIcon(R.drawable.ic_outline_arrow_left, size = 18.dp, tint = UpColors.OnPrimarySoft)
         }
         Column(
             Modifier.weight(1f).let { if (onTitleClick != null) it.plainClickable(onClick = onTitleClick) else it },
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text(month.month.getDisplayName(JTextStyle.FULL, Locale.ENGLISH).uppercase(), style = UpType.bodySm)
+            Text(month.month.getDisplayName(JTextStyle.FULL, Locale.ENGLISH), style = UpType.label)
             Text("${month.year}", style = UpType.caption.copy(fontSize = 10.sp, lineHeight = 15.sp), color = UpColors.TextMuted)
         }
-        Box(Modifier.size(36.dp).clip(Shape4).clickable(onClick = onNext), contentAlignment = Alignment.Center) {
-            UpIcon(R.drawable.ic_outline_arrow_right, size = 16.dp)
+        Box(Modifier.size(36.dp).clip(ShapeCard).clickable(onClick = onNext), contentAlignment = Alignment.Center) {
+            UpIcon(R.drawable.ic_outline_arrow_right, size = 18.dp, tint = UpColors.OnPrimarySoft)
         }
     }
 }
@@ -379,7 +385,7 @@ private fun Wheel(items: List<String>, initialIndex: Int, onSelected: (Int) -> U
     }
     LaunchedEffect(centered) { onSelected(centered % items.size) }
     Box(modifier.size(width = 64.dp, height = 64.dp + 14.dp), contentAlignment = Alignment.Center) {
-        Box(Modifier.size(64.dp).clip(Shape4).background(UpColors.Surface2))
+        Box(Modifier.size(64.dp).clip(ShapeCard).background(UpColors.PrimarySoft))
         LazyColumn(
             state = state,
             flingBehavior = rememberSnapFlingBehavior(state),
@@ -393,7 +399,7 @@ private fun Wheel(items: List<String>, initialIndex: Int, onSelected: (Int) -> U
                     Text(
                         items[i % items.size],
                         style = UpType.body.copy(fontWeight = FontWeight.SemiBold, fontSize = if (isCenter) 24.sp else 16.sp),
-                        color = if (isCenter) UpColors.Text else Color.White.copy(alpha = 0.1f),
+                        color = if (isCenter) UpColors.Text else UpColors.TextFaint.copy(alpha = 0.6f),
                     )
                 }
             }

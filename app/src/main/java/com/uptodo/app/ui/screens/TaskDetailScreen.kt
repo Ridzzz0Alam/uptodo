@@ -1,23 +1,26 @@
 package com.uptodo.app.ui.screens
 
 import android.widget.Toast
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -30,6 +33,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -43,22 +48,29 @@ import com.uptodo.app.ui.components.CategoryIcons
 import com.uptodo.app.ui.components.CheckCircle
 import com.uptodo.app.ui.components.ConfirmDialog
 import com.uptodo.app.ui.components.DateTimeFlow
+import com.uptodo.app.ui.components.IconTile
 import com.uptodo.app.ui.components.PrimaryButton
 import com.uptodo.app.ui.components.PriorityDialog
-import com.uptodo.app.ui.components.Shape4
+import com.uptodo.app.ui.components.SectionTitle
+import com.uptodo.app.ui.components.ShapeCard
 import com.uptodo.app.ui.components.SquareIconButton
+import com.uptodo.app.ui.components.TaskStatusPill
 import com.uptodo.app.ui.components.TextInputDialog
+import com.uptodo.app.ui.components.TopBar
 import com.uptodo.app.ui.components.UpDialog
 import com.uptodo.app.ui.components.UpIcon
 import com.uptodo.app.ui.components.UpTextField
 import com.uptodo.app.ui.components.ValuePill
 import com.uptodo.app.ui.components.formatDue
+import com.uptodo.app.ui.components.upBackground
+import com.uptodo.app.ui.components.upCard
 import com.uptodo.app.ui.theme.UpColors
+import com.uptodo.app.ui.theme.UpDimens
 import com.uptodo.app.ui.theme.UpType
 
 /**
- * 28–35 Task screen. Changes are collected in a draft and saved with "Edit Task";
- * sub-tasks and completion are saved right away.
+ * Task screen. Changes are collected in a draft and saved with "Save Changes";
+ * sub-tasks are saved right away.
  */
 @Composable
 fun TaskDetailScreen(
@@ -77,10 +89,11 @@ fun TaskDetailScreen(
     onDeleteCategory: (CategoryEntity) -> Unit,
 ) {
     if (details == null) {
-        Box(Modifier.fillMaxSize().background(UpColors.Bg))
+        Box(Modifier.fillMaxSize().upBackground())
         return
     }
     val context = LocalContext.current
+    val primary = MaterialTheme.colorScheme.primary
     var draft by remember(details.task.id) { mutableStateOf(details.task) }
     var modal by remember { mutableStateOf<String?>(null) }
     // Completion can also change from elsewhere (e.g. the list); keep it in sync.
@@ -94,90 +107,97 @@ fun TaskDetailScreen(
     val category = categories.firstOrNull { it.id == draft.categoryId }
     val changed = draft != details.task
 
-    Column(Modifier.fillMaxSize().background(UpColors.Bg).statusBarsPadding().navigationBarsPadding()) {
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 24.dp)) {
-            Spacer(Modifier.height(11.dp))
-            Row(Modifier.fillMaxWidth()) {
-                SquareIconButton(R.drawable.ic_close, onClose)
-                Spacer(Modifier.weight(1f))
-                SquareIconButton(R.drawable.ic_outline_repeat, {
-                    onDuplicate()
-                    Toast.makeText(context, "Task duplicated", Toast.LENGTH_SHORT).show()
-                })
-            }
-            Spacer(Modifier.height(13.dp))
-            Row(verticalAlignment = Alignment.Top) {
-                CheckCircle(draft.completed, Modifier.padding(top = 0.dp)) {
+    Column(Modifier.fillMaxSize().upBackground().statusBarsPadding().navigationBarsPadding()) {
+        TopBar("Task Details", onBack = onClose) {
+            SquareIconButton(R.drawable.ic_outline_repeat, {
+                onDuplicate()
+                Toast.makeText(context, "Task duplicated", Toast.LENGTH_SHORT).show()
+            }, Modifier.semantics { contentDescription = "Duplicate task" })
+        }
+        Column(
+            Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = UpDimens.ScreenX),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Spacer(Modifier.height(4.dp))
+            // Title card: completion ring, title, description, edit.
+            Row(Modifier.fillMaxWidth().upCard().padding(start = 6.dp, end = 6.dp, top = 12.dp, bottom = 16.dp), verticalAlignment = Alignment.Top) {
+                CheckCircle(draft.completed) {
                     val done = !draft.completed
                     draft = draft.copy(completed = done, completedAt = if (done) System.currentTimeMillis() else null)
                 }
-                Spacer(Modifier.width(5.dp))
-                Column(Modifier.weight(1f).padding(top = 5.dp)) {
+                Spacer(Modifier.width(6.dp))
+                Column(Modifier.weight(1f).padding(top = 6.dp)) {
                     Text(
-                        draft.title, style = UpType.header.copy(lineHeight = 26.sp),
+                        draft.title, style = UpType.title,
                         textDecoration = if (draft.completed) TextDecoration.LineThrough else null,
                     )
                     if (draft.description.isNotBlank()) {
-                        Spacer(Modifier.height(15.dp))
+                        Spacer(Modifier.height(8.dp))
                         Text(draft.description, style = UpType.body, color = UpColors.TextMuted)
                     }
+                    Spacer(Modifier.height(12.dp))
+                    TaskStatusPill(details.copy(task = draft))
                 }
-                Box(Modifier.size(48.dp).clip(Shape4).clickable { modal = "title" }, contentAlignment = Alignment.Center) {
-                    UpIcon(R.drawable.ic_outline_edit_2)
+                Box(
+                    Modifier.size(40.dp).clip(CircleShape).clickable { modal = "title" }.semantics { contentDescription = "Edit title" },
+                    contentAlignment = Alignment.Center,
+                ) { UpIcon(R.drawable.ic_outline_edit_2, tint = primary, size = 20.dp) }
+            }
+
+            FieldRow(R.drawable.ic_kit_time, primary, "Task Time", formatDue(draft.dueAt)) { modal = "time" }
+            if (category != null) {
+                FieldRow(CategoryIcons.res(category.icon), Color(category.iconColor), "Task Category", category.name, tileBg = Color(category.color)) { modal = "category" }
+            } else {
+                FieldRow(R.drawable.ic_outline_tag, primary, "Task Category", "None") { modal = "category" }
+            }
+            FieldRow(R.drawable.ic_outline_flag, primary, "Task Priority", draft.priority?.let { "Priority $it" } ?: "Default") { modal = "priority" }
+
+            SectionTitle("Sub-tasks", details.subtasks.size, Modifier.padding(top = 8.dp)) {
+                ValuePill(onClick = { modal = "subtask" }) {
+                    UpIcon(R.drawable.ic_kit_add, tint = UpColors.OnPrimarySoft, size = 16.dp)
+                    Text("Add", style = UpType.label, color = UpColors.OnPrimarySoft)
                 }
             }
-            Spacer(Modifier.height(38.dp))
-            DetailRow(R.drawable.ic_outline_timer, "Task Time :") {
-                ValuePill(onClick = { modal = "time" }) { Text(formatDue(draft.dueAt), style = UpType.caption) }
-            }
-            DetailRow(R.drawable.ic_outline_tag, "Task Category :") {
-                ValuePill(onClick = { modal = "category" }) {
-                    if (category != null) {
-                        UpIcon(CategoryIcons.res(category.icon), tint = Color(category.color), size = 24.dp)
-                        Text(category.name, style = UpType.caption)
-                    } else {
-                        Text("None", style = UpType.caption)
+            if (details.subtasks.isEmpty()) {
+                Text("Break this task into smaller steps.", style = UpType.bodySm, color = UpColors.TextMuted)
+            } else {
+                Column(Modifier.fillMaxWidth().upCard().padding(vertical = 4.dp)) {
+                    details.subtasks.forEach { s ->
+                        Row(
+                            Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { onUpdateSubTask(s.copy(done = !s.done)) }.padding(start = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            CheckCircle(s.done)
+                            Spacer(Modifier.width(4.dp))
+                            Text(
+                                s.title, style = UpType.body, modifier = Modifier.weight(1f),
+                                color = if (s.done) UpColors.TextMuted else UpColors.Text,
+                                textDecoration = if (s.done) TextDecoration.LineThrough else null,
+                            )
+                            Box(
+                                Modifier.size(44.dp).clip(CircleShape).clickable { onDeleteSubTask(s.id) }.semantics { contentDescription = "Delete sub-task" },
+                                contentAlignment = Alignment.Center,
+                            ) { UpIcon(R.drawable.ic_close, tint = UpColors.TextMuted, size = 18.dp) }
+                        }
                     }
                 }
             }
-            DetailRow(R.drawable.ic_outline_flag, "Task Priority :") {
-                ValuePill(onClick = { modal = "priority" }) { Text(draft.priority?.toString() ?: "Default", style = UpType.caption) }
-            }
-            DetailRow(R.drawable.ic_outline_hierarchy, "Sub - Task") {
-                ValuePill(onClick = { modal = "subtask" }) { Text("Add Sub - Task", style = UpType.caption) }
-            }
-            details.subtasks.forEach { s ->
-                Row(
-                    Modifier.fillMaxWidth().padding(start = 20.dp).clip(Shape4).clickable { onUpdateSubTask(s.copy(done = !s.done)) },
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    CheckCircle(s.done)
-                    Text(
-                        s.title, style = UpType.body, modifier = Modifier.weight(1f),
-                        color = if (s.done) UpColors.TextMuted else UpColors.Text,
-                        textDecoration = if (s.done) TextDecoration.LineThrough else null,
-                    )
-                    Box(Modifier.size(40.dp).clip(Shape4).clickable { onDeleteSubTask(s.id) }, contentAlignment = Alignment.Center) {
-                        UpIcon(R.drawable.ic_close, tint = UpColors.TextMuted, size = 18.dp)
-                    }
-                }
-            }
-            Spacer(Modifier.height(16.dp))
+
             Row(
-                Modifier.clip(Shape4).clickable { modal = "delete" }.padding(vertical = 8.dp),
+                Modifier.fillMaxWidth().upCard().clickable { modal = "delete" }.padding(horizontal = 16.dp, vertical = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                UpIcon(R.drawable.ic_outline_trash, tint = UpColors.Error)
-                Spacer(Modifier.width(11.dp))
+                IconTile(R.drawable.ic_outline_trash, UpColors.Error)
+                Spacer(Modifier.width(12.dp))
                 Text("Delete Task", style = UpType.body, color = UpColors.Error)
             }
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(8.dp))
         }
         PrimaryButton(
-            "Edit Task",
+            "Save Changes",
             onClick = { onSave(draft); onClose() },
             enabled = changed,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = UpDimens.ScreenX, vertical = 16.dp),
         )
     }
 
@@ -195,24 +215,32 @@ fun TaskDetailScreen(
             confirmText = "Edit",
         )
         "priority" -> PriorityDialog(draft.priority, onDismiss = { modal = null }, onSave = { draft = draft.copy(priority = it); modal = null }, confirmText = "Edit", title = "Edit Task Priority")
-        "subtask" -> TextInputDialog("Add Sub - Task", "", "Sub-task title", "Add", onDismiss = { modal = null }) {
+        "subtask" -> TextInputDialog("Add Sub-task", "", "Sub-task title", "Add", onDismiss = { modal = null }) {
             onAddSubTask(it); modal = null
         }
         "delete" -> ConfirmDialog(
-            "Delete Task", "Are You sure you want to delete this task?\nTask title : ${draft.title}", "Delete",
+            "Delete Task", "Are you sure you want to delete this task?\nTask title: ${draft.title}", "Delete",
             onDismiss = { modal = null },
             onConfirm = { modal = null; onDelete() },
         )
     }
 }
 
+/** The kit's select field: icon tile, small label, value and a chevron. */
 @Composable
-private fun DetailRow(icon: Int, label: String, value: @Composable () -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(bottom = 30.dp), verticalAlignment = Alignment.CenterVertically) {
-        UpIcon(icon)
-        Spacer(Modifier.width(8.dp))
-        Text(label, style = UpType.body, modifier = Modifier.weight(1f))
-        value()
+private fun FieldRow(icon: Int, accent: Color, label: String, value: String, tileBg: Color? = null, onClick: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 63.dp).upCard().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        IconTile(icon, accent, size = 28.dp, background = tileBg)
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text(label, style = UpType.micro, color = UpColors.TextMuted)
+            Spacer(Modifier.height(2.dp))
+            Text(value, style = UpType.body.copy(fontSize = 15.sp))
+        }
+        UpIcon(R.drawable.ic_kit_arrow_down, size = 20.dp)
     }
 }
 
@@ -223,10 +251,9 @@ private fun EditTitleDialog(task: TaskEntity, onDismiss: () -> Unit, onSave: (St
     var description by remember { mutableStateOf(task.description) }
     UpDialog("Edit Task title", onDismiss, "Edit", onConfirm = { onSave(title.trim(), description.trim()) }, confirmEnabled = title.isNotBlank()) {
         Column(Modifier.padding(horizontal = 6.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            UpTextField(title, { title = it }, "Task title", background = Color.Transparent, height = 40.dp,
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp))
-            UpTextField(description, { description = it }, "Description", background = Color.Transparent, height = null, singleLine = false,
-                textStyle = UpType.body, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 8.dp))
+            UpTextField(title, { title = it }, "Task title", background = Color.Transparent)
+            UpTextField(description, { description = it }, "Description", background = Color.Transparent, singleLine = false,
+                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp))
         }
     }
 }

@@ -1,9 +1,15 @@
 # UpTodo (Android, Kotlin)
 
-To-do app built from the UpTodo Figma UI kit. Single `:app` module, Jetpack Compose, dark theme only.
+To-do app. Single `:app` module, Jetpack Compose. Features come from the UpTodo kit (design/uptodo-ui/),
+the look from the task-management kit (task-management-ui/task-ui/).
 
 ## UI
-Match all UI to the reference in design/uptodo-ui/. Read design/uptodo-ui/CLAUDE.md first.
+Match the look to task-management-ui/task-ui/. Read task-management-ui/task-ui/CLAUDE.md first.
+Deliberate differences from that kit:
+- Primary colour is blue `#2563EB` (the kit is purple). Derive tints from the app colour (`UpColors.PrimarySoft`,
+  `tint()`, `onTint()`); don't hard-code purple.
+- Light theme is the default, plus a dark theme; Settings > Theme picks Light / Dark / Same as phone.
+For screens the new kit lacks (task detail, focus, profile, settings…), keep UpTodo's features and build them from the new kit's elements.
 
 ## Build and run
 - `./gradlew :app:assembleDebug` → `app/build/outputs/apk/debug/app-debug.apk`
@@ -15,14 +21,16 @@ Match all UI to the reference in design/uptodo-ui/. Read design/uptodo-ui/CLAUDE
   DataStore prefs (`UserPrefs.kt`: local account with PBKDF2 password hash, theme colour, font, focus state),
   `TaskRepository.kt` (also keeps reminders in sync, imports device calendar events).
 - `notifications/Reminders.kt` – AlarmManager reminders at a task's time, boot re-scheduling.
-- `ui/theme/Theme.kt` – tokens from `design/uptodo-ui/tokens` (`UpColors`, `UpType`, `UpDimens`). Primary colour and font are user settings.
-- `ui/components/` – reusable pieces from `design/uptodo-ui/elements` (buttons, fields, modal `UpDialog`, priority/category/calendar/time dialogs, task card, bottom nav, Add Task sheet).
+- `ui/theme/Theme.kt` – tokens (`UpColors`, `UpType`, `UpDimens`); `LightPalette`/`DarkPalette`. Primary colour, font and theme are user settings.
+- `ui/components/` – reusable pieces (`upBackground`, `upCard`, buttons, fields, `TopBar`, pills, `IconTile`, `ProgressRing`, modal `UpDialog`, priority/category/calendar/time dialogs, task card, bottom nav, Add Task sheet).
 - `ui/screens/` – one file per section; `MainActivity.kt` holds navigation and the tab shell.
 
 ## Assets
-- Vuesax icons: `res/drawable/ic_*.xml`, converted from `design/uptodo-ui/assets/icons`. The kit's `outline-add.svg` is the rotated "×"; it is `ic_close`, and `ic_outline_add` is the "+".
-- Category icons `res/drawable/cat_*.xml` were extracted from `screens/23-…/screen.svg`.
-- Illustrations are the kit's 3x PNGs in `drawable-xxhdpi`. Lato regular/bold in `res/font`.
+- `ic_nav_*`, `ic_kit_*`: from `task-management-ui/task-ui/assets/icons` (two-tone "bulk" icons keep per-path alpha).
+- Other `ic_*`: Vuesax icons from `design/uptodo-ui/assets/icons`. The UpTodo kit's `outline-add.svg` is the rotated "×"; it is `ic_close`.
+- Category icons `res/drawable/cat_*.xml` were extracted from `design/uptodo-ui/screens/23-…/screen.svg`.
+- `img_kit_onboarding.png`: the new kit's 3D parts composed on a transparent background (its element PNG has a baked-in white background).
+- Fonts: Lexend Deca Regular/SemiBold (default) and Lato in `res/font`.
 - The kit's avatar photos are not used: the avatar shows initials until the user picks a photo.
 
 ## Not implemented (need a backend or external setup)

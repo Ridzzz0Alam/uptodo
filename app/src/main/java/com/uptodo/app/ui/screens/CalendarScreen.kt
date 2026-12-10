@@ -1,7 +1,6 @@
 package com.uptodo.app.ui.screens
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -32,28 +31,38 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.graphics.shadow.Shadow
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
+import com.uptodo.app.R
 import com.uptodo.app.data.TaskWithDetails
 import com.uptodo.app.ui.components.CalendarDialog
-import com.uptodo.app.ui.components.MonthHeader
-import com.uptodo.app.ui.components.PageTitle
-import com.uptodo.app.ui.components.Shape4
+import com.uptodo.app.ui.components.FilterPill
+import com.uptodo.app.ui.components.ShapeCard
 import com.uptodo.app.ui.components.TaskCard
-import com.uptodo.app.ui.components.isWeekend
-import com.uptodo.app.ui.components.short
+import com.uptodo.app.ui.components.UpIcon
 import com.uptodo.app.ui.components.toLocalDate
+import com.uptodo.app.ui.components.upCard
 import com.uptodo.app.ui.theme.UpColors
+import com.uptodo.app.ui.theme.UpDimens
 import com.uptodo.app.ui.theme.UpType
 import java.time.LocalDate
-import java.time.YearMonth
+import java.time.format.DateTimeFormatter
+import java.time.format.TextStyle
 import java.time.temporal.ChronoUnit
+import java.util.Locale
 
 private const val DAYS_BACK = 365L
 private const val DAYS_TOTAL = 365 * 2 + 1
+private val monthYear = DateTimeFormatter.ofPattern("MMMM yyyy", Locale.ENGLISH)
 
-/** 36–37 Calendar: week strip, Today / Completed toggle, tasks of the selected day. */
+private enum class DayFilter(val label: String) { All("All"), Todo("To do"), Done("Completed") }
+
+/** Calendar (the kit's Today's Tasks): month header, date strip, filter pills, the day's tasks. */
 @Composable
 fun CalendarScreen(
     tasks: List<TaskWithDetails>,
@@ -63,64 +72,71 @@ fun CalendarScreen(
     onOpen: (Long) -> Unit,
     contentPadding: PaddingValues,
 ) {
-    var showCompleted by rememberSaveable { mutableStateOf(false) }
+    var filter by rememberSaveable { mutableStateOf(DayFilter.Todo) }
     var pickMonth by remember { mutableStateOf(false) }
     val today = LocalDate.now()
     val origin = remember { today.minusDays(DAYS_BACK) }
-    val stripState = rememberLazyListState(initialFirstVisibleItemIndex = (ChronoUnit.DAYS.between(origin, selected) - 3).toInt().coerceAtLeast(0))
+    val stripState = rememberLazyListState(initialFirstVisibleItemIndex = (ChronoUnit.DAYS.between(origin, selected) - 2).toInt().coerceAtLeast(0))
     val daysWithTasks = remember(tasks) { tasks.filter { !it.task.completed }.mapNotNull { it.task.dueAt?.toLocalDate() }.toSet() }
 
     LaunchedEffect(selected) {
         val idx = ChronoUnit.DAYS.between(origin, selected).toInt()
         val visible = stripState.layoutInfo.visibleItemsInfo
         if (visible.none { it.index == idx } || idx <= (visible.firstOrNull()?.index ?: 0) || idx >= (visible.lastOrNull()?.index ?: 0)) {
-            stripState.animateScrollToItem((idx - 3).coerceAtLeast(0))
+            stripState.animateScrollToItem((idx - 2).coerceAtLeast(0))
         }
     }
 
-    Column(Modifier.fillMaxSize().background(UpColors.Bg)) {
-        PageTitle("Calendar", Modifier.padding(top = 13.dp, bottom = 16.dp))
-        Column(Modifier.fillMaxWidth().background(UpColors.Surface).padding(bottom = 7.dp)) {
-            MonthHeader(
-                YearMonth.from(selected),
-                onPrev = { onSelect(selected.minusWeeks(1)) },
-                onNext = { onSelect(selected.plusWeeks(1)) },
-                onTitleClick = { pickMonth = true },
-                modifier = Modifier.padding(horizontal = 8.dp),
-            )
-            LazyRow(
-                state = stripState,
-                contentPadding = PaddingValues(horizontal = 18.dp),
-                horizontalArrangement = Arrangement.spacedBy(11.dp),
-                modifier = Modifier.padding(top = 6.dp),
-            ) {
-                items(DAYS_TOTAL) { i ->
-                    val day = origin.plusDays(i.toLong())
-                    DayCell(day, day == selected, day in daysWithTasks) { onSelect(day) }
-                }
+    Column(Modifier.fillMaxSize()) {
+        // Header: previous week, month (tap for the month picker), next week.
+        Row(
+            Modifier.fillMaxWidth().height(56.dp).padding(horizontal = UpDimens.ScreenX - 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            HeaderArrow(R.drawable.ic_outline_arrow_left, "Previous week") { onSelect(selected.minusWeeks(1)) }
+            Column(Modifier.weight(1f).clip(ShapeCard).clickable { pickMonth = true }, horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(if (selected == today) "Today’s Tasks" else selected.format(monthYear), style = UpType.header)
+                if (selected == today) Text(selected.format(monthYear), style = UpType.caption, color = UpColors.TextMuted)
+            }
+            HeaderArrow(R.drawable.ic_outline_arrow_right, "Next week") { onSelect(selected.plusWeeks(1)) }
+        }
+        LazyRow(
+            state = stripState,
+            contentPadding = PaddingValues(horizontal = UpDimens.ScreenX, vertical = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            items(DAYS_TOTAL) { i ->
+                val day = origin.plusDays(i.toLong())
+                DateChip(day, day == selected, day == today, day in daysWithTasks) { onSelect(day) }
             }
         }
+        LazyRow(
+            contentPadding = PaddingValues(horizontal = UpDimens.ScreenX),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier.padding(top = 8.dp),
+        ) {
+            items(DayFilter.entries) { f -> FilterPill(f.label, f == filter, { filter = f }) }
+        }
 
-        val dayTasks = tasks.filter { it.task.dueAt?.toLocalDate() == selected && it.task.completed == showCompleted }
-            .sortedBy { it.task.dueAt }
+        val dayTasks = tasks.filter { t ->
+            t.task.dueAt?.toLocalDate() == selected && when (filter) {
+                DayFilter.All -> true
+                DayFilter.Todo -> !t.task.completed
+                DayFilter.Done -> t.task.completed
+            }
+        }.sortedWith(compareBy({ it.task.completed }, { it.task.dueAt }))
         LazyColumn(
             Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 24.dp, end = 24.dp, top = 20.dp, bottom = contentPadding.calculateBottomPadding() + 16.dp),
+            contentPadding = PaddingValues(start = UpDimens.ScreenX, end = UpDimens.ScreenX, top = 20.dp, bottom = contentPadding.calculateBottomPadding() + 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            item {
-                Row(
-                    Modifier.fillMaxWidth().clip(Shape4).background(UpColors.Surface3).padding(horizontal = 10.dp, vertical = 15.dp),
-                    horizontalArrangement = Arrangement.spacedBy(31.dp),
-                ) {
-                    ToggleButton(if (selected == today) "Today" else "Pending", !showCompleted, Modifier.weight(1f)) { showCompleted = false }
-                    ToggleButton("Completed", showCompleted, Modifier.weight(1f)) { showCompleted = true }
-                }
-            }
             if (dayTasks.isEmpty()) {
                 item {
                     Text(
-                        if (showCompleted) "No completed tasks on this day." else "No tasks on this day. Tap + to add one.",
+                        when (filter) {
+                            DayFilter.Done -> "No completed tasks on this day."
+                            else -> "No tasks on this day. Tap + to add one."
+                        },
                         style = UpType.bodySm, color = UpColors.TextMuted, modifier = Modifier.padding(top = 8.dp),
                     )
                 }
@@ -137,42 +153,38 @@ fun CalendarScreen(
 }
 
 @Composable
-private fun DayCell(day: LocalDate, selected: Boolean, hasTasks: Boolean, onClick: () -> Unit) {
-    Column(
-        Modifier
-            .width(39.dp)
-            .height(48.dp)
-            .clip(Shape4)
-            .background(if (selected) MaterialTheme.colorScheme.primary else UpColors.Surface2)
-            .clickable(onClick = onClick)
-            .padding(top = 3.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(
-            day.dayOfWeek.short(),
-            style = UpType.caption.copy(fontWeight = FontWeight.Bold),
-            color = when {
-                selected -> Color.White
-                day.dayOfWeek.isWeekend() -> UpColors.Error
-                else -> UpColors.Text
-            },
-        )
-        Text("${day.dayOfMonth}", style = UpType.bodySm.copy(fontWeight = FontWeight.Bold), color = if (selected) Color.White else UpColors.Text)
-        if (hasTasks && !selected) {
-            Spacer(Modifier.height(1.dp))
-            Box(Modifier.size(4.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary))
-        }
-    }
+private fun HeaderArrow(icon: Int, label: String, onClick: () -> Unit) {
+    Box(
+        Modifier.size(40.dp).clip(CircleShape).clickable(onClick = onClick).semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) { UpIcon(icon, size = 20.dp) }
 }
 
+/** The kit's 64×84 date chip: month, big day number, weekday. Selected: solid purple. */
 @Composable
-private fun ToggleButton(text: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    Box(
-        modifier
-            .height(49.dp)
-            .clip(Shape4)
-            .let { if (selected) it.background(MaterialTheme.colorScheme.primary) else it.border(2.dp, UpColors.Border, Shape4) }
+private fun DateChip(day: LocalDate, selected: Boolean, isToday: Boolean, hasTasks: Boolean, onClick: () -> Unit) {
+    val primary = MaterialTheme.colorScheme.primary
+    val fg = if (selected) Color.White else UpColors.Text
+    Column(
+        Modifier
+            .width(64.dp)
+            .height(84.dp)
+            .let {
+                if (selected) it.dropShadow(ShapeCard, Shadow(radius = 14.dp, color = primary.copy(alpha = 0.3f), offset = DpOffset(0.dp, 6.dp), spread = (-4).dp))
+                    .clip(ShapeCard).background(primary)
+                else it.upCard()
+            }
             .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) { Text(text, style = UpType.body, color = Color.White) }
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Text(day.month.getDisplayName(TextStyle.SHORT, Locale.ENGLISH), style = UpType.caption, color = fg)
+        Text("${day.dayOfMonth}", style = UpType.title, color = if (isToday && !selected) primary else fg)
+        Text(day.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.ENGLISH), style = UpType.caption, color = fg)
+        Spacer(Modifier.height(3.dp))
+        Box(
+            Modifier.size(4.dp).clip(CircleShape)
+                .background(if (hasTasks) (if (selected) Color.White else primary) else Color.Transparent),
+        )
+    }
 }

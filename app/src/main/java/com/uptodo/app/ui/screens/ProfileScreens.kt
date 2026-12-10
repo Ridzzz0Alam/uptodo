@@ -54,12 +54,18 @@ import com.uptodo.app.ui.components.Avatar
 import com.uptodo.app.ui.components.BackButton
 import com.uptodo.app.ui.components.ChoiceDialog
 import com.uptodo.app.ui.components.PageTitle
-import com.uptodo.app.ui.components.Shape4
+import com.uptodo.app.ui.components.ShapeCard
 import com.uptodo.app.ui.components.TextInputDialog
 import com.uptodo.app.ui.components.UpDialog
 import com.uptodo.app.ui.components.UpIcon
 import com.uptodo.app.ui.components.UpTextField
 import com.uptodo.app.ui.theme.AppFont
+import com.uptodo.app.ui.theme.ThemeMode
+import com.uptodo.app.ui.theme.UpDimens
+import com.uptodo.app.ui.components.IconTile
+import com.uptodo.app.ui.components.TopBar
+import com.uptodo.app.ui.components.upBackground
+import com.uptodo.app.ui.components.upCard
 import com.uptodo.app.ui.theme.UpColors
 import com.uptodo.app.ui.theme.UpType
 import kotlinx.coroutines.launch
@@ -67,20 +73,28 @@ import java.io.File
 
 @Composable
 private fun SectionLabel(text: String) {
-    Text(text, style = UpType.bodySm, color = UpColors.TextMuted, modifier = Modifier.padding(top = 16.dp, bottom = 4.dp))
+    Text(text, style = UpType.bodySm, color = UpColors.TextMuted, modifier = Modifier.padding(top = 20.dp, bottom = 10.dp, start = 4.dp))
 }
 
-/** Settings list row: icon, label, chevron. */
+/** A white card holding a group of settings rows. */
 @Composable
-fun SettingsRow(icon: Int, label: String, onClick: () -> Unit, color: Color = UpColors.Text, chevron: Boolean = true) {
+fun SettingsGroup(content: @Composable () -> Unit) {
+    Column(Modifier.fillMaxWidth().upCard().padding(vertical = 4.dp)) { content() }
+}
+
+/** Settings list row: icon tile, label, chevron. */
+@Composable
+fun SettingsRow(icon: Int, label: String, onClick: () -> Unit, color: Color = UpColors.Text, chevron: Boolean = true, value: String? = null) {
+    val accent = if (color == UpColors.Text) MaterialTheme.colorScheme.primary else color
     Row(
-        Modifier.fillMaxWidth().height(48.dp).clip(Shape4).clickable(onClick = onClick),
+        Modifier.fillMaxWidth().height(58.dp).clickable(onClick = onClick).padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        UpIcon(icon, tint = color)
-        Spacer(Modifier.width(10.dp))
+        IconTile(icon, accent)
+        Spacer(Modifier.width(14.dp))
         Text(label, style = UpType.body, color = color, modifier = Modifier.weight(1f))
-        if (chevron) UpIcon(R.drawable.ic_outline_arrow_right, tint = UpColors.Text)
+        if (value != null) Text(value, style = UpType.bodySm, color = UpColors.TextMuted, modifier = Modifier.padding(end = 6.dp))
+        if (chevron) UpIcon(R.drawable.ic_outline_arrow_right, tint = UpColors.TextMuted, size = 18.dp)
     }
 }
 
@@ -108,41 +122,56 @@ fun ProfileScreen(
     val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok -> if (ok) cameraUri?.let(onAvatarPicked) }
 
     Column(
-        Modifier.fillMaxSize().background(UpColors.Bg).verticalScroll(rememberScrollState())
-            .padding(horizontal = 24.dp).padding(bottom = contentPadding.calculateBottomPadding() + 16.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+            .padding(horizontal = UpDimens.ScreenX).padding(bottom = contentPadding.calculateBottomPadding() + 16.dp),
     ) {
-        PageTitle("Profile", Modifier.padding(top = 13.dp, bottom = 24.dp))
+        PageTitle("Profile", Modifier.padding(top = 16.dp, bottom = 20.dp))
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-            Avatar(user.avatarPath, user.avatarVersion, user.displayName, 85.dp, Modifier.clip(CircleShape).clickable { modal = "image" })
-            Spacer(Modifier.height(10.dp))
-            Text(user.displayName, style = UpType.headerMedium)
+            Box {
+                Avatar(user.avatarPath, user.avatarVersion, user.displayName, 88.dp, Modifier.clip(CircleShape).clickable { modal = "image" })
+                Box(
+                    Modifier.align(Alignment.BottomEnd).size(28.dp).clip(CircleShape).background(UpColors.Surface).padding(3.dp)
+                        .clip(CircleShape).background(MaterialTheme.colorScheme.primary).clickable { modal = "image" },
+                    contentAlignment = Alignment.Center,
+                ) { UpIcon(R.drawable.ic_outline_camera, tint = Color.White, size = 13.dp) }
+            }
+            Spacer(Modifier.height(12.dp))
+            Text(user.displayName, style = UpType.title)
         }
         Spacer(Modifier.height(20.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-            StatBox("$tasksLeft Task left", Modifier.weight(1f))
-            StatBox("$tasksDone Task done", Modifier.weight(1f))
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            StatBox(tasksLeft, "Tasks left", UpColors.Todo, R.drawable.ic_kit_document, Modifier.weight(1f))
+            StatBox(tasksDone, "Tasks done", MaterialTheme.colorScheme.primary, R.drawable.ic_check, Modifier.weight(1f))
         }
         SectionLabel("Settings")
-        SettingsRow(R.drawable.ic_outline_setting_2, "App Settings", onAppSettings)
+        SettingsGroup {
+            SettingsRow(R.drawable.ic_outline_setting_2, "App Settings", onAppSettings)
+        }
         SectionLabel("Account")
-        SettingsRow(R.drawable.ic_outline_user, "Change account name", { modal = "name" })
-        SettingsRow(R.drawable.ic_outline_key, "Change account password", { modal = "password" })
-        SettingsRow(R.drawable.ic_outline_camera, "Change account Image", { modal = "image" })
-        SectionLabel("Uptodo")
-        SettingsRow(R.drawable.ic_outline_menu, "About US", onAbout)
+        SettingsGroup {
+            SettingsRow(R.drawable.ic_outline_user, "Change account name", { modal = "name" })
+            SettingsRow(R.drawable.ic_outline_key, "Change account password", { modal = "password" })
+            SettingsRow(R.drawable.ic_outline_camera, "Change account image", { modal = "image" })
+        }
+        SectionLabel("UpTodo")
+        SettingsGroup {
+        SettingsRow(R.drawable.ic_outline_menu, "About Us", onAbout)
         SettingsRow(R.drawable.ic_outline_info_circle, "FAQ", onFaq)
         SettingsRow(R.drawable.ic_outline_flash, "Help & Feedback", {
             val send = Intent(Intent.ACTION_SEND).setType("text/plain")
                 .putExtra(Intent.EXTRA_SUBJECT, "UpTodo feedback")
             context.startActivity(Intent.createChooser(send, "Send feedback"))
         })
-        SettingsRow(R.drawable.ic_outline_like, "Support US", {
+        SettingsRow(R.drawable.ic_outline_like, "Support Us", {
             val share = Intent(Intent.ACTION_SEND).setType("text/plain")
-                .putExtra(Intent.EXTRA_TEXT, "I'm organising my day with UpTodo, a simple dark-themed to-do app.")
+                .putExtra(Intent.EXTRA_TEXT, "I'm organising my day with UpTodo, a simple to-do app.")
             context.startActivity(Intent.createChooser(share, "Share UpTodo"))
         })
-        Spacer(Modifier.height(8.dp))
-        SettingsRow(R.drawable.ic_outline_logout, "Log out", onLogout, color = UpColors.Error, chevron = false)
+        }
+        Spacer(Modifier.height(20.dp))
+        SettingsGroup {
+            SettingsRow(R.drawable.ic_outline_logout, "Log out", onLogout, color = UpColors.Error, chevron = false)
+        }
     }
 
     when (modal) {
@@ -167,9 +196,14 @@ fun ProfileScreen(
 }
 
 @Composable
-private fun StatBox(text: String, modifier: Modifier) {
-    Box(modifier.height(58.dp).clip(Shape4).background(UpColors.Surface), contentAlignment = Alignment.Center) {
-        Text(text, style = UpType.body, color = Color.White)
+private fun StatBox(count: Int, label: String, accent: Color, icon: Int, modifier: Modifier) {
+    Row(modifier.upCard().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+        IconTile(icon, accent)
+        Spacer(Modifier.width(12.dp))
+        Column {
+            Text("$count", style = UpType.title)
+            Text(label, style = UpType.caption, color = UpColors.TextMuted)
+        }
     }
 }
 
@@ -209,17 +243,17 @@ private fun ImageSourceSheet(onDismiss: () -> Unit, onCamera: () -> Unit, onGall
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Box(Modifier.fillMaxSize().clickable(interactionSource = null, indication = null, onClick = onDismiss), contentAlignment = Alignment.BottomCenter) {
             Column(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)).background(UpColors.Surface)
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)).background(UpColors.Surface)
                     .clickable(interactionSource = null, indication = null) {}
                     .navigationBarsPadding().padding(horizontal = 24.dp).padding(top = 10.dp, bottom = 24.dp),
             ) {
-                Text("Change account Image", style = UpType.subtitle, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp))
+                Text("Change account image", style = UpType.title, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp))
                 Box(Modifier.fillMaxWidth().height(1.dp).background(UpColors.Border))
                 Spacer(Modifier.height(10.dp))
                 listOf("Take picture" to onCamera, "Import from gallery" to onGallery, "Import from Google Drive" to onDrive).forEach { (label, action) ->
                     Text(
                         label, style = UpType.body,
-                        modifier = Modifier.fillMaxWidth().clip(Shape4).clickable(onClick = action).padding(vertical = 14.dp),
+                        modifier = Modifier.fillMaxWidth().clip(ShapeCard).clickable(onClick = action).padding(vertical = 14.dp),
                     )
                 }
             }
@@ -234,8 +268,11 @@ fun SettingsScreen(
     onBack: () -> Unit,
     onPrimaryColor: (Long) -> Unit,
     onFont: (AppFont) -> Unit,
+    onThemeMode: (ThemeMode) -> Unit,
     onImportCalendar: suspend () -> Int,
 ) {
+    val themeMode = ThemeMode.entries.firstOrNull { it.name == user.themeMode } ?: ThemeMode.Light
+    val font = AppFont.entries.firstOrNull { it.name == user.font } ?: AppFont.Lexend
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var modal by remember { mutableStateOf<String?>(null) }
@@ -249,18 +286,21 @@ fun SettingsScreen(
         if (granted) runImport() else Toast.makeText(context, "Calendar permission is needed to import events", Toast.LENGTH_LONG).show()
     }
 
-    Column(Modifier.fillMaxSize().background(UpColors.Bg).statusBarsPadding().navigationBarsPadding().padding(horizontal = 24.dp)) {
-        Box(Modifier.fillMaxWidth().padding(top = 8.dp), contentAlignment = Alignment.Center) {
-            BackButton(onBack, Modifier.align(Alignment.CenterStart))
-            PageTitle("Settings")
+    Column(Modifier.fillMaxSize().upBackground().statusBarsPadding().navigationBarsPadding()) {
+        TopBar("Settings", onBack)
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = UpDimens.ScreenX).padding(bottom = 32.dp)) {
+            SectionLabel("Appearance")
+            SettingsGroup {
+                SettingsRow(R.drawable.ic_theme, "Theme", { modal = "theme" }, value = themeMode.label)
+                SettingsRow(R.drawable.ic_outline_brush, "Change app color", { modal = "color" })
+                SettingsRow(R.drawable.ic_outline_text, "Change app typography", { modal = "font" }, value = font.label.substringBefore(" ("))
+                SettingsRow(R.drawable.ic_outline_language_square, "Change app language", { modal = "language" }, value = "English")
+            }
+            SectionLabel("Import")
+            SettingsGroup {
+                SettingsRow(R.drawable.ic_outline_import, "Import from Google calendar", { calendarPermission.launch(Manifest.permission.READ_CALENDAR) })
+            }
         }
-        Spacer(Modifier.height(12.dp))
-        SectionLabel("Settings")
-        SettingsRow(R.drawable.ic_outline_brush, "Change app color", { modal = "color" })
-        SettingsRow(R.drawable.ic_outline_text, "Change app typography", { modal = "font" })
-        SettingsRow(R.drawable.ic_outline_language_square, "Change app language", { modal = "language" })
-        SectionLabel("Import")
-        SettingsRow(R.drawable.ic_outline_import, "Import from Google calendar", { calendarPermission.launch(Manifest.permission.READ_CALENDAR) })
     }
 
     when (modal) {
@@ -272,7 +312,7 @@ fun SettingsScreen(
                     UpColors.PrimaryChoices.chunked(4).forEach { row ->
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                             row.forEach { c ->
-                                Box(Modifier.size(44.dp).clip(CircleShape).background(c).clickable { chosen = c }, contentAlignment = Alignment.Center) {
+                                Box(Modifier.size(48.dp).clip(CircleShape).background(c).clickable { chosen = c }, contentAlignment = Alignment.Center) {
                                     if (c.toArgb() == chosen.toArgb()) UpIcon(R.drawable.ic_check, tint = Color.White)
                                 }
                             }
@@ -281,9 +321,13 @@ fun SettingsScreen(
                 }
             }
         }
+        "theme" -> {
+            val modes = ThemeMode.entries
+            ChoiceDialog("Theme", modes.map { it.label }, modes.indexOf(themeMode), { modal = null }) { onThemeMode(modes[it]); modal = null }
+        }
         "font" -> {
             val fonts = AppFont.entries
-            val selected = fonts.indexOfFirst { it.name == user.font }.coerceAtLeast(0)
+            val selected = fonts.indexOf(font)
             ChoiceDialog("Change app typography", fonts.map { it.label }, selected, { modal = null }) { onFont(fonts[it]); modal = null }
         }
         "language" -> UpDialog("Change app language", { modal = null }, confirmText = null, cancelText = "Close") {
@@ -307,22 +351,22 @@ fun InfoScreen(kind: String, onBack: () -> Unit) {
             "Where is my data stored?" to "Everything stays on this phone. UpTodo has no server.",
         )
     } else {
-        "About US" to listOf(
-            "UpTodo" to "A simple, dark-themed to-do list to manage your tasks, build a daily routine and stay focused.",
+        "About Us" to listOf(
+            "UpTodo" to "A simple to-do list to manage your tasks, build a daily routine and stay focused. Choose a light or dark look in Settings.",
             "Version" to "1.0",
         )
     }
-    Column(Modifier.fillMaxSize().background(UpColors.Bg).statusBarsPadding().navigationBarsPadding()) {
-        Box(Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(top = 8.dp), contentAlignment = Alignment.Center) {
-            BackButton(onBack, Modifier.align(Alignment.CenterStart))
-            PageTitle(title)
-        }
-        Column(Modifier.verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+    Column(Modifier.fillMaxSize().upBackground().statusBarsPadding().navigationBarsPadding()) {
+        TopBar(title, onBack)
+        Column(
+            Modifier.verticalScroll(rememberScrollState()).padding(horizontal = UpDimens.ScreenX, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
             entries.forEach { (q, a) ->
-                Column {
-                    Text(q, style = UpType.subtitle)
+                Column(Modifier.fillMaxWidth().upCard().padding(16.dp)) {
+                    Text(q, style = UpType.label)
                     Spacer(Modifier.height(6.dp))
-                    Text(a, style = UpType.body.copy(lineHeight = 24.sp), color = UpColors.TextMuted)
+                    Text(a, style = UpType.body.copy(lineHeight = 20.sp), color = UpColors.TextMuted)
                 }
             }
         }

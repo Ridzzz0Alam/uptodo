@@ -40,13 +40,19 @@ import androidx.core.graphics.ColorUtils
 import com.uptodo.app.R
 import com.uptodo.app.ui.components.CategoryIcons
 import com.uptodo.app.ui.components.PrimaryButton
-import com.uptodo.app.ui.components.Shape4
-import com.uptodo.app.ui.components.Shape6
+import com.uptodo.app.ui.components.ShapeCard
+import com.uptodo.app.ui.components.ShapePill
 import com.uptodo.app.ui.components.TextAction
 import com.uptodo.app.ui.components.UpDialog
 import com.uptodo.app.ui.components.UpIcon
 import com.uptodo.app.ui.components.UpTextField
 import com.uptodo.app.ui.theme.UpColors
+import com.uptodo.app.ui.theme.UpDimens
+import com.uptodo.app.ui.components.ShapeTile
+import com.uptodo.app.ui.components.TopBar
+import com.uptodo.app.ui.components.upBackground
+import com.uptodo.app.ui.components.upCard
+import androidx.compose.foundation.border
 import com.uptodo.app.ui.theme.UpType
 
 /** Dark tint for a category's icon, like the design's (e.g. #21a300 on #ccff80). */
@@ -67,44 +73,51 @@ fun CreateCategoryScreen(onCancel: () -> Unit, onCreate: (name: String, icon: St
     var pickIcon by remember { mutableStateOf(false) }
     val color = UpColors.CategorySwatches[colorIndex]
 
-    Column(Modifier.fillMaxSize().background(UpColors.Bg).statusBarsPadding().navigationBarsPadding().imePadding()) {
+    Column(Modifier.fillMaxSize().upBackground().statusBarsPadding().navigationBarsPadding().imePadding()) {
+        TopBar("New Category", onBack = onCancel)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-            Column(Modifier.padding(horizontal = 24.dp)) {
-                Spacer(Modifier.height(26.dp))
-                Text("Create new category", style = UpType.title)
-                Spacer(Modifier.height(20.dp))
-                Text("Category name :", style = UpType.body)
+            Column(Modifier.padding(horizontal = UpDimens.ScreenX)) {
+                Spacer(Modifier.height(8.dp))
+                UpTextField(name, { name = it }, "Category name", label = "Category Name", height = 63.dp)
                 Spacer(Modifier.height(16.dp))
-                UpTextField(name, { name = it }, "Category name")
-                Spacer(Modifier.height(20.dp))
-                Text("Category icon :", style = UpType.body)
-                Spacer(Modifier.height(16.dp))
-                if (icon == null) {
-                    Box(Modifier.clip(Shape6).background(UpColors.Chip).clickable { pickIcon = true }.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                        Text("Choose icon from library", style = UpType.caption)
-                    }
-                } else {
+                Row(
+                    Modifier.fillMaxWidth().upCard().clickable { pickIcon = true }.padding(horizontal = 16.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
                     Box(
-                        Modifier.size(42.dp).clip(Shape4).background(color).clickable { pickIcon = true },
+                        Modifier.size(40.dp).clip(ShapeTile).background(color),
                         contentAlignment = Alignment.Center,
-                    ) { UpIcon(CategoryIcons.res(icon!!), tint = iconColorFor(color), size = 24.dp) }
+                    ) { UpIcon(CategoryIcons.res(icon ?: "tag"), tint = iconColorFor(color), size = 24.dp) }
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text("Category Icon", style = UpType.micro, color = UpColors.TextMuted)
+                        Text(if (icon == null) "Choose icon from library" else "Tap to change", style = UpType.body)
+                    }
+                    Box(Modifier.clip(ShapePill).background(UpColors.PrimarySoft).padding(horizontal = 12.dp, vertical = 6.dp)) {
+                        Text("Choose", style = UpType.caption, color = UpColors.OnPrimarySoft)
+                    }
                 }
                 Spacer(Modifier.height(20.dp))
-                Text("Category color :", style = UpType.body)
+                Text("Category Colour", style = UpType.label)
             }
             LazyRow(
-                contentPadding = PaddingValues(horizontal = 24.dp),
+                contentPadding = PaddingValues(horizontal = UpDimens.ScreenX),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.padding(top = 16.dp, bottom = 24.dp),
             ) {
                 itemsIndexed(UpColors.CategorySwatches) { i, c ->
-                    Box(Modifier.size(36.dp).clip(CircleShape).background(c).clickable { colorIndex = i }, contentAlignment = Alignment.Center) {
-                        if (i == colorIndex) UpIcon(R.drawable.ic_check, tint = Color.White, size = 20.dp)
+                    Box(
+                        Modifier.size(40.dp).clip(CircleShape).background(c)
+                            .border(2.dp, if (i == colorIndex) MaterialTheme.colorScheme.primary else UpColors.Border, CircleShape)
+                            .clickable { colorIndex = i },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        if (i == colorIndex) UpIcon(R.drawable.ic_check, tint = iconColorFor(c), size = 20.dp)
                     }
                 }
             }
         }
-        Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 20.dp), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = UpDimens.ScreenX, vertical = 16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             TextAction("Cancel", onCancel, Modifier.weight(1f))
             PrimaryButton(
                 "Create Category",
@@ -125,11 +138,11 @@ fun CreateCategoryScreen(onCancel: () -> Unit, onCreate: (name: String, icon: St
                             Box(
                                 Modifier
                                     .size(48.dp)
-                                    .clip(Shape4)
-                                    .background(if (k == chosen) MaterialTheme.colorScheme.primary else UpColors.Surface2)
+                                    .clip(ShapeCard)
+                                    .background(if (k == chosen) MaterialTheme.colorScheme.primary else UpColors.PrimarySoft)
                                     .clickable { chosen = k },
                                 contentAlignment = Alignment.Center,
-                            ) { UpIcon(CategoryIcons.res(k), tint = Color.White, size = 26.dp) }
+                            ) { UpIcon(CategoryIcons.res(k), tint = if (k == chosen) Color.White else UpColors.OnPrimarySoft, size = 24.dp) }
                         }
                         repeat(5 - row.size) { Spacer(Modifier.width(48.dp)) }
                     }
